@@ -41,7 +41,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 <!-- OSS-STATS:END -->
 
 <!-- FEATURED-REPO:START -->
-📈 **Trending this run:** [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) gained +2066 ⭐ since the last check (now 27.3k ⭐ total). Recomputed daily from a real snapshot, not a guess.
+📈 **Trending this run:** [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) gained +79 ⭐ since the last check (now 27.4k ⭐ total). Recomputed daily from a real snapshot, not a guess.
 <!-- FEATURED-REPO:END -->
 
 ### Contributor repos (merged)
@@ -54,7 +54,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 - Fixed [scanpy](https://github.com/scverse/scanpy)'s `Ingest` silently falling back to a truncated 50-PC representation, quietly mismatching the reference neighbor graph it's supposed to map onto ([#4401](https://github.com/scverse/scanpy/pull/4401))
 
 <details>
-<summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.2k 🔥 +149 today — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
+<summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.2k 🔥 +15 today — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
 
 14 merged PRs. [#625](https://github.com/MakazhanAlpamys/Soup/pull/625) consolidated a duplicated SSRF loopback/private-host predicate copied across four files, after the same gap let a fix land in one copy and not the others three times before. [#637](https://github.com/MakazhanAlpamys/Soup/pull/637) added a snapshot test pinning what each of 162 recipes resolves to, since nothing previously caught a schema-default change silently retuning every recipe that relied on it. [#640](https://github.com/MakazhanAlpamys/Soup/pull/640) delta-encoded that snapshot fixture against a shared baseline, so a schema-default change reddens only the recipes it affects instead of all 162 identically. [#639](https://github.com/MakazhanAlpamys/Soup/pull/639) fixed checkpoint auto-detection recognizing only the transformers/unsloth directory shape, so an MLX run's own step-numbered adapter files never matched and `--resume` silently restarted from scratch. [#747](https://github.com/MakazhanAlpamys/Soup/pull/747) added the one unproven acceptance test for LoRA+ resume, a full save/resume round trip confirming optimizer momentum and scheduler LR survive, after finding the wiring itself already correct. [#767](https://github.com/MakazhanAlpamys/Soup/pull/767) widened `soup train`'s failure boundary so a setup-phase exception reaches `fail_run` instead of leaving the run row stuck at `status='running'` forever, 220 of 432 runs on the reporting database were stuck this way. [#864](https://github.com/MakazhanAlpamys/Soup/pull/864) added two GRPO recipe templates following the project's existing conventions for that recipe family. [#869](https://github.com/MakazhanAlpamys/Soup/pull/869) made `soup data validate --format bogus` reject an unrecognized format instead of reporting every row valid, the same silent-pass failure mode two prior fixes had already closed for a different case. [#950](https://github.com/MakazhanAlpamys/Soup/pull/950) fixed the MLX teacher worker's identity check comparing the parent's own process handle to the worker's reported PID, which differ on Windows because the venv launcher spawns the real interpreter as a grandchild, switching to a generated nonce the child echoes back instead. [#998](https://github.com/MakazhanAlpamys/Soup/pull/998) rewrote two doc pages describing four `--minillm-*` CLI flags that do not exist, to show the YAML config fields that work instead. [#1370](https://github.com/MakazhanAlpamys/Soup/pull/1370) fixed an Anthropic provider failure message naming the ignored `--base-url` value instead of the fixed endpoint Anthropic always uses. [#1544](https://github.com/MakazhanAlpamys/Soup/pull/1544) found and fixed 76 tests across 10 files silently depending on live Hugging Face Hub downloads, over three times the issue's own grep-based estimate of about 21. [#1663](https://github.com/MakazhanAlpamys/Soup/pull/1663) made the stripe-root validation re-run before every per-layer write instead of once up front, closing the window during which a renamed, swapped stripe root went undetected mid-write. [#2690](https://github.com/MakazhanAlpamys/Soup/pull/2690) added a stat-before-read size check to the airgap bundler's file hashing, which previously streamed an oversized file through SHA-256 in full before the size cap ever triggered, the same guard a sibling `_hash_file` helper already had.
 - **Impact:** #625 closed a loopback and private-host bypass across the whole request path, not one call site. #1663 turned a silent data-corruption window into a surfaced, refused failure, through a maintainer-found volume-mount-point edge case I reproduced and fixed live. #2690 closed a sibling-inconsistency with the repo's own `adapter_sign._hash_file`. #767's stuck-run bug affected roughly half the runs on the reporting database. #950's Windows-only PID mismatch would otherwise silently discard a completed MLX training run as a false failure.
@@ -63,7 +63,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/Project-MONAI/MONAI">Project-MONAI/MONAI</a> ⭐ 8.9k 🔥 +19 today — 3 metrics fixes incl. silently wrong Dice/IoU scores (Severity 4/5)</summary>
+<summary><a href="https://github.com/Project-MONAI/MONAI">Project-MONAI/MONAI</a> ⭐ 8.9k 🔥 +2 today — 3 metrics fixes incl. silently wrong Dice/IoU scores (Severity 4/5)</summary>
 
 3 merged PRs in the metrics module. [#8956](https://github.com/Project-MONAI/MONAI/pull/8956) fixed a divide-by-zero in the pydicom affine computation for single-slice volumes. [#9134](https://github.com/Project-MONAI/MONAI/pull/9134) fixed `MeanIoU`'s `ignore_index` zeroing a whole channel instead of masking voxels, so it disagreed with `compute_dice()` on identical input, 1.0 versus 0.667, despite sharing the same docstring wording, and had shipped untested since PR #8757. [#9171](https://github.com/Project-MONAI/MONAI/pull/9171) fixed the same class of gap one level deeper: `DiceHelper`'s `per_component` connected-component path never received the `ignore_index` mask the regular per-channel path already applies, so combining the two options silently scored ignored voxels as if nothing were ignored.
 - **Impact:** #8956 hit single-slice DICOM series, localizers and scouts, which are routine in practice, crashing instead of producing a usable affine. #9134 and #9171 both produce a silently wrong metric value with no error, the worse failure mode in a library used to report a model's accuracy.
@@ -72,7 +72,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 8.8k 🔥 +173 today — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
+<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 8.8k 🔥 +11 today — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
 
 2 merged PRs. [#351](https://github.com/alphaXiv/OpenResearch/pull/351) added a full Hindi (hi) locale, +1,413/−229 across 6 files. [#585](https://github.com/alphaXiv/OpenResearch/pull/585) removed a dead `statusColor` helper that had drifted out of sync with `StatusBadge`, confirmed unused through a repo-wide grep including wildcard re-export paths.
 - **Impact:** #351 covers UI strings end-to-end instead of a partial translation, the largest locale contribution on the repo at the time. #585 removed dead code that was otherwise free to keep silently diverging from the component it was meant to mirror.
@@ -80,7 +80,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/nipy/nibabel">nipy/nibabel</a> ⭐ 811 🔥 +2 today — 5 fixes closing validation gaps across header classes' set_zooms/rescale_affine (Severity 3/5)</summary>
+<summary><a href="https://github.com/nipy/nibabel">nipy/nibabel</a> ⭐ 811 — 5 fixes closing validation gaps across header classes' set_zooms/rescale_affine (Severity 3/5)</summary>
 
 5 merged PRs. [#1553](https://github.com/nipy/nibabel/pull/1553) generalized `rescale_affine()` to non-4x4 affines. It had been hardcoded to `affine[:3,:3]` despite being documented for arbitrary `(N,N)`. [#1562](https://github.com/nipy/nibabel/pull/1562) added shape validation to `Nifti1Header.set_sform`. [#1596](https://github.com/nipy/nibabel/pull/1596) added the missing lower-bound and non-negative-dimension checks to `SpatialHeader.set_zooms`, which validated that zoom values were positive but let a wrong-length zoom sequence through unchecked. [#1616](https://github.com/nipy/nibabel/pull/1616) improved `MGHHeader.set_zooms`'s error message for a too-short zoom list, matching how its siblings `AnalyzeHeader.set_zooms` and `SpatialHeader.set_zooms` already validate length exactly rather than only an upper bound. [#1572](https://github.com/nipy/nibabel/pull/1572) added my entry to `CITATION.cff`.
 - **Impact:** #1553 fixed a function that raised on any non-square-4 input despite its own docstring promising general support, a gap between the docs and the implementation. #1596 closed the same validation gap `set_zooms` already had, in a different header class. #1616 turned a confusing length mismatch into a clear error.
@@ -89,7 +89,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/neuralinkcorp/datarepo">neuralinkcorp/datarepo</a> ⭐ 218 🔥 +1 today — 4 fixes incl. a SQL-injection-shaped bug in generated code (Severity 4/5)</summary>
+<summary><a href="https://github.com/neuralinkcorp/datarepo">neuralinkcorp/datarepo</a> ⭐ 218 — 4 fixes incl. a SQL-injection-shaped bug in generated code (Severity 4/5)</summary>
 
 4 merged PRs. [#75](https://github.com/neuralinkcorp/datarepo/pull/75) added missing `is null`/`is not null` filter support on `ParquetTable`, already present for Clickhouse and Delta. [#76](https://github.com/neuralinkcorp/datarepo/pull/76) replaced a bare dict-subscript `KeyError` with a clear error for unsupported ROAPI partition column types. [#78](https://github.com/neuralinkcorp/datarepo/pull/78) fixed unescaped SQL interpolation in a generated filter-catalog snippet, an injection-shaped bug in generated code. [#86](https://github.com/neuralinkcorp/datarepo/pull/86) fixed `ClickHouseTable` collapsing `contains`/`includes`/`includes any`/`includes all` into one `LIKE` branch with no wildcard or array handling, unlike the other two backends, so `contains` matched an exact string instead of a substring and `includes any`/`includes all` produced an invalid comma-joined `LIKE` clause that raised a ClickHouse syntax error at query time.
 - **Impact:** #75 closed a feature gap between three backends meant to share one filter contract. #76 turned an opaque internal exception into an actionable error. #78 closed a real SQL-injection-shaped path in generated code. #86's own test suite had masked the bug by only ever passing an already-wrapped `"%cat%"` string as the filter value, so it never exercised a real substring or list value on any of the four affected operators.
@@ -97,7 +97,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/InsightSoftwareConsortium/ITK">InsightSoftwareConsortium/ITK</a> ⭐ 1.7k 🔥 +1 today — 7 silent-correctness fixes across sibling code paths (Severity 4/5)</summary>
+<summary><a href="https://github.com/InsightSoftwareConsortium/ITK">InsightSoftwareConsortium/ITK</a> ⭐ 1.7k — 7 silent-correctness fixes across sibling code paths (Severity 4/5)</summary>
 
 7 merged PRs. [#6932](https://github.com/InsightSoftwareConsortium/ITK/pull/6932) merged same day as opened: `array_view_from_vnl_vector` aliased the deep-copy function instead of the documented view/no-copy function. [#6936](https://github.com/InsightSoftwareConsortium/ITK/pull/6936) fixed a `TypeError` in `transform_from_dict` for composite, multi-step transforms. [#6937](https://github.com/InsightSoftwareConsortium/ITK/pull/6937) fixed `image_from_xarray()` assigning origin and spacing to the wrong axes on 4D images. [#6953](https://github.com/InsightSoftwareConsortium/ITK/pull/6953) fixed `ITKClass.__eq__` comparing only 9 of 10 fields, missing `has_superclass`, which let stub-generation caching reuse a stale pickle. [#6954](https://github.com/InsightSoftwareConsortium/ITK/pull/6954) fixed a pixelType string typo, `SymmetrySecondRankTensor` versus `SymmetricSecondRankTensor`, that broke the WASM round trip for tensor images. [#6996](https://github.com/InsightSoftwareConsortium/ITK/pull/6996) fixed `image_from_vtk_image` trimming a trailing size-1 z dimension for vector-pixel images but not scalar images, so a 2D scalar image round-tripped through VTK came back 3D. [#7151](https://github.com/InsightSoftwareConsortium/ITK/pull/7151) replaced a bare `KeyError('unknown')` in `itk.imread` with a message naming the reported component type and pointing at the fix.
 - **Impact:** #6932 silently broke a documented no-copy contract. Callers relying on in-place mutation through the view got a disconnected copy, with no error raised. #6953, #6954, and #6996 are each a sibling-function inconsistency, one code path handled a case correctly, a nearly identical path next to it did not. #7151 turned an opaque crash into an actionable error.
@@ -106,7 +106,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/keras-team/keras">keras-team/keras</a> ⭐ 64.5k 🔥 +27 today — 2 fixes incl. a broken CircleLoss for dynamic-batch models (Severity 4/5)</summary>
+<summary><a href="https://github.com/keras-team/keras">keras-team/keras</a> ⭐ 64.5k — 2 fixes incl. a broken CircleLoss for dynamic-batch models (Severity 4/5)</summary>
 
 2 merged PRs. [#23860](https://github.com/keras-team/keras/pull/23860) fixed `ops.ndim` returning a symbolic placeholder for dynamic-batch Functional-model inputs, crashing `circle`/`CircleLoss` with a cryptic backend error. [#24201](https://github.com/keras-team/keras/pull/24201) fixed the numpy backend's `divide_no_nan` raising a spurious `RuntimeWarning` on a zero divisor, a case the jax, torch, and TensorFlow backends already handle without warning.
 - **Impact:** #23860 broke a documented loss function for an entire class of models. Any dynamic-batch Functional model hits this, not an edge case. #24201 is a sibling-inconsistency between keras's own backends, numpy warned on a case the other three backends treat as routine and already guard against.
@@ -115,7 +115,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/unstablebuild/rune">unstablebuild/rune</a> ⭐ 1.9k 🔥 +18 today — Fixed a silent argument shift from an empty string in task config (Severity 3/5)</summary>
+<summary><a href="https://github.com/unstablebuild/rune">unstablebuild/rune</a> ⭐ 1.9k — Fixed a silent argument shift from an empty string in task config (Severity 3/5)</summary>
 
 [#219](https://github.com/unstablebuild/rune/pull/219) merged: `BuildPluginArgv`'s `sh -c` fallback joined task args with a plain space, so an empty-string argument collapsed into nothing and silently shifted every later argument one position left.
 - **Impact:** Reachable from ordinary task config. `internal/ide/idetask` builds a task's command directly from user-authored `Args []string` with no guard against an embedded empty string, so a config with one empty arg ran the wrong command with no error.
@@ -131,7 +131,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/NVIDIA/Model-Optimizer">NVIDIA/Model-Optimizer</a> ⭐ 5.8k 🔥 +72 today — 7 quantization/distillation fixes incl. a silently-wrong ONNX axis bug (Severity 4/5)</summary>
+<summary><a href="https://github.com/NVIDIA/Model-Optimizer">NVIDIA/Model-Optimizer</a> ⭐ 5.8k 🔥 +9 today — 7 quantization/distillation fixes incl. a silently-wrong ONNX axis bug (Severity 4/5)</summary>
 
 7 merged PRs in quantization and distillation. [#2645](https://github.com/NVIDIA/Model-Optimizer/pull/2645) fixed `MFTLoss` raising on the ordinary `(batch, seq_len, vocab)` logit shape a language model produces, despite its own docstring allowing it. [#2583](https://github.com/NVIDIA/Model-Optimizer/pull/2583) fixed a negative ONNX `DequantizeLinear` axis, legal per the ONNX spec, being mis-handled when transposing a per-channel-quantized weight. [#2554](https://github.com/NVIDIA/Model-Optimizer/pull/2554) fixed weight-quantization conversion crashing when a `Transpose` sits between `DequantizeLinear` and its consumer, as in MaxViT's attention blocks. [#2567](https://github.com/NVIDIA/Model-Optimizer/pull/2567) fixed `qdq_to_dq()` always writing a converted weight as `int8` regardless of the source zero point's real type, so an unsigned zero point left the weight and zero point disagreeing on type. [#2553](https://github.com/NVIDIA/Model-Optimizer/pull/2553) fixed `ReferenceRunner.run()` retaining one full-graph activation dump per calibration sample, then copying that data a second time before aggregation, so peak memory grew linearly with the calibration set size. [#2575](https://github.com/NVIDIA/Model-Optimizer/pull/2575) fixed AutoCast's FP64-to-FP32 initializer narrowing turning an out-of-range value like `DBL_MAX` into infinity, and a separate underflow path that replaced a too-small value with the target type's smallest subnormal but dropped its sign. [#2867](https://github.com/NVIDIA/Model-Optimizer/pull/2867) fixed ONNX AWQ-Lite's `get_weight_scale` reshaping a weight directly into `(block_size, -1)` to compute a per-block max, which reinterprets the flat buffer instead of slicing contiguous rows, so each block's scale drew from every block_size-th row instead of the rows actually in that block, on the default block size for ONNX INT4 quantization.
 - **Impact:** #2583 matters most. On a square weight, a negative axis converted silently to a model that **runs but computes the wrong output** (max diff 4.09 in the PR's own check), with nothing to flag it. #2645 blocked Minifinetuning-style distillation (arXiv:2506.15702) from working at all on real LM-shaped tensors. #2567 produced a graph `onnx.checker` accepts but ONNX Runtime rejects, silently losing the top half of an unsigned weight's value range. #2553 was the direct cause of the out-of-memory failure reported in issue #2337. #2575's infinity does not stay put, it turns into a NaN at the first `inf - inf` downstream, and `DBL_MAX` is an ordinary way to spell "no bound" on a `Clip`, so this was reachable from a valid FP64 model. #2867 silently skewed the AWQ-Lite search scale on the default ONNX INT4 PTQ path, with no crash or warning to flag the wrong calibration.
@@ -139,7 +139,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/galaxyproject/galaxy">galaxyproject/galaxy</a> ⭐ 1.9k 🔥 +6 today — 2 fixes to error clarity and a regex-anchoring test-assertion bug (Severity 2/5)</summary>
+<summary><a href="https://github.com/galaxyproject/galaxy">galaxyproject/galaxy</a> ⭐ 1.9k — 2 fixes to error clarity and a regex-anchoring test-assertion bug (Severity 2/5)</summary>
 
 2 merged PRs. [#23058](https://github.com/galaxyproject/galaxy/pull/23058) made malformed matched-input tool requests raise a clear `RequestParameterInvalidException` at the API/tool-expansion boundary instead of reaching async job prep. [#24829](https://github.com/galaxyproject/galaxy/pull/24829) fixed `assert_element_text_is` and `assert_attribute_is` anchoring only the end of their regex, so a tool test asserting text `"blastp"` passed against actual output `"superblastp"`.
 - **Impact:** #23058: per issue #22884, malformed matched-input requests were reaching Celery async job prep and surfacing as noisy internal errors instead of a clean request-validation error. #24829 silently hid real tool-output regressions instead of catching them, in test-verification code whose entire job is to catch that kind of regression.
@@ -147,7 +147,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a> ⭐ 27.3k 🔥 +2066 today — Closed a backtick-fence bypass in the bot's own mention-ping guard (Severity 3/5)</summary>
+<summary><a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a> ⭐ 27.4k 🔥 +79 today — Closed a backtick-fence bypass in the bot's own mention-ping guard (Severity 3/5)</summary>
 
 [#439](https://github.com/google/elephant-goldfish-model/pull/439) merged: the bot's own ping-abuse guard wraps bare `@user`/`@org/team` mentions in backticks before posting a PR-review comment. A stray unpaired backtick inside a fenced code block bypassed it, since the stray backtick paired across the fence with an unrelated one and let a real `@mention` sitting between them slip through un-neutralized.
 - **Impact:** A crafted PR comment, prose mentioning a shell backtick for example, got the bot to ping someone irrelevant to the PR, defeating the guard's purpose.
@@ -155,7 +155,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/jordan-gibbs/hyperresearch">jordan-gibbs/hyperresearch</a> ⭐ 5.3k 🔥 +95 today — Fixed a citation-density gate silently passing weak reports (Severity 3/5)</summary>
+<summary><a href="https://github.com/jordan-gibbs/hyperresearch">jordan-gibbs/hyperresearch</a> ⭐ 5.3k 🔥 +4 today — Fixed a citation-density gate silently passing weak reports (Severity 3/5)</summary>
 
 2 merged PRs. [#202](https://github.com/jordan-gibbs/hyperresearch/pull/202) fixed the citation-density ship-gate counting every bracketed reference in a report's own Sources/References listing, not only its body. [#131](https://github.com/jordan-gibbs/hyperresearch/pull/131) vectorized `semantic_search`'s per-candidate cosine scoring into a single numpy matmul, per the maintainer's own ask in #59.
 - **Impact:** #202 meant a report whose body made claims with few or no real citations still cleared the citation-density floor purely because its bibliography had many numbered entries, the exact failure mode the gate exists to catch.
@@ -163,7 +163,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/nilearn/nilearn">nilearn/nilearn</a> ⭐ 1.5k 🔥 +2 today — 3 fixes for crashes/silent data loss on documented-valid inputs (Severity 3/5)</summary>
+<summary><a href="https://github.com/nilearn/nilearn">nilearn/nilearn</a> ⭐ 1.5k — 3 fixes for crashes/silent data loss on documented-valid inputs (Severity 3/5)</summary>
 
 3 merged PRs. [#6709](https://github.com/nilearn/nilearn/pull/6709) fixed `clean_img` reshaping its output using the raw `sample_mask` argument's shape instead of `clean()`'s actual output shape. [#6726](https://github.com/nilearn/nilearn/pull/6726) fixed the multi-image maskers merging high-variance confounds into a per-image `list`/`tuple` confound entry with `confounds[i] += hv_confounds`, which falls through to `ndarray.__radd__` and tries to broadcast-add instead of appending the new confound source. [#6775](https://github.com/nilearn/nilearn/pull/6775) fixed `first_level_from_bids` silently discarding the `sample_mask` that `load_confounds()` computes for a requested `"scrub"` strategy, so a caller asking for motion-scrubbing got no indication the flagged volumes were never excluded from the model.
 - **Impact:** #6709 crashed with `ValueError: cannot reshape array` whenever a boolean `sample_mask` was passed without `mask_img`, a combination `clean()`'s own docs describe as valid. #6726 raised a shape-mismatch error on the exact `list`/`tuple` confound format the maskers' own docstring documents as valid, whenever `high_variance_confounds=True`. #6775 meant a user who explicitly requested scrubbing got a model fit on unscrubbed data with no warning, the opposite of what they asked for.
@@ -171,7 +171,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/pydicom/pydicom">pydicom/pydicom</a> ⭐ 2.2k 🔥 +7 today — 2 fixes incl. silently wrong pixel values from an LUT clipping bug (Severity 4/5)</summary>
+<summary><a href="https://github.com/pydicom/pydicom">pydicom/pydicom</a> ⭐ 2.2k — 2 fixes incl. silently wrong pixel values from an LUT clipping bug (Severity 4/5)</summary>
 
 2 merged PRs. [#2428](https://github.com/pydicom/pydicom/pull/2428) mirrored `DSfloat`'s NaN-equality fix onto `DSdecimal`, so two NaN-valued DS elements compare equal under `config.use_DS_decimal = True` too. [#2382](https://github.com/pydicom/pydicom/pull/2382) fixed `apply_voi()`/`apply_modality_lut()` casting LUT indices into a too-narrow dtype before clipping, so out-of-range values wrapped instead of being clamped.
 - **Impact:** #2428 broke structural dataset-equality checks (`ds == deepcopy(ds)`) for the decimal backing class specifically. #2382 made an 8-bit LUT with 4096 entries, the routine way to display 12-bit data on an 8-bit display, silently return wrong pixel values with no warning.
@@ -179,7 +179,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/scverse/scanpy">scverse/scanpy</a> ⭐ 2.6k 🔥 +9 today — Fixed Ingest silently using a truncated PCA representation (Severity 4/5)</summary>
+<summary><a href="https://github.com/scverse/scanpy">scverse/scanpy</a> ⭐ 2.6k 🔥 +2 today — Fixed Ingest silently using a truncated PCA representation (Severity 4/5)</summary>
 
 [#4401](https://github.com/scverse/scanpy/pull/4401) merged: `Ingest` fell back to a hardcoded `settings.N_PCS` (50) whenever the reference `adata`'s stored neighbor params recorded neither `use_rep` nor `n_pcs`, exactly the state `pp.neighbors()` leaves with its own defaults.
 - **Impact:** Whenever more than 50 PCs were computed, for example `sc.pp.pca(adata, n_comps=100)`, `Ingest` silently built its KNN index in a different, truncated representation than the one that produced the reference neighbor graph. No error, only a quietly wrong embedding and label mapping for `sc.tl.ingest`.
@@ -203,7 +203,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/udgamlabs/shruti">udgamlabs/shruti</a> ⭐ 18 🔥 +3 today — Browser demo skipped its SHA-256 model-integrity check on cache hits (Severity 2/5)</summary>
+<summary><a href="https://github.com/udgamlabs/shruti">udgamlabs/shruti</a> ⭐ 18 — Browser demo skipped its SHA-256 model-integrity check on cache hits (Severity 2/5)</summary>
 
 [#1](https://github.com/udgamlabs/shruti/pull/1) merged: the browser demo's `getModel()` only checked a 4-byte magic number on a Cache Storage hit, skipping the SHA-256 check that the Python/shell paths always run.
 - **Impact:** The model URL points at a mutable `main` ref, so a returning browser user with the old file cached would keep silently running a stale, mismatched model with no warning if the upstream model were ever replaced.
@@ -227,7 +227,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/NeuroTechX/moabb">NeuroTechX/moabb</a> ⭐ 1.1k 🔥 +6 today — Fixed MotorImagery silently ignoring n_classes unlike its sibling class (Severity 3/5)</summary>
+<summary><a href="https://github.com/NeuroTechX/moabb">NeuroTechX/moabb</a> ⭐ 1.1k — Fixed MotorImagery silently ignoring n_classes unlike its sibling class (Severity 3/5)</summary>
 
 [#1361](https://github.com/NeuroTechX/moabb/pull/1361) merged: `MotorImagery.used_events` collected every event in a dataset regardless of `n_classes`, while its sibling `FilterBankMotorImagery.used_events` correctly stopped once it reached `n_classes`.
 - **Impact:** A user who set `n_classes` on `MotorImagery` without an explicit `events` list silently got however many classes the dataset had, not the number requested, since the unfiltered result fed directly into `EventsToLabels` with no truncation downstream.
@@ -236,7 +236,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/SpikeInterface/spikeinterface">SpikeInterface/spikeinterface</a> ⭐ 886 🔥 +2 today — Fixed a stale histogram-bin default silently inflating the spike-count floor (Severity 3/5)</summary>
+<summary><a href="https://github.com/SpikeInterface/spikeinterface">SpikeInterface/spikeinterface</a> ⭐ 886 — Fixed a stale histogram-bin default silently inflating the spike-count floor (Severity 3/5)</summary>
 
 [#4943](https://github.com/SpikeInterface/spikeinterface/pull/4943) merged: `compute_amplitude_cutoffs()`'s own `num_histogram_bins` default stayed at 500, while its own docstring, its sibling `AmplitudeCutoff.metric_params`, and the low-level helper it wraps all default to 100.
 - **Impact:** With `amplitudes_bins_min_ratio=5`, the stale default silently raised the spike-count floor a unit needs before `amplitude_cutoff` stops returning `NaN`, from 500 spikes to 2500 spikes, for anyone calling the function directly without an explicit override. A prior fix (#4415) corrected the sibling defaults after a regression but missed this one.
@@ -276,7 +276,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 <details>
-<summary><a href="https://github.com/udgamlabs/drishya-tiny">udgamlabs/drishya-tiny</a> ⭐ 5 🔥 +2 today — 2 fixes: a silent partial-CSV write and a tensor-comparison crash (Severity 3/5)</summary>
+<summary><a href="https://github.com/udgamlabs/drishya-tiny">udgamlabs/drishya-tiny</a> ⭐ 5 — 2 fixes: a silent partial-CSV write and a tensor-comparison crash (Severity 3/5)</summary>
 
 [#1](https://github.com/udgamlabs/drishya-tiny/pull/1) merged, two fixes: `make_clip_ids.py` wrote its output CSV directly to the real `--out` path while iterating shards, and only checked the `--expect` row count after all rows were already written. `vbench_generate.py`'s `run_jobs` recovered a job's batch position with `chunk.index(j)`, which falls through to tuple equality.
 - **Impact:** A failed `--expect` check in `make_clip_ids.py` left a wrong or partial CSV sitting at the real output path, so a downstream trainer would load it with no indication anything was wrong. In `vbench_generate.py`, two i2v jobs sharing the same `prompt_en` but pointing at different source images made `chunk.index(j)` fall through to comparing image tensors directly, and `PyObject_IsTrue` on a multi-element tensor crashed the entire run with "Boolean value of Tensor with more than one element is ambiguous."
@@ -284,7 +284,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 <details>
-<summary><a href="https://github.com/neuropsychology/NeuroKit">neuropsychology/NeuroKit</a> ⭐ 2.5k 🔥 +15 today — Fixed the 2010 QRS detector silently dropping a beat at recording end (Severity 3/5)</summary>
+<summary><a href="https://github.com/neuropsychology/NeuroKit">neuropsychology/NeuroKit</a> ⭐ 2.5k 🔥 +1 today — Fixed the 2010 QRS detector silently dropping a beat at recording end (Severity 3/5)</summary>
 
 [#1257](https://github.com/neuropsychology/NeuroKit/pull/1257) merged: the legacy 2010 Elgendi QRS detector only emits a detection on a falling edge that closes an open block, so a block still open when the signal ends, meaning the last heartbeat falls near the recording's end, is silently dropped. The newer 2013 variant already handles this exact edge case, with its own regression test.
 - **Impact:** Any recording whose last heartbeat lands within the detector's QRS-duration window of the signal's end loses that beat with no warning, an ordinary recording-boundary case, not a contrived input.
@@ -293,7 +293,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 60.9k 🔥 +1174 today — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 61.0k 🔥 +58 today — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
 
 6 merged PRs, all authored and merged under my own account, distinct from the co-authored credit below. [#1133](https://github.com/Imbad0202/academic-research-skills/pull/1133) added a Claim Decomposition pass to `source_verification_agent.md`'s factual-claim-verification section, closing issue #1128. [#1132](https://github.com/Imbad0202/academic-research-skills/pull/1132) fixed the committee-correspondence pointer test covering four pointer files but missing a fifth, `commands/ars-revision-coach.md`, which also carried a paraphrased pointer sentence instead of the canonical one the other four files use. [#965](https://github.com/Imbad0202/academic-research-skills/pull/965) fixed a paired `exception`/`exception_reason` lint check treating a null `exception_reason` as present, since `str(None)` is the non-empty string `"None"`, a bug a sibling validator had already fixed but this file never received. [#963](https://github.com/Imbad0202/academic-research-skills/pull/963) fixed a fixture-manifest lint comparing paths with `str(Path)` instead of `.as_posix()`, so on Windows every git-tracked fixture file reported as an orphan even when correctly declared. [#956](https://github.com/Imbad0202/academic-research-skills/pull/956) fixed a test's `match=` regex passed as a plain string instead of raw, the lone outlier against every other regex in the suite and a pattern Python is moving toward rejecting outright. [#1130](https://github.com/Imbad0202/academic-research-skills/pull/1130) made `run_guard.sh` prefer a non-WindowsApps Python interpreter on a real MINGW/MSYS/Cygwin shell, avoiding a WindowsApps App Execution Alias that leaks memory on every launch through a known upstream bug in the Python Install Manager.
 - **Impact:** #1133 closed a real capability gap the maintainer had scoped out in #1128. #1132 closed a blind spot in the repo's own compliance check, the exact kind of drift that check exists to catch. #963 made a CI lint fail on every run for a Windows contributor regardless of what they changed. #965 closed the same silent-pass gap its sibling validator had already fixed. #1130 avoids a per-launch memory leak on an affected Windows setup, falling through unchanged to the prior behavior on every other platform.
@@ -301,7 +301,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 <details>
-<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 31.6k 🔥 +1076 today — Fixed a hardcoded color literal bypassing the shared theme system (Severity 1/5)</summary>
+<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 31.7k 🔥 +68 today — Fixed a hardcoded color literal bypassing the shared theme system (Severity 1/5)</summary>
 
 [#64](https://github.com/wheresryan22/anatomy/pull/64) fixed the ripple-tank example's ink colour reading from a hardcoded inline GLSL literal instead of the shared per-theme fixed-uniform object every other tuned constant in the same file already used.
 - **Impact:** The repo's own house rules state colours are tokens with a light and dark value, never literals in a figure's shader. This one line had drifted from that rule and from the rest of its own file, low risk to notice by eye since the two themes never render side by side, exactly the kind of inconsistency a line-by-line audit catches.
@@ -309,7 +309,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 <details>
-<summary><a href="https://github.com/NVIDIA-BioNeMo/nvMolKit">NVIDIA-BioNeMo/nvMolKit</a> ⭐ 288 🔥 +1 today — Fixed a CUDA out-of-bounds crash on non-contiguous conformer indices (Severity 3/5)</summary>
+<summary><a href="https://github.com/NVIDIA-BioNeMo/nvMolKit">NVIDIA-BioNeMo/nvMolKit</a> ⭐ 288 — Fixed a CUDA out-of-bounds crash on non-contiguous conformer indices (Severity 3/5)</summary>
 
 [#454](https://github.com/NVIDIA-BioNeMo/nvMolKit/pull/454) fixed `Device3DResult.dense()` sizing its conformer axis from the largest per-molecule conformer count instead of the actual conformer-index range in use, so a molecule whose surviving conformer indices were non-contiguous, after an earlier stage dropped a zero-conformer entry, indexed past the sized axis.
 - **Impact:** Reproduced directly against the isolated indexing arithmetic: a molecule with conformers at indices 0 and 2 alongside one with a single conformer at index 0 raised a CUDA out-of-bounds device-side assert on `main`, a routine shape once any molecule in a batch produces zero conformers, which `Device3DResult`'s own docstring says to expect.
@@ -317,7 +317,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 <details>
-<summary><a href="https://github.com/sunlabuiuc/PyHealth">sunlabuiuc/PyHealth</a> ⭐ 1.7k 🔥 +9 today — Fixed forward-fill writing 0.0 instead of NaN, corrupting a later visit's padding (Severity 3/5)</summary>
+<summary><a href="https://github.com/sunlabuiuc/PyHealth">sunlabuiuc/PyHealth</a> ⭐ 1.7k — Fixed forward-fill writing 0.0 instead of NaN, corrupting a later visit's padding (Severity 3/5)</summary>
 
 [#1515](https://github.com/sunlabuiuc/PyHealth/pull/1515) fixed `NestedFloatsProcessor`'s forward-fill mode writing a literal `0.0` instead of `NaN` for a leading gap, a visit with no prior valid visit yet, so that `0.0` was later treated as a real observation and carried forward into a different, later visit's own forward-filled padding column, silently overwriting the value that visit's own fill should have produced.
 - **Impact:** Two existing tests already exercised the exact triggering shape but only checked the leading visit's own zeros, never the later real visit's forward-filled padding, letting the bug sit uncaught. A patient's first visit having an unobserved value is routine in EHR data, not a contrived input.
@@ -325,7 +325,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 <details>
-<summary><a href="https://github.com/opencv/opencv">opencv/opencv</a> ⭐ 92.1k 🔥 +209 today — Fixed an intermittent segfault from an out-of-bounds read across sibling norm ops (Severity 3/5)</summary>
+<summary><a href="https://github.com/opencv/opencv">opencv/opencv</a> ⭐ 92.1k 🔥 +3 today — Fixed an intermittent segfault from an out-of-bounds read across sibling norm ops (Severity 3/5)</summary>
 
 [#30884](https://github.com/opencv/opencv/pull/30884) fixed an intermittent segfault in the IPP HAL path behind masked float32 `minMaxIdx`/`norm`, which read a few bytes past the end of the mask buffer, crashing only when the next page happened to be unmapped. The same unguarded over-read turned out to affect every sibling masked 32f IPP norm primitive (`NORM_L1`/`NORM_L2`, the relative two-image norm, and the plain two-image norm), not only the originally reported `NORM_INF` path.
 - **Impact:** Reachable through `cv2.goodFeaturesToTrack(image, mask=mask)`, which calls the affected `minMaxIdx` internally, so ordinary feature-detection code crashed with no indication why, since the bug only manifests when memory layout happens to place an unmapped page right after the mask.
@@ -373,7 +373,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 <details>
-<summary><a href="https://github.com/Project-MONAI/MONAILabel">Project-MONAI/MONAILabel</a> ⭐ 924 — Fixed DICOM-SEG exports losing segment display color on one export path (Severity 2/5)</summary>
+<summary><a href="https://github.com/Project-MONAI/MONAILabel">Project-MONAI/MONAILabel</a> ⭐ 925 🔥 +1 today — Fixed DICOM-SEG exports losing segment display color on one export path (Severity 2/5)</summary>
 
 [#1939](https://github.com/Project-MONAI/MONAILabel/pull/1939) merged: fixed the highdicom DICOM-SEG export path building every `SegmentDescription` without a `display_color`, leaving `RecommendedDisplayCIELabValue` unset, the same user-visible symptom as #1751 but reached through the highdicom path instead of the ITK/dcmqi path #1909 had already fixed, which explicitly left this path for a follow-up. Reused the ITK path's own color source (per-segment color, falling back to `GENERIC_ANATOMY_COLORS`) through highdicom's own `CIELabColor.from_rgb`.
 - **Impact:** Every DICOM-SEG export produced through the highdicom path rendered with no anatomically meaningful color in any downstream viewer, a usability regression rather than a crash, identical in symptom to a gap a sibling code path had already closed.
@@ -381,10 +381,11 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 
+
 ### Co-authored credit (not in contributor graph)
 
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 60.9k 🔥 +1174 today — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 61.0k 🔥 +58 today — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
 
 Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imbad0202/academic-research-skills/pull/457)). The maintainer liked the pointer-file approach and rebuilt it with corrections as [#465](https://github.com/Imbad0202/academic-research-skills/pull/465) (merged), crediting the idea through `Co-authored-by`.
 - **Note:** GitHub's contributor graph is built from the git author field only and omits co-author trailers. This credit is real and verifiable in the merged commit, though it will not show as a contributor avatar.
@@ -408,7 +409,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 | [Moqri-Lab/APOE4.science](https://github.com/Moqri-Lab/APOE4.science) | 0 | [#23](https://github.com/Moqri-Lab/APOE4.science/pull/23) | fix: forest-plot caption claimed East Asian cohorts were in the 68,756 total shown |
 | [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) | 0 | [#16](https://github.com/Moqri-Lab/KnowledgeMap/pull/16) | Remove unused drugpos dict and a dl dict immediately overwritten by a second one |
 | [moqri/expert-wiki](https://github.com/moqri/expert-wiki) | 0 | [#111](https://github.com/moqri/expert-wiki/pull/111) | fix: remove unreachable and colleagues branch from cite_name |
-| [open-h/open-h-mrd](https://github.com/open-h/open-h-mrd) | 31 | [#1](https://github.com/open-h/open-h-mrd/pull/1) | Fix README typo and broken Discord link markdown |
+| [open-h/open-h-mrd](https://github.com/open-h/open-h-mrd) | 32 | [#1](https://github.com/open-h/open-h-mrd/pull/1) | Fix README typo and broken Discord link markdown |
 | [AIdoGood/AIdoGood](https://github.com/AIdoGood/AIdoGood) | 3 | [#56](https://github.com/AIdoGood/AIdoGood/pull/56) | fix: shared project links show no preview on social media (#4) |
 | [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#253](https://github.com/bio-learn/biolearn/pull/253) | fix: stop two examples from crashing on the DownSyndrome model (#249) |
 | [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) | 0 | [#15](https://github.com/Moqri-Lab/KnowledgeMap/pull/15) | fix: node_var and per-edge items order was nondeterministic across builds |
@@ -465,8 +466,8 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 | [NVIDIA-NeMo/Nemotron](https://github.com/NVIDIA-NeMo/Nemotron) | 2.7k | [#401](https://github.com/NVIDIA-NeMo/Nemotron/pull/401) | Isolate non-default config artifacts in nano3/super3/ultra3/omni3 data prep |
 | [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1559](https://github.com/TorchIO-project/torchio/pull/1559) | Fix SequentialLabels computing remapping from only the first batch sample |
 | [Imbad0202/experiment-agent](https://github.com/Imbad0202/experiment-agent) | 228 | [#12](https://github.com/Imbad0202/experiment-agent/pull/12) | Match study_manager_agent.md's participant-data wording to SKILL.md (#11 item 2) |
-| [google-research/timesfm](https://github.com/google-research/timesfm) | 36.4k | [#579](https://github.com/google-research/timesfm/pull/579) | Fix MLX signed_log giving zero gradient at x == 0 |
-| [google-research/dream-rsi](https://github.com/google-research/dream-rsi) | 126 | [#1](https://github.com/google-research/dream-rsi/pull/1) | Fix CodexAgent leaving orphaned subprocesses on timeout/shutdown |
+| [google-research/timesfm](https://github.com/google-research/timesfm) | 36.5k | [#579](https://github.com/google-research/timesfm/pull/579) | Fix MLX signed_log giving zero gradient at x == 0 |
+| [google-research/dream-rsi](https://github.com/google-research/dream-rsi) | 128 | [#1](https://github.com/google-research/dream-rsi/pull/1) | Fix CodexAgent leaving orphaned subprocesses on timeout/shutdown |
 | [NVIDIA/auto-ontology](https://github.com/NVIDIA/auto-ontology) | 20.3k | [#537](https://github.com/NVIDIA/auto-ontology/pull/537) | Cap _short_table_block's columns like _shown_columns does |
 | [timeseriesAI/tsai](https://github.com/timeseriesAI/tsai) | 6.2k | [#990](https://github.com/timeseriesAI/tsai/pull/990) | Fix TSNormalize(by_sample=True) corrupting variables excluded from a listy by_var |
 | [CamDavidsonPilon/lifelines](https://github.com/CamDavidsonPilon/lifelines) | 2.6k | [#1721](https://github.com/CamDavidsonPilon/lifelines/pull/1721) | Fix swapped lower/upper confidence interval columns in BreslowFlemingHarringtonFitter |
@@ -476,7 +477,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 | [neuralinkcorp/datarepo](https://github.com/neuralinkcorp/datarepo) | 218 | [#87](https://github.com/neuralinkcorp/datarepo/pull/87) | Accept ISO date/datetime strings in ParquetTable filters |
 | [NVIDIA/Model-Optimizer](https://github.com/NVIDIA/Model-Optimizer) | 5.8k | [#3291](https://github.com/NVIDIA/Model-Optimizer/pull/3291) | fix(quantization): pad MXFP4QTensor blocks like its sibling QTensor types |
 | [Project-MONAI/MONAI](https://github.com/Project-MONAI/MONAI) | 8.9k | [#9268](https://github.com/Project-MONAI/MONAI/pull/9268) | fix(metrics): SurfaceDistanceMetric leaks inf for ignore_index channel |
-| [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | 31.6k | [#150](https://github.com/wheresryan22/anatomy/pull/150) | print.mjs: also look in the Windows Playwright cache for Chrome |
+| [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | 31.7k | [#150](https://github.com/wheresryan22/anatomy/pull/150) | print.mjs: also look in the Windows Playwright cache for Chrome |
 | [google-deepmind/neural_testbed](https://github.com/google-deepmind/neural_testbed) | 192 | [#9](https://github.com/google-deepmind/neural_testbed/pull/9) | Fix correlated PRNG keys in GaussianSampleKL.kl_estimate |
 | [google-deepmind/alphagenome_research](https://github.com/google-deepmind/alphagenome_research) | 944 | [#30](https://github.com/google-deepmind/alphagenome_research/pull/30) | Mask opposite-strand tracks in GeneIntervalScorer.finalize_interval |
 | [Lightning-AI/pytorch-lightning](https://github.com/Lightning-AI/pytorch-lightning) | 31.5k | [#22145](https://github.com/Lightning-AI/pytorch-lightning/pull/22145) | Fix step-interval scheduler frequency under gradient accumulation |
@@ -487,12 +488,12 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 | [NVIDIA-BioNeMo/RNAPro](https://github.com/NVIDIA-BioNeMo/RNAPro) | 104 | [#7](https://github.com/NVIDIA-BioNeMo/RNAPro/pull/7) | Fix get_prot_nuc_frame checking only the first frame atom |
 | [NVIDIA-BioNeMo/megalodon](https://github.com/NVIDIA-BioNeMo/megalodon) | 28 | [#2](https://github.com/NVIDIA-BioNeMo/megalodon/pull/2) | Fix double-indexing of batch in discrete_fm interpolate_edges |
 | [NVIDIA-BioNeMo/warpKAN](https://github.com/NVIDIA-BioNeMo/warpKAN) | 5 | [#1](https://github.com/NVIDIA-BioNeMo/warpKAN/pull/1) | Fix order-3/4 backward B-spline kernels excluding left grid boundary |
-| [NVIDIA-BioNeMo/bionemo-agent-toolkit](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit) | 540 | [#61](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/pull/61) | Fix ColabFold MSA script dropping selenomethionine (MSE) residues |
+| [NVIDIA-BioNeMo/bionemo-agent-toolkit](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit) | 542 | [#61](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/pull/61) | Fix ColabFold MSA script dropping selenomethionine (MSE) residues |
 | [NVIDIA/NemoClaw](https://github.com/NVIDIA/NemoClaw) | 23.2k | [#13925](https://github.com/NVIDIA/NemoClaw/pull/13925) | Enforce Hermes's 64k Ollama context-window floor on inference set, no… |
 | [NVIDIA/DeepLearningExamples](https://github.com/NVIDIA/DeepLearningExamples) | 14.9k | [#1470](https://github.com/NVIDIA/DeepLearningExamples/pull/1470) | Fix BERT pretraining periodic loss logging to average across all ranks |
 | [NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | 18.8k | [#8649](https://github.com/NVIDIA/Megatron-LM/pull/8649) | Fix AbsorbedMLA to respect explicit config.softmax_scale override |
 | [NVIDIA/TensorRT](https://github.com/NVIDIA/TensorRT) | 13.5k | [#4900](https://github.com/NVIDIA/TensorRT/pull/4900) | Resolve negative axis in ScatterElements plugin before indexing Dims |
-| [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 60.9k | [#1020](https://github.com/Imbad0202/academic-research-skills/pull/1020) | fix(socratic): scope three unscoped rules to goal-oriented mode (#991) |
+| [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) | 61.0k | [#1020](https://github.com/Imbad0202/academic-research-skills/pull/1020) | fix(socratic): scope three unscoped rules to goal-oriented mode (#991) |
 | [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1541](https://github.com/TorchIO-project/torchio/pull/1541) | Fix Crop/CropOrPad silently leaving a fully-cropped axis uncropped |
 | [NVIDIA/Deep-Learning-Accelerator-SW](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW) | 241 | [#42](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW/pull/42) | Cast scale to float in save_scales to keep it JSON-serializable |
 | [Proximal-Labs/frontier-swe](https://github.com/Proximal-Labs/frontier-swe) | 240 | [#88](https://github.com/Proximal-Labs/frontier-swe/pull/88) | dart-style-haskell: fix instruction.md reference to nonexistent test dir |
@@ -519,9 +520,9 @@ Owners of the repos above where a PR has merged, tagged rather than named.
 ---
 
 <!-- CUMULATIVE-STARS:START -->
-**337.1k combined stars** across the 41 repos above (sum of each repo's current count, not a dedup of my own contribution).
+**337.4k combined stars** across the 41 repos above (sum of each repo's current count, not a dedup of my own contribution).
 <!-- CUMULATIVE-STARS:END -->
 
 <!-- LAST-UPDATED:START -->
-This page refreshes automatically every day around 13:00 UTC (1:00 PM UTC) via GitHub Actions. Last run: 2026-12-16 06:11 UTC.
+This page refreshes automatically every day around 13:00 UTC (1:00 PM UTC) via GitHub Actions. Last run: 2026-12-16 23:44 UTC.
 <!-- LAST-UPDATED:END -->
