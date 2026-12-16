@@ -46,6 +46,13 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 ### Contributor repos (merged)
 
+**Highlights:**
+- Closed an SSRF/private-host bypass in [MakazhanAlpamys/Soup](https://github.com/MakazhanAlpamys/Soup) reachable from the whole request path, not one call site ([#625](https://github.com/MakazhanAlpamys/Soup/pull/625))
+- Found [ITK](https://github.com/InsightSoftwareConsortium/ITK) silently returning a disconnected copy where the documented contract promised an in-place view, with no error raised ([#6932](https://github.com/InsightSoftwareConsortium/ITK/pull/6932))
+- Fixed a negative-axis bug in [NVIDIA/Model-Optimizer](https://github.com/NVIDIA/Model-Optimizer) that let a quantized model run and silently compute the wrong output, max diff 4.09 in the PR's own check ([#2583](https://github.com/NVIDIA/Model-Optimizer/pull/2583))
+- Fixed [pydicom](https://github.com/pydicom/pydicom) silently returning wrong pixel values from an LUT clipping bug on the routine 12-bit-to-8-bit clinical display path ([#2382](https://github.com/pydicom/pydicom/pull/2382))
+- Fixed [scanpy](https://github.com/scverse/scanpy)'s `Ingest` silently falling back to a truncated 50-PC representation, quietly mismatching the reference neighbor graph it's supposed to map onto ([#4401](https://github.com/scverse/scanpy/pull/4401))
+
 <details>
 <summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.2k 🔥 +149 today — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
 
