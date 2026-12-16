@@ -25,7 +25,7 @@ merged_count=$(wc -l < /tmp/merged_repos.txt | tr -d ' ')
 contributor_repo_count=$(sort -u /tmp/merged_repos.txt | wc -l | tr -d ' ')
 
 echo "Fetching open PRs for $USER (excluding own repos)..."
-gh search prs --author "$USER" --state open --limit 100 \
+gh search prs --author "$USER" --state open --limit 200 \
   --json repository,number,title \
   --jq "[.[] | select(.repository.nameWithOwner | startswith(\"$USER/\") | not)] | .[] | [.repository.nameWithOwner, (.number|tostring), .title] | @tsv" \
   > /tmp/open_prs_all.tsv
