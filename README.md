@@ -232,49 +232,34 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 
 #### [AIdoGood/AIdoGood](https://github.com/AIdoGood/AIdoGood) ⭐ 3 — Open, community-run directory of AI-for-good volunteer projects in health and science, with mentors, project leads and volunteers.
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#25](https://github.com/AIdoGood/AIdoGood/pull/25) merged: Fix #24: show the commit count as plain text, not a link
-[#9](https://github.com/AIdoGood/AIdoGood/pull/9) merged: fix: keep the higher issues/prs count, same as commits
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
+2 merged PRs. [#25](https://github.com/AIdoGood/AIdoGood/pull/25) fixed the commit-count stat linking to `volunteers.html` as if it were a second, separate "Commits" page that doesn't exist, rendering it as plain text instead, matching no other change to the project/volunteer links. [#9](https://github.com/AIdoGood/AIdoGood/pull/9) fixed `update_volunteers.py` silently overwriting a hand-corrected `issues`/`prs` count on every scheduled run, since only the `commits` field already kept the higher of the hand-checked and freshly-fetched values.
+- **Impact:** #9 meant a volunteer's manually-corrected issue or PR count got silently wiped the next time the hourly Action ran, with no error or warning. #25 was a cosmetic dead-link-shaped inconsistency with no data effect.
+- **Severity:** 2/5 for #9, real silent data loss on a low-stakes stat, reproduced locally before and after the fix. 1/5 for #25, display-only.
 
 #### [AIdoGood/john](https://github.com/AIdoGood/john) ⭐ 0 — Help find a diagnosis for John, a patient with Ehlers-Danlos syndrome and an undiagnosed condition, using his openly shared clinical and genomic data.
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#1](https://github.com/AIdoGood/john/pull/1) merged: Review the 2019 Undiagnosed-1 team write-ups
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
+[#1](https://github.com/AIdoGood/john/pull/1) merged: reviewed what each of the twelve 2019 Undiagnosed-1 hackathon teams actually found in their own write-ups, separating two teams' concrete genetic leads (ALDOB compound-heterozygous variants pointing at hereditary fructose intolerance; four AZGEN candidate genes tied to specific symptoms) from four teams' unresolved hypotheses and seven teams whose only record is an unreviewed slide deck, then listed open questions the 2019 teams themselves left unanswered, including that none of them checked a known Ehlers-Danlos collagen gene despite that being the patient's existing diagnosis.
+- **Impact:** Replaces twelve scattered, six-year-old hackathon records with one document telling a current volunteer what's worth re-examining (confirming the ALDOB variants, re-checking AZGEN's genes against current ClinVar/gnomAD) versus what's still just unreviewed speculation.
+- **Severity:** Not a code fix, so the 1-5 scale doesn't apply cleanly; the contribution is a sourced literature summary with no new claims of its own, scoped to what each 2019 team's own text actually says.
 
 #### [Moqri-Lab/APOE4.science](https://github.com/Moqri-Lab/APOE4.science) ⭐ 0 — Community resource for people with two copies of APOE4: evidence, drugs, trials, data resources and papers, with every figure linked to its source.
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#3](https://github.com/Moqri-Lab/APOE4.science/pull/3) merged: fix: compute the footer Last reviewed date from the newest update
-[#2](https://github.com/Moqri-Lab/APOE4.science/pull/2) merged: fix: hint that the mobile nav scrolls instead of cutting it off silently
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
+2 merged PRs. [#3](https://github.com/Moqri-Lab/APOE4.science/pull/3) fixed the footer's "Last reviewed" date being hardcoded to November while the What's New list already carried December entries, by computing it from the newest update instead. [#2](https://github.com/Moqri-Lab/APOE4.science/pull/2) added a 28px fade at the edge of the mobile nav bar, since the horizontally-scrolling nav had no visible scrollbar on iOS Safari or Android Chrome under 640px width, so the last link looked cut off mid-word with no hint there was more to scroll to.
+- **Impact:** #3 meant the site's own "last reviewed" claim was already a month stale the moment it shipped, on a site whose entire premise is that every figure is linked to a source. #2 closed a real discoverability gap on a specific device/width combination, not a crash.
+- **Severity:** 2/5 for #3, a stale trust-signal rather than wrong content. 1/5 for #2, a CSS-only usability fix.
 
 #### [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) ⭐ 0 — Literature-based causal map of Alzheimer's disease mechanisms, from genetic and non-genetic causes to dementia, with every arrow backed by quotes from published papers.
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#3](https://github.com/Moqri-Lab/KnowledgeMap/pull/3) merged: data: add two 2023 TREM2-agonist studies to the contested microglia-tau step
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
+[#3](https://github.com/Moqri-Lab/KnowledgeMap/pull/3) merged: reviewed 10 contested/proposed causal steps against recent literature; 9 held up unchanged, but the microglial-tau edge (`mg_e26`) carried only a 2017 genetic-knockout paper and a 2019 depletion paper, missing two more recent pharmacological TREM2-agonist studies that disagree with each other, Jain 2023 (worsens tau seeding) versus Fassler 2023 (reduces tau pathology). Added both, quotes verified against their Europe PMC abstracts.
+- **Impact:** The edge's note previously implied the microglia-tau question rested only on older genetic knockout data; it now reflects that direct pharmacological tests of the same TREM2 pathway reach opposite conclusions, a materially more current and more contested picture than the two older studies alone conveyed.
+- **Severity:** Not a code fix; a sourced data addition to a knowledge graph, scoped to one contested edge out of ten checked.
 
 #### [Moqri-Lab/hospitals](https://github.com/Moqri-Lab/hospitals) ⭐ 1 — Open catalog of where every US hospital publishes its price transparency files: cms-hpt.txt entries, direct price-file links and a compliance map.
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#87](https://github.com/Moqri-Lab/hospitals/pull/87) merged: fix: owners.py and care_compare_ccns.py had no shrink guard
-[#77](https://github.com/Moqri-Lab/hospitals/pull/77) merged: fix: record a TLS certificate error on price-link checks
-[#75](https://github.com/Moqri-Lab/hospitals/pull/75) merged: fix: a manual website source was credited to Claude
-[#55](https://github.com/Moqri-Lab/hospitals/pull/55) merged: fix: scope the jefferson rule to PA/NJ
-[#54](https://github.com/Moqri-Lab/hospitals/pull/54) merged: fix: the last three cross-state matches from #9
-[#53](https://github.com/Moqri-Lab/hospitals/pull/53) merged: fix: three wrong website matches, two missing ones added (closes #14, #15)
-[#49](https://github.com/Moqri-Lab/hospitals/pull/49) merged: fix: 18 specific system rules never applied, shadowed by an earlier broad one
-[#42](https://github.com/Moqri-Lab/hospitals/pull/42) merged: fix: state-code exclusions in system rules were never case-sensitive
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
+8 merged PRs, a mix of silent-write-loss guards and data-quality fixes on a scraped price-transparency registry. [#87](https://github.com/Moqri-Lab/hospitals/pull/87) extended the repo's existing shrink-guard pattern to the two scripts that lacked it, `owners.py` and `care_compare_ccns.py`, closing a path where a mostly-empty API response could silently overwrite three committed CSVs (9,139/22,638/6,969 rows) with near-zero rows. [#77](https://github.com/Moqri-Lab/hospitals/pull/77) fixed a TLS-certificate error during a price-file check being swallowed and reported as "no price file," affecting 322 hospitals, by reusing the classifier the text-file check already had. [#75](https://github.com/Moqri-Lab/hospitals/pull/75) fixed a volunteer-checked website being credited to "Claude" in the site's own sourcing columns, since `per_source()` only recognized `"llm"` as distinct and folded every other source into `web_claude`. [#55](https://github.com/Moqri-Lab/hospitals/pull/55), [#54](https://github.com/Moqri-Lab/hospitals/pull/54), and [#53](https://github.com/Moqri-Lab/hospitals/pull/53) each fixed cross-state or wrong-system mismatches in the regex-based hospital-to-system matcher (a bare `\bjefferson\b` catching any state regardless of the two it actually operates in; three wrong website matches; two missing ones). [#49](https://github.com/Moqri-Lab/hospitals/pull/49) found 18 specific system rules that could never win because a broader rule earlier in the same file already matched first, reordering them and dropping 5 permanently-unreachable duplicate rules. [#42](https://github.com/Moqri-Lab/hospitals/pull/42) fixed a state-code exclusion written to be case-sensitive but silently recompiled case-insensitive every time, via a scoped regex substitution rather than disabling case-sensitivity for the whole pattern.
+- **Impact:** #87 closes a real silent-data-loss path on three files with zero prior protection. #49's shadowed-rule bug mis-attributed 81 hospitals to the wrong parent system, the largest correctness fix in the set. #77 restored a missing signal for 322 hospitals the crawler was misreporting as having no price file at all.
+- **Severity:** 3/5 for #87 and #49, silent data loss and a systematic mis-attribution bug each reaching real rows at scale. 2/5 for #77, #55, #54, #53, and #42, each a scoped correctness fix with a bounded, enumerated blast radius. 1/5 for #75, a sourcing-credit correction with no effect on the site's actual data.
 
 #### [Project-MONAI/MONAILabel](https://github.com/Project-MONAI/MONAILabel) ⭐ 924 — MONAI Label is an intelligent open source image labeling and learning tool.
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#1939](https://github.com/Project-MONAI/MONAILabel/pull/1939) merged: Set display color on the highdicom DICOM-SEG export path
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
+[#1939](https://github.com/Project-MONAI/MONAILabel/pull/1939) merged: fixed the highdicom DICOM-SEG export path building every `SegmentDescription` without a `display_color`, leaving `RecommendedDisplayCIELabValue` unset, the same user-visible symptom as #1751 but reached through the highdicom path instead of the ITK/dcmqi path #1909 had already fixed, which explicitly left this path for a follow-up. Reused the ITK path's own color source (per-segment color, falling back to `GENERIC_ANATOMY_COLORS`) through highdicom's own `CIELabColor.from_rgb`.
+- **Impact:** Every DICOM-SEG export produced through the highdicom path rendered with no anatomically meaningful color in any downstream viewer, a usability regression rather than a crash, identical in symptom to a gap a sibling code path had already closed.
+- **Severity:** 2/5. Cosmetic but real and reachable on an entire export path, confirmed with a round-trip encode/decode test against the live `highdicom` package rather than assumed.
 
 ### Co-authored credit (not in contributor graph)
 
