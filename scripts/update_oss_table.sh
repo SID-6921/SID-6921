@@ -37,12 +37,15 @@ open_count=$(wc -l < /tmp/open_prs.tsv | tr -d ' ')
 echo "merged=$merged_count open=$open_count contributor_repos=$contributor_repo_count"
 
 # --- Detect newly-merged repos with no narrative write-up yet ---
-# A repo counts as "documented" once it has a "#### [owner/repo]" heading
-# somewhere between "### Contributor repos (merged)" and "### Co-authored
-# credit". Anything merged but missing that heading gets a draft stub
-# appended below, tagged DRAFT: needs review -- the workflow checks for that
-# tag and skips auto-merge on this run, since a prose paragraph isn't
-# mechanical the way the rest of this script's output is.
+# A repo counts as "documented" once it has a collapsible
+# `<summary><a href="https://github.com/owner/repo">` entry somewhere between
+# "### Contributor repos (merged)" and "### Co-authored credit" (each
+# narrative entry is a `<details><summary>...</summary>` block, collapsed by
+# default -- see the README redesign that introduced this format). Anything
+# merged but missing that entry gets a draft stub appended below, tagged
+# DRAFT: needs review -- the workflow checks for that tag and skips
+# auto-merge on this run, since a prose paragraph isn't mechanical the way
+# the rest of this script's output is.
 echo "Checking for newly-merged repos with no narrative write-up..."
 python3 - "$README" /tmp/merged_repos.txt /tmp/new_repos.txt <<'PYEOF'
 import re, sys
@@ -52,7 +55,7 @@ text = open(readme_path, encoding="utf-8").read()
 # sections -- a repo documented in either one counts as covered, so a
 # co-authored-only credit (no contributor-graph avatar) isn't re-flagged.
 section = re.search(r"### Contributor repos \(merged\)\n(.*?)\n### Under review", text, re.S)
-documented = set(re.findall(r"^#### \[([^\]]+)\]", section.group(1), re.M)) if section else set()
+documented = set(re.findall(r'<summary><a href="https://github\.com/([^"]+)"', section.group(1), re.M)) if section else set()
 with open(merged_path, encoding="utf-8") as fh:
     merged = sorted(set(line.strip() for line in fh if line.strip()))
 new_repos = [r for r in merged if r not in documented]
@@ -71,7 +74,8 @@ if [[ -s /tmp/new_repos.txt ]]; then
     desc=$(gh api "repos/$repo" --jq '.description // ""' 2>/dev/null || echo "")
     prs=$(gh search prs --author "$USER" --merged --repo "$repo" --limit 10 \
       --json number,title,url --jq '.[] | "[#\(.number)](\(.url)) merged: \(.title)"' 2>/dev/null || echo "")
-    draft_stubs+=$'\n'"#### [$repo](https://github.com/$repo) ⭐ ${stars_fmt} — ${desc}"$'\n'
+    draft_stubs+=$'\n'"<details>"$'\n'
+    draft_stubs+="<summary><a href=\"https://github.com/$repo\">$repo</a> ⭐ ${stars_fmt} — ${desc}</summary>"$'\n\n'
     draft_stubs+="<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->"$'\n'
     if [[ -n "$prs" ]]; then
       while IFS= read -r line; do
@@ -79,7 +83,8 @@ if [[ -s /tmp/new_repos.txt ]]; then
       done <<< "$prs"
     fi
     draft_stubs+="- **Impact:** _TODO: what breaks without this fix, and who hits it._"$'\n'
-    draft_stubs+="- **Severity:** _TODO: rate 1-5 and justify._"$'\n'
+    draft_stubs+="- **Severity:** _TODO: rate 1-5 and justify._"$'\n\n'
+    draft_stubs+="</details>"$'\n'
   done < /tmp/new_repos.txt
 
   python3 - "$README" "$draft_stubs" <<'PYEOF'
@@ -231,7 +236,8 @@ open(path, "w", encoding="utf-8").write(text)
 PYEOF
 
 # --- Refresh the inline star count + trending badge on each repo heading ---
-# These lines look like: #### [OWNER/REPO](url) ⭐ 8.3k 🔥 +12 today — description
+# Each narrative entry is a collapsible block whose summary line looks like:
+# <summary><a href="https://github.com/OWNER/REPO">OWNER/REPO</a> ⭐ 8.3k 🔥 +12 today — hint (Severity 3/5)</summary>
 # Re-fetch each repo's current star count via the API, and tag it with a
 # "🔥 +N today" badge if /tmp/star_deltas.json shows it actually grew since
 # the last run (any repo that grew gets tagged here, not just the single
@@ -270,10 +276,10 @@ def refresh(m):
     return f"{m.group('prefix')}{stars}{badge}{m.group('suffix')}"
 
 pattern = re.compile(
-    r"(?P<prefix>^#### \[[^\]]+\]\(https://github\.com/(?P<repo>[^)]+)\) ⭐ )"
+    r'(?P<prefix>^<summary><a href="https://github\.com/(?P<repo>[^"]+)">[^<]*</a> ⭐ )'
     r"(?P<stars>[\d.,]+k?)"
     r"(?: 🔥 \+\d+ today)?"  # consume a stale badge from a previous run, if present
-    r"(?P<suffix>(?= |$))",
+    r"(?P<suffix>(?= |—|$))",
     re.MULTILINE,
 )
 text = pattern.sub(refresh, text)
