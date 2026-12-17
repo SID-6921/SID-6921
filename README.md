@@ -53,6 +53,8 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 - Fixed [pydicom](https://github.com/pydicom/pydicom) silently returning wrong pixel values from an LUT clipping bug on the routine 12-bit-to-8-bit clinical display path ([#2382](https://github.com/pydicom/pydicom/pull/2382))
 - Fixed [scanpy](https://github.com/scverse/scanpy)'s `Ingest` silently falling back to a truncated 50-PC representation, quietly mismatching the reference neighbor graph it's supposed to map onto ([#4401](https://github.com/scverse/scanpy/pull/4401))
 
+#### Standalone repos (23 repos)
+
 <details>
 <summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.2k — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
 
@@ -60,15 +62,6 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 - **Impact:** #625 closed a loopback and private-host bypass across the whole request path, not one call site. #1663 turned a silent data-corruption window into a surfaced, refused failure, through a maintainer-found volume-mount-point edge case I reproduced and fixed live. #2690 closed a sibling-inconsistency with the repo's own `adapter_sign._hash_file`. #767's stuck-run bug affected roughly half the runs on the reporting database. #950's Windows-only PID mismatch would otherwise silently discard a completed MLX training run as a false failure.
 - **Scope:** The largest body of work here by PR count. Several of the 14 are test-infrastructure and fixture reworks (#637, #640, #747, #1544), not user-facing bug fixes.
 - **Severity:** 4/5 for #625, #1663, and #2690, a real exploit path and two silent-corruption windows. 3/5 for #639, #767, #869, and #950, each a silent wrong-behavior case on a routine path. 1/5 for #864, #998, and #1370, a new recipe pair and two messaging/documentation fixes.
-
-</details>
-<details>
-<summary><a href="https://github.com/Project-MONAI/MONAI">Project-MONAI/MONAI</a> ⭐ 8.9k — 3 metrics fixes incl. silently wrong Dice/IoU scores (Severity 4/5)</summary>
-
-3 merged PRs in the metrics module. [#8956](https://github.com/Project-MONAI/MONAI/pull/8956) fixed a divide-by-zero in the pydicom affine computation for single-slice volumes. [#9134](https://github.com/Project-MONAI/MONAI/pull/9134) fixed `MeanIoU`'s `ignore_index` zeroing a whole channel instead of masking voxels, so it disagreed with `compute_dice()` on identical input, 1.0 versus 0.667, despite sharing the same docstring wording, and had shipped untested since PR #8757. [#9171](https://github.com/Project-MONAI/MONAI/pull/9171) fixed the same class of gap one level deeper: `DiceHelper`'s `per_component` connected-component path never received the `ignore_index` mask the regular per-channel path already applies, so combining the two options silently scored ignored voxels as if nothing were ignored.
-- **Impact:** #8956 hit single-slice DICOM series, localizers and scouts, which are routine in practice, crashing instead of producing a usable affine. #9134 and #9171 both produce a silently wrong metric value with no error, the worse failure mode in a library used to report a model's accuracy.
-- #9134 and #9171 were both found through sibling comparison across MONAI's own metric functions, which kept making the same category of mistake in a new corner of the same module.
-- **Severity:** 4/5 across all three. Single-slice volumes are routine, not an edge case, and a silently wrong metric is worse than a crash.
 
 </details>
 <details>
@@ -187,46 +180,6 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/udgamlabs/gargi">udgamlabs/gargi</a> ⭐ 3 — Fixed a doc contradicting the model's own thinking-default behavior (Severity 1/5)</summary>
-
-[#1](https://github.com/udgamlabs/gargi/pull/1) merged: the Ollama quick-start comment said thinking was off by default, the opposite of what the model's own `Modelfile` and example script document.
-- **Impact:** A new user following the README as written would run the wrong command and have no documented way to disable thinking.
-- **Severity:** 1/5. Documentation-only, no code behavior changed.
-
-</details>
-<details>
-<summary><a href="https://github.com/udgamlabs/hinglish-commands-0.6b">udgamlabs/hinglish-commands-0.6b</a> ⭐ 0 — 2 fixes: an opaque crash message and an unbounded-connection demo server (Severity 1/5)</summary>
-
-2 merged PRs. [#1](https://github.com/udgamlabs/hinglish-commands-0.6b/pull/1) fixed `validate_model_card()` dynamically loading a helper script that isn't present in the repo or its history, failing with a raw `FileNotFoundError` from inside `importlib`. [#2](https://github.com/udgamlabs/hinglish-commands-0.6b/pull/2) fixed the local demo server accepting unlimited concurrent connections with no cap, since its per-read socket timeout does not bound a connection's total lifetime, so a client sending data slowly enough holds a handler thread open indefinitely.
-- **Impact:** #1 made the documented `--model-card-dir` flag crash with an opaque internal error instead of a clear, actionable one. #2 left a loopback-only resource-exhaustion gap: a slow-trickle local client exhausts the server's thread pool, though the existing Host and Origin checks keep it from reaching a remote attacker.
-- **Severity:** 1/5 for #1, error-message clarity only. 2/5 for #2, a real but access-limited resource-exhaustion gap.
-
-</details>
-<details>
-<summary><a href="https://github.com/udgamlabs/shruti">udgamlabs/shruti</a> ⭐ 18 — Browser demo skipped its SHA-256 model-integrity check on cache hits (Severity 2/5)</summary>
-
-[#1](https://github.com/udgamlabs/shruti/pull/1) merged: the browser demo's `getModel()` only checked a 4-byte magic number on a Cache Storage hit, skipping the SHA-256 check that the Python/shell paths always run.
-- **Impact:** The model URL points at a mutable `main` ref, so a returning browser user with the old file cached would keep silently running a stale, mismatched model with no warning if the upstream model were ever replaced.
-- **Severity:** 2/5. A real silent-staleness gap, conditional on the upstream model changing.
-
-</details>
-<details>
-<summary><a href="https://github.com/udgamlabs/udgam-384m">udgamlabs/udgam-384m</a> ⭐ 0 — 3 fixes closing missing tool-call guards and an O(n^2) parser (Severity 2/5)</summary>
-
-3 merged PRs. [#1](https://github.com/udgamlabs/udgam-384m/pull/1) fixed `transformers_tool_call.py`, the one of three tool-calling examples that executed the model's chosen tool name without checking it against an allowlist first, unlike its two siblings. [#2](https://github.com/udgamlabs/udgam-384m/pull/2) fixed `llama_server_tool_call.py` executing any tool the model called, including a message-sending tool, with no confirmation, despite its own docstring saying to confirm risky ones. [#3](https://github.com/udgamlabs/udgam-384m/pull/3) fixed `gemma4_tools.py`'s hand-rolled tool-call parser re-slicing the remaining input on nearly every character, an O(n^2) parse over raw, unbounded model output.
-- **Impact:** #1 and #2 are the same gap in two siblings: an example meant to demonstrate safe tool-calling practice skipped the confirmation or allowlist guard its sibling examples already use. #3 made a long or malformed tool call take seconds to tens of seconds to parse, scaling quadratically with the length of raw model output.
-- **Severity:** 2/5 for #1 and #2, example and demo code, not a library path. 3/5 for #3, a real performance cliff tied to input length, though limited to example and template code.
-
-</details>
-<details>
-<summary><a href="https://github.com/udgamlabs/vemana">udgamlabs/vemana</a> ⭐ 9 — 2 fixes: a silent subprocess-failure mask and a temp-file leak (Severity 2/5)</summary>
-
-2 merged PRs. [#1](https://github.com/udgamlabs/vemana/pull/1) fixed `llama_greedy` and `llama_ppl` running their `llama.cpp` subprocess without checking its exit status, unlike their near-identical sibling `llama_ids`. [#2](https://github.com/udgamlabs/vemana/pull/2) fixed two sites in `check_gguf.py` that each created a `NamedTemporaryFile(delete=False, ...)` and never removed it afterward, leaking up to 40 files per GGUF argument on every run at the default page count.
-- **Impact:** #1 meant a crashed or missing `llama.cpp` binary silently produced empty output, reported as a spurious greedy-text or perplexity regression indistinguishable from an actual model problem. #2 accumulated temp files run after run with no cleanup.
-- **Severity:** 2/5 for both. #1 is a false-signal diagnostics bug. #2 is a disk-space leak, not data loss.
-
-</details>
-<details>
 <summary><a href="https://github.com/NeuroTechX/moabb">NeuroTechX/moabb</a> ⭐ 1.1k — Fixed MotorImagery silently ignoring n_classes unlike its sibling class (Severity 3/5)</summary>
 
 [#1361](https://github.com/NeuroTechX/moabb/pull/1361) merged: `MotorImagery.used_events` collected every event in a dataset regardless of `n_classes`, while its sibling `FilterBankMotorImagery.used_events` correctly stopped once it reached `n_classes`.
@@ -241,46 +194,6 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 [#4943](https://github.com/SpikeInterface/spikeinterface/pull/4943) merged: `compute_amplitude_cutoffs()`'s own `num_histogram_bins` default stayed at 500, while its own docstring, its sibling `AmplitudeCutoff.metric_params`, and the low-level helper it wraps all default to 100.
 - **Impact:** With `amplitudes_bins_min_ratio=5`, the stale default silently raised the spike-count floor a unit needs before `amplitude_cutoff` stops returning `NaN`, from 500 spikes to 2500 spikes, for anyone calling the function directly without an explicit override. A prior fix (#4415) corrected the sibling defaults after a regression but missed this one.
 - **Severity:** 3/5. Silent `NaN` results on a routine quality-metrics call, likely to be mistaken for a data problem rather than a stale default.
-
-</details>
-<details>
-<summary><a href="https://github.com/udgamlabs/chitra-tiny">udgamlabs/chitra-tiny</a> ⭐ 1 — Fixed a crash on an incomplete local checkpoint with no fallback (Severity 2/5)</summary>
-
-[#1](https://github.com/udgamlabs/chitra-tiny/pull/1) merged: `app.py` decided between a local checkpoint and the hub repo by checking only for `model.safetensors`, while `from_pretrained` requires both that file and `config.json` once it takes the local-path branch.
-- **Impact:** A local folder with weights but no config, from a partial download or a hand-copied checkpoint, crashed the app with an unhandled `FileNotFoundError` instead of falling back to the hub download.
-- **Severity:** 2/5. A crash on an incomplete local checkout, with no graceful fallback where one already existed for the normal case.
-
-</details>
-<details>
-<summary><a href="https://github.com/udgamlabs/laghu">udgamlabs/laghu</a> ⭐ 1 — 4 fixes incl. unsandboxed exec() of model-generated code (Severity 4/5)</summary>
-
-Found during an audit pass over the training, eval, and data-prep scripts, bundled into one PR: [#1](https://github.com/udgamlabs/laghu/pull/1) fixed four separate issues.
-- **Impact:** The most severe is unsandboxed code execution. `gsm_eval.py` ran model-generated code with a raw `exec()` and real builtins, inside a forked copy of the live training process, on every evaluation step by default, despite the repo already having a sandboxed `execute_code` helper built for exactly this. The other three: a contamination check that only marked one of several duplicate positions in a sorted probe array, an audit statistic that ignored the resumed-shard row offset, and an SFT document scanner with no deduplication, unlike its sibling scanner.
-- **Severity:** 4/5. Running untrusted model output with no sandboxing during ordinary training is a real execution-boundary gap.
-
-</details>
-<details>
-<summary><a href="https://github.com/udgamlabs/lilavati">udgamlabs/lilavati</a> ⭐ 0 — 2 fixes: silent eval-progress loss and an over-strict solution check (Severity 3/5)</summary>
-
-2 merged PRs. [#1](https://github.com/udgamlabs/lilavati/pull/1) fixed `eval/gsm8k.py` never closing or flushing its results file, so an interrupted run, a Ctrl-C, an OOM-kill, a dropped SSH session, left the file truncated or empty even after most problems had been scored. [#2](https://github.com/udgamlabs/lilavati/pull/2) fixed the sandboxed-execution structure check rejecting any solution using `try`/`except ZeroDivisionError`, the most natural defensive pattern for a math problem, even though the sandboxed runtime already exposes that exception for this purpose.
-- **Impact:** #1 silently lost real eval progress on any interrupted long run. #2 scored correct, safe solutions as failures purely for using a guard clause the runtime already supports.
-- **Severity:** 3/5 for #1, silent data loss on interruption. 2/5 for #2, correct programs scored as wrong, not a security gap.
-
-</details>
-<details>
-<summary><a href="https://github.com/udgamlabs/phonegpt">udgamlabs/phonegpt</a> ⭐ 0 — Fixed a hardcoded dropout seed breaking run-to-run independence (Severity 2/5)</summary>
-
-[#1](https://github.com/udgamlabs/phonegpt/pull/1) merged: `drop_rng`, the dropout-mask RNG stream, stayed at a hardcoded static seed while its two siblings, the weight-init and batch-sampling RNGs, were both correctly reseeded from `-seed`.
-- **Impact:** With dropout enabled, as the README's own training command uses, two runs with different seeds still drew identical dropout masks every step, an undisclosed shared source of correlation between runs meant to be independent, such as seed-variance ablations.
-- **Severity:** 2/5. A reproducibility gap in experiment design, not a crash or data-correctness bug.
-
-</details>
-<details>
-<summary><a href="https://github.com/udgamlabs/drishya-tiny">udgamlabs/drishya-tiny</a> ⭐ 5 — 2 fixes: a silent partial-CSV write and a tensor-comparison crash (Severity 3/5)</summary>
-
-[#1](https://github.com/udgamlabs/drishya-tiny/pull/1) merged, two fixes: `make_clip_ids.py` wrote its output CSV directly to the real `--out` path while iterating shards, and only checked the `--expect` row count after all rows were already written. `vbench_generate.py`'s `run_jobs` recovered a job's batch position with `chunk.index(j)`, which falls through to tuple equality.
-- **Impact:** A failed `--expect` check in `make_clip_ids.py` left a wrong or partial CSV sitting at the real output path, so a downstream trainer would load it with no indication anything was wrong. In `vbench_generate.py`, two i2v jobs sharing the same `prompt_en` but pointing at different source images made `chunk.index(j)` fall through to comparing image tensors directly, and `PyObject_IsTrue` on a multi-element tensor crashed the entire run with "Boolean value of Tensor with more than one element is ambiguous."
-- **Severity:** 3/5. The CSV fix prevents silent partial-data corruption on a failed precondition. The indexing fix turns a real, reachable crash (not a contrived input, since VBench-I2V's own metadata file reuses prompts across images) into correct behavior through an atomic write and an enumerate-based index.
 
 </details>
 <details>
@@ -332,22 +245,92 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 - **Severity:** 3/5. An intermittent `SIGSEGV` reachable from common code, not an edge case, though it depends on memory layout to trigger.
 
 </details>
-<details>
-<summary><a href="https://github.com/AIdoGood/AIdoGood">AIdoGood/AIdoGood</a> ⭐ 3 — 2 fixes: a broken link and a silent overwrite of hand-corrected stats (Severity 2/5)</summary>
 
-2 merged PRs. [#25](https://github.com/AIdoGood/AIdoGood/pull/25) fixed the commit-count stat linking to `volunteers.html` as if it were a second, separate "Commits" page that doesn't exist, rendering it as plain text instead, matching no other change to the project/volunteer links. [#9](https://github.com/AIdoGood/AIdoGood/pull/9) fixed `update_volunteers.py` silently overwriting a hand-corrected `issues`/`prs` count on every scheduled run, since only the `commits` field already kept the higher of the hand-checked and freshly-fetched values.
-- **Impact:** #9 meant a volunteer's manually-corrected issue or PR count got silently wiped the next time the hourly Action ran, with no error or warning. #25 was a cosmetic dead-link-shaped inconsistency with no data effect.
-- **Severity:** 2/5 for #9, real silent data loss on a low-stakes stat, reproduced locally before and after the fix. 1/5 for #25, display-only.
+#### udgamlabs (10 repos)
+
+<details>
+<summary><a href="https://github.com/udgamlabs/gargi">udgamlabs/gargi</a> ⭐ 3 — Fixed a doc contradicting the model's own thinking-default behavior (Severity 1/5)</summary>
+
+[#1](https://github.com/udgamlabs/gargi/pull/1) merged: the Ollama quick-start comment said thinking was off by default, the opposite of what the model's own `Modelfile` and example script document.
+- **Impact:** A new user following the README as written would run the wrong command and have no documented way to disable thinking.
+- **Severity:** 1/5. Documentation-only, no code behavior changed.
 
 </details>
 <details>
-<summary><a href="https://github.com/AIdoGood/john">AIdoGood/john</a> ⭐ 0 — Sourced literature review of 12 hackathon teams' unreviewed findings</summary>
+<summary><a href="https://github.com/udgamlabs/hinglish-commands-0.6b">udgamlabs/hinglish-commands-0.6b</a> ⭐ 0 — 2 fixes: an opaque crash message and an unbounded-connection demo server (Severity 1/5)</summary>
 
-[#1](https://github.com/AIdoGood/john/pull/1) merged: reviewed what each of the twelve 2019 Undiagnosed-1 hackathon teams actually found in their own write-ups, separating two teams' concrete genetic leads (ALDOB compound-heterozygous variants pointing at hereditary fructose intolerance; four AZGEN candidate genes tied to specific symptoms) from four teams' unresolved hypotheses and seven teams whose only record is an unreviewed slide deck, then listed open questions the 2019 teams themselves left unanswered, including that none of them checked a known Ehlers-Danlos collagen gene despite that being the patient's existing diagnosis.
-- **Impact:** Replaces twelve scattered, six-year-old hackathon records with one document telling a current volunteer what's worth re-examining (confirming the ALDOB variants, re-checking AZGEN's genes against current ClinVar/gnomAD) versus what's still just unreviewed speculation.
-- **Severity:** Not a code fix, so the 1-5 scale doesn't apply cleanly; the contribution is a sourced literature summary with no new claims of its own, scoped to what each 2019 team's own text actually says.
+2 merged PRs. [#1](https://github.com/udgamlabs/hinglish-commands-0.6b/pull/1) fixed `validate_model_card()` dynamically loading a helper script that isn't present in the repo or its history, failing with a raw `FileNotFoundError` from inside `importlib`. [#2](https://github.com/udgamlabs/hinglish-commands-0.6b/pull/2) fixed the local demo server accepting unlimited concurrent connections with no cap, since its per-read socket timeout does not bound a connection's total lifetime, so a client sending data slowly enough holds a handler thread open indefinitely.
+- **Impact:** #1 made the documented `--model-card-dir` flag crash with an opaque internal error instead of a clear, actionable one. #2 left a loopback-only resource-exhaustion gap: a slow-trickle local client exhausts the server's thread pool, though the existing Host and Origin checks keep it from reaching a remote attacker.
+- **Severity:** 1/5 for #1, error-message clarity only. 2/5 for #2, a real but access-limited resource-exhaustion gap.
 
 </details>
+<details>
+<summary><a href="https://github.com/udgamlabs/shruti">udgamlabs/shruti</a> ⭐ 18 — Browser demo skipped its SHA-256 model-integrity check on cache hits (Severity 2/5)</summary>
+
+[#1](https://github.com/udgamlabs/shruti/pull/1) merged: the browser demo's `getModel()` only checked a 4-byte magic number on a Cache Storage hit, skipping the SHA-256 check that the Python/shell paths always run.
+- **Impact:** The model URL points at a mutable `main` ref, so a returning browser user with the old file cached would keep silently running a stale, mismatched model with no warning if the upstream model were ever replaced.
+- **Severity:** 2/5. A real silent-staleness gap, conditional on the upstream model changing.
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/udgam-384m">udgamlabs/udgam-384m</a> ⭐ 0 — 3 fixes closing missing tool-call guards and an O(n^2) parser (Severity 2/5)</summary>
+
+3 merged PRs. [#1](https://github.com/udgamlabs/udgam-384m/pull/1) fixed `transformers_tool_call.py`, the one of three tool-calling examples that executed the model's chosen tool name without checking it against an allowlist first, unlike its two siblings. [#2](https://github.com/udgamlabs/udgam-384m/pull/2) fixed `llama_server_tool_call.py` executing any tool the model called, including a message-sending tool, with no confirmation, despite its own docstring saying to confirm risky ones. [#3](https://github.com/udgamlabs/udgam-384m/pull/3) fixed `gemma4_tools.py`'s hand-rolled tool-call parser re-slicing the remaining input on nearly every character, an O(n^2) parse over raw, unbounded model output.
+- **Impact:** #1 and #2 are the same gap in two siblings: an example meant to demonstrate safe tool-calling practice skipped the confirmation or allowlist guard its sibling examples already use. #3 made a long or malformed tool call take seconds to tens of seconds to parse, scaling quadratically with the length of raw model output.
+- **Severity:** 2/5 for #1 and #2, example and demo code, not a library path. 3/5 for #3, a real performance cliff tied to input length, though limited to example and template code.
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/vemana">udgamlabs/vemana</a> ⭐ 9 — 2 fixes: a silent subprocess-failure mask and a temp-file leak (Severity 2/5)</summary>
+
+2 merged PRs. [#1](https://github.com/udgamlabs/vemana/pull/1) fixed `llama_greedy` and `llama_ppl` running their `llama.cpp` subprocess without checking its exit status, unlike their near-identical sibling `llama_ids`. [#2](https://github.com/udgamlabs/vemana/pull/2) fixed two sites in `check_gguf.py` that each created a `NamedTemporaryFile(delete=False, ...)` and never removed it afterward, leaking up to 40 files per GGUF argument on every run at the default page count.
+- **Impact:** #1 meant a crashed or missing `llama.cpp` binary silently produced empty output, reported as a spurious greedy-text or perplexity regression indistinguishable from an actual model problem. #2 accumulated temp files run after run with no cleanup.
+- **Severity:** 2/5 for both. #1 is a false-signal diagnostics bug. #2 is a disk-space leak, not data loss.
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/chitra-tiny">udgamlabs/chitra-tiny</a> ⭐ 1 — Fixed a crash on an incomplete local checkpoint with no fallback (Severity 2/5)</summary>
+
+[#1](https://github.com/udgamlabs/chitra-tiny/pull/1) merged: `app.py` decided between a local checkpoint and the hub repo by checking only for `model.safetensors`, while `from_pretrained` requires both that file and `config.json` once it takes the local-path branch.
+- **Impact:** A local folder with weights but no config, from a partial download or a hand-copied checkpoint, crashed the app with an unhandled `FileNotFoundError` instead of falling back to the hub download.
+- **Severity:** 2/5. A crash on an incomplete local checkout, with no graceful fallback where one already existed for the normal case.
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/laghu">udgamlabs/laghu</a> ⭐ 1 — 4 fixes incl. unsandboxed exec() of model-generated code (Severity 4/5)</summary>
+
+Found during an audit pass over the training, eval, and data-prep scripts, bundled into one PR: [#1](https://github.com/udgamlabs/laghu/pull/1) fixed four separate issues.
+- **Impact:** The most severe is unsandboxed code execution. `gsm_eval.py` ran model-generated code with a raw `exec()` and real builtins, inside a forked copy of the live training process, on every evaluation step by default, despite the repo already having a sandboxed `execute_code` helper built for exactly this. The other three: a contamination check that only marked one of several duplicate positions in a sorted probe array, an audit statistic that ignored the resumed-shard row offset, and an SFT document scanner with no deduplication, unlike its sibling scanner.
+- **Severity:** 4/5. Running untrusted model output with no sandboxing during ordinary training is a real execution-boundary gap.
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/lilavati">udgamlabs/lilavati</a> ⭐ 0 — 2 fixes: silent eval-progress loss and an over-strict solution check (Severity 3/5)</summary>
+
+2 merged PRs. [#1](https://github.com/udgamlabs/lilavati/pull/1) fixed `eval/gsm8k.py` never closing or flushing its results file, so an interrupted run, a Ctrl-C, an OOM-kill, a dropped SSH session, left the file truncated or empty even after most problems had been scored. [#2](https://github.com/udgamlabs/lilavati/pull/2) fixed the sandboxed-execution structure check rejecting any solution using `try`/`except ZeroDivisionError`, the most natural defensive pattern for a math problem, even though the sandboxed runtime already exposes that exception for this purpose.
+- **Impact:** #1 silently lost real eval progress on any interrupted long run. #2 scored correct, safe solutions as failures purely for using a guard clause the runtime already supports.
+- **Severity:** 3/5 for #1, silent data loss on interruption. 2/5 for #2, correct programs scored as wrong, not a security gap.
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/phonegpt">udgamlabs/phonegpt</a> ⭐ 0 — Fixed a hardcoded dropout seed breaking run-to-run independence (Severity 2/5)</summary>
+
+[#1](https://github.com/udgamlabs/phonegpt/pull/1) merged: `drop_rng`, the dropout-mask RNG stream, stayed at a hardcoded static seed while its two siblings, the weight-init and batch-sampling RNGs, were both correctly reseeded from `-seed`.
+- **Impact:** With dropout enabled, as the README's own training command uses, two runs with different seeds still drew identical dropout masks every step, an undisclosed shared source of correlation between runs meant to be independent, such as seed-variance ablations.
+- **Severity:** 2/5. A reproducibility gap in experiment design, not a crash or data-correctness bug.
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/drishya-tiny">udgamlabs/drishya-tiny</a> ⭐ 5 — 2 fixes: a silent partial-CSV write and a tensor-comparison crash (Severity 3/5)</summary>
+
+[#1](https://github.com/udgamlabs/drishya-tiny/pull/1) merged, two fixes: `make_clip_ids.py` wrote its output CSV directly to the real `--out` path while iterating shards, and only checked the `--expect` row count after all rows were already written. `vbench_generate.py`'s `run_jobs` recovered a job's batch position with `chunk.index(j)`, which falls through to tuple equality.
+- **Impact:** A failed `--expect` check in `make_clip_ids.py` left a wrong or partial CSV sitting at the real output path, so a downstream trainer would load it with no indication anything was wrong. In `vbench_generate.py`, two i2v jobs sharing the same `prompt_en` but pointing at different source images made `chunk.index(j)` fall through to comparing image tensors directly, and `PyObject_IsTrue` on a multi-element tensor crashed the entire run with "Boolean value of Tensor with more than one element is ambiguous."
+- **Severity:** 3/5. The CSV fix prevents silent partial-data corruption on a failed precondition. The indexing fix turns a real, reachable crash (not a contrived input, since VBench-I2V's own metadata file reuses prompts across images) into correct behavior through an atomic write and an enumerate-based index.
+
+</details>
+
+#### Moqri-Lab (3 repos)
+
 <details>
 <summary><a href="https://github.com/Moqri-Lab/APOE4.science">Moqri-Lab/APOE4.science</a> ⭐ 0 — 2 fixes: a stale “last reviewed” date and a cut-off mobile nav (Severity 2/5)</summary>
 
@@ -372,6 +355,18 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 - **Severity:** 3/5 for #87 and #49, silent data loss and a systematic mis-attribution bug each reaching real rows at scale. 2/5 for #77, #55, #54, #53, and #42, each a scoped correctness fix with a bounded, enumerated blast radius. 1/5 for #75, a sourcing-credit correction with no effect on the site's actual data.
 
 </details>
+
+#### Project-MONAI (2 repos)
+
+<details>
+<summary><a href="https://github.com/Project-MONAI/MONAI">Project-MONAI/MONAI</a> ⭐ 8.9k — 3 metrics fixes incl. silently wrong Dice/IoU scores (Severity 4/5)</summary>
+
+3 merged PRs in the metrics module. [#8956](https://github.com/Project-MONAI/MONAI/pull/8956) fixed a divide-by-zero in the pydicom affine computation for single-slice volumes. [#9134](https://github.com/Project-MONAI/MONAI/pull/9134) fixed `MeanIoU`'s `ignore_index` zeroing a whole channel instead of masking voxels, so it disagreed with `compute_dice()` on identical input, 1.0 versus 0.667, despite sharing the same docstring wording, and had shipped untested since PR #8757. [#9171](https://github.com/Project-MONAI/MONAI/pull/9171) fixed the same class of gap one level deeper: `DiceHelper`'s `per_component` connected-component path never received the `ignore_index` mask the regular per-channel path already applies, so combining the two options silently scored ignored voxels as if nothing were ignored.
+- **Impact:** #8956 hit single-slice DICOM series, localizers and scouts, which are routine in practice, crashing instead of producing a usable affine. #9134 and #9171 both produce a silently wrong metric value with no error, the worse failure mode in a library used to report a model's accuracy.
+- #9134 and #9171 were both found through sibling comparison across MONAI's own metric functions, which kept making the same category of mistake in a new corner of the same module.
+- **Severity:** 4/5 across all three. Single-slice volumes are routine, not an edge case, and a silently wrong metric is worse than a crash.
+
+</details>
 <details>
 <summary><a href="https://github.com/Project-MONAI/MONAILabel">Project-MONAI/MONAILabel</a> ⭐ 925 — Fixed DICOM-SEG exports losing segment display color on one export path (Severity 2/5)</summary>
 
@@ -381,7 +376,24 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 
+#### AIdoGood (2 repos)
 
+<details>
+<summary><a href="https://github.com/AIdoGood/AIdoGood">AIdoGood/AIdoGood</a> ⭐ 3 — 2 fixes: a broken link and a silent overwrite of hand-corrected stats (Severity 2/5)</summary>
+
+2 merged PRs. [#25](https://github.com/AIdoGood/AIdoGood/pull/25) fixed the commit-count stat linking to `volunteers.html` as if it were a second, separate "Commits" page that doesn't exist, rendering it as plain text instead, matching no other change to the project/volunteer links. [#9](https://github.com/AIdoGood/AIdoGood/pull/9) fixed `update_volunteers.py` silently overwriting a hand-corrected `issues`/`prs` count on every scheduled run, since only the `commits` field already kept the higher of the hand-checked and freshly-fetched values.
+- **Impact:** #9 meant a volunteer's manually-corrected issue or PR count got silently wiped the next time the hourly Action ran, with no error or warning. #25 was a cosmetic dead-link-shaped inconsistency with no data effect.
+- **Severity:** 2/5 for #9, real silent data loss on a low-stakes stat, reproduced locally before and after the fix. 1/5 for #25, display-only.
+
+</details>
+<details>
+<summary><a href="https://github.com/AIdoGood/john">AIdoGood/john</a> ⭐ 0 — Sourced literature review of 12 hackathon teams' unreviewed findings</summary>
+
+[#1](https://github.com/AIdoGood/john/pull/1) merged: reviewed what each of the twelve 2019 Undiagnosed-1 hackathon teams actually found in their own write-ups, separating two teams' concrete genetic leads (ALDOB compound-heterozygous variants pointing at hereditary fructose intolerance; four AZGEN candidate genes tied to specific symptoms) from four teams' unresolved hypotheses and seven teams whose only record is an unreviewed slide deck, then listed open questions the 2019 teams themselves left unanswered, including that none of them checked a known Ehlers-Danlos collagen gene despite that being the patient's existing diagnosis.
+- **Impact:** Replaces twelve scattered, six-year-old hackathon records with one document telling a current volunteer what's worth re-examining (confirming the ALDOB variants, re-checking AZGEN's genes against current ClinVar/gnomAD) versus what's still just unreviewed speculation.
+- **Severity:** Not a code fix, so the 1-5 scale doesn't apply cleanly; the contribution is a sourced literature summary with no new claims of its own, scoped to what each 2019 team's own text actually says.
+
+</details>
 
 ### Co-authored credit (not in contributor graph)
 
