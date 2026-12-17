@@ -66,39 +66,107 @@ PYEOF
 if [[ -s /tmp/new_repos.txt ]]; then
   echo "New repos with no write-up yet:"
   cat /tmp/new_repos.txt
-  draft_stubs=""
+
+  # "Contributor repos (merged)" is grouped by owner under #### sub-headings
+  # (one heading per owner with 2+ repos, everything else under a single
+  # "#### Standalone repos (N repos)" heading -- see the grouping redesign
+  # that introduced this). A new repo's stub belongs under its owner's
+  # existing heading if there is one, otherwise it falls back to Standalone.
+  # LIMITATION (left for a manual follow-up, not handled here): if a
+  # standalone owner picks up a second repo, this script keeps adding both
+  # of that owner's stubs to "Standalone repos" rather than noticing the
+  # owner now has 2+ repos and promoting them to their own "#### owner (2
+  # repos)" heading. Check for that drift manually when reviewing a
+  # DRAFT stub.
+  rm -f /tmp/new_repo_owners.txt
+  declare -A stub_by_owner
+  stub_order=()
   while IFS= read -r repo; do
     [[ -z "$repo" ]] && continue
+    owner="${repo%%/*}"
     stars=$(gh api "repos/$repo" --jq '.stargazers_count' 2>/dev/null || echo 0)
     stars_fmt=$(fmt_k "$stars")
     desc=$(gh api "repos/$repo" --jq '.description // ""' 2>/dev/null || echo "")
     prs=$(gh search prs --author "$USER" --merged --repo "$repo" --limit 10 \
       --json number,title,url --jq '.[] | "[#\(.number)](\(.url)) merged: \(.title)"' 2>/dev/null || echo "")
-    draft_stubs+=$'\n'"<details>"$'\n'
-    draft_stubs+="<summary><a href=\"https://github.com/$repo\">$repo</a> ⭐ ${stars_fmt} — ${desc}</summary>"$'\n\n'
-    draft_stubs+="<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->"$'\n'
+    stub=""
+    stub+="<details>"$'\n'
+    stub+="<summary><a href=\"https://github.com/$repo\">$repo</a> ⭐ ${stars_fmt} — ${desc}</summary>"$'\n\n'
+    stub+="<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->"$'\n'
     if [[ -n "$prs" ]]; then
       while IFS= read -r line; do
-        [[ -n "$line" ]] && draft_stubs+="$line"$'\n'
+        [[ -n "$line" ]] && stub+="$line"$'\n'
       done <<< "$prs"
     fi
-    draft_stubs+="- **Impact:** _TODO: what breaks without this fix, and who hits it._"$'\n'
-    draft_stubs+="- **Severity:** _TODO: rate 1-5 and justify._"$'\n\n'
-    draft_stubs+="</details>"$'\n'
+    stub+="- **Impact:** _TODO: what breaks without this fix, and who hits it._"$'\n'
+    stub+="- **Severity:** _TODO: rate 1-5 and justify._"$'\n\n'
+    stub+="</details>"$'\n'
+
+    if [[ -z "${stub_by_owner[$owner]:-}" ]]; then
+      stub_order+=("$owner")
+    fi
+    stub_by_owner[$owner]+="$stub"
   done < /tmp/new_repos.txt
 
-  python3 - "$README" "$draft_stubs" <<'PYEOF'
+  for owner in "${stub_order[@]}"; do
+    safe=$(echo "$owner" | tr -c 'A-Za-z0-9_.-' '_')
+    printf '%s\n' "$owner" >> /tmp/new_repo_owners.txt
+    printf '%s' "${stub_by_owner[$owner]}" > "/tmp/stub_owner_${safe}.txt"
+  done
+
+  python3 - "$README" /tmp/new_repo_owners.txt <<'PYEOF'
 import re, sys
-path, stubs = sys.argv[1], sys.argv[2]
-text = open(path, encoding="utf-8").read()
-text = re.sub(
-    r"(\n### Co-authored credit)",
-    lambda m: "\n" + stubs + m.group(1),
-    text,
-    count=1,
-)
-open(path, "w", encoding="utf-8").write(text)
+
+readme_path, owners_path = sys.argv[1], sys.argv[2]
+text = open(readme_path, encoding="utf-8").read()
+
+def safe_name(owner):
+    return re.sub(r"[^A-Za-z0-9_.-]", "_", owner)
+
+def insert_under_heading(text, heading_name, stub, bump):
+    """Insert `stub` at the end of the #### heading_name group, bumping its
+    "(N repos)" count by `bump`. Returns (text, True) on success, or
+    (text, False) if no such heading exists."""
+    m = re.search(
+        r"^#### " + re.escape(heading_name) + r" \((\d+) repos?\)\n",
+        text, re.M,
+    )
+    if not m:
+        return text, False
+    old_count = int(m.group(1))
+    new_heading = f"#### {heading_name} ({old_count + bump} repos)\n"
+    text = text[: m.start()] + new_heading + text[m.end():]
+    group_start = m.start() + len(new_heading)
+    rest = text[group_start:]
+    boundary = re.search(r"\n#### |\n### Co-authored credit", rest)
+    insert_at = group_start + (boundary.start() + 1 if boundary else len(rest))
+    text = text[:insert_at] + stub + "\n" + text[insert_at:]
+    return text, True
+
+with open(owners_path, encoding="utf-8") as fh:
+    owners = [line.strip() for line in fh if line.strip()]
+
+for owner in owners:
+    with open(f"/tmp/stub_owner_{safe_name(owner)}.txt", encoding="utf-8") as fh:
+        stub = fh.read()
+    bump = stub.count("<details>")
+    text, placed = insert_under_heading(text, owner, stub, bump)
+    if not placed:
+        text, placed = insert_under_heading(text, "Standalone repos", stub, bump)
+    if not placed:
+        # Neither heading exists (shouldn't happen post-restructure) --
+        # fall back to the old behavior so nothing is silently dropped.
+        text = re.sub(
+            r"(\n### Co-authored credit)",
+            lambda m, s=stub: "\n" + s + m.group(1),
+            text,
+            count=1,
+        )
+
+open(readme_path, "w", encoding="utf-8").write(text)
 PYEOF
+
+  rm -f /tmp/new_repo_owners.txt /tmp/stub_owner_*.txt
 fi
 
 # --- Find which contributor repos are actually trending ---
