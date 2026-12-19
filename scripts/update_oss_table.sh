@@ -61,6 +61,12 @@ with open(merged_path, encoding="utf-8") as fh:
 new_repos = [r for r in merged if r not in documented]
 with open(out_path, "w", encoding="utf-8") as fh:
     fh.write("\n".join(new_repos))
+    # join() leaves no trailing newline, so a single new repo (no
+    # newline anywhere in the file) makes the downstream `while read`
+    # loop silently skip it at EOF -- write a trailing newline when
+    # there is at least one entry.
+    if new_repos:
+        fh.write("\n")
 PYEOF
 
 if [[ -s /tmp/new_repos.txt ]]; then
@@ -109,7 +115,12 @@ if [[ -s /tmp/new_repos.txt ]]; then
   done < /tmp/new_repos.txt
 
   for owner in "${stub_order[@]}"; do
-    safe=$(echo "$owner" | tr -c 'A-Za-z0-9_.-' '_')
+    # echo appends a trailing newline, which tr -c then turns into a
+    # literal "_" (newline isn't in the allowed set) -- that silently
+    # mismatches the Python safe_name() helper, which has no such artifact,
+    # so the stub file this writes is never found later. printf has no
+    # trailing newline to mangle.
+    safe=$(printf '%s' "$owner" | tr -c 'A-Za-z0-9_.-' '_')
     printf '%s\n' "$owner" >> /tmp/new_repo_owners.txt
     printf '%s' "${stub_by_owner[$owner]}" > "/tmp/stub_owner_${safe}.txt"
   done
