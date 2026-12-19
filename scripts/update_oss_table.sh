@@ -10,6 +10,17 @@ README="README.md"
 
 fmt_k() { local n=$1; if (( n >= 1000 )); then awk -v s="$n" 'BEGIN{printf "%.1fk", s/1000}'; else echo "$n"; fi; }
 
+# Owners that are really the same person/lab under different GitHub
+# accounts -- fold them into one heading instead of one per literal
+# owner name (Mahdi Moqri, Harvard: Moqri-Lab org, AIdoGood org, and his
+# personal `moqri` account all credit the same person/lab).
+normalize_owner() {
+  case "$1" in
+    Moqri-Lab|AIdoGood|moqri) echo "Moqri Lab, Harvard" ;;
+    *) echo "$1" ;;
+  esac
+}
+
 # Repos permanently excluded from the auto-generated table/stats, regardless
 # of PR status (e.g. a PR the user asked not to showcase). One per line.
 cat > /tmp/exclude_repos.txt <<'EXREPOS'
@@ -89,7 +100,7 @@ if [[ -s /tmp/new_repos.txt ]]; then
   stub_order=()
   while IFS= read -r repo; do
     [[ -z "$repo" ]] && continue
-    owner="${repo%%/*}"
+    owner="$(normalize_owner "${repo%%/*}")"
     stars=$(gh api "repos/$repo" --jq '.stargazers_count' 2>/dev/null || echo 0)
     stars_fmt=$(fmt_k "$stars")
     desc=$(gh api "repos/$repo" --jq '.description // ""' 2>/dev/null || echo "")
