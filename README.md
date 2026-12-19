@@ -329,7 +329,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 
-#### Moqri-Lab (3 repos)
+#### Moqri Lab, Harvard (5 repos)
 
 <details>
 <summary><a href="https://github.com/Moqri-Lab/APOE4.science">Moqri-Lab/APOE4.science</a> ⭐ 0 — 2 fixes: a stale “last reviewed” date and a cut-off mobile nav (Severity 2/5)</summary>
@@ -356,6 +356,23 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 
+<details>
+<summary><a href="https://github.com/AIdoGood/AIdoGood">AIdoGood/AIdoGood</a> ⭐ 3 — 2 fixes: a broken link and a silent overwrite of hand-corrected stats (Severity 2/5)</summary>
+
+2 merged PRs. [#25](https://github.com/AIdoGood/AIdoGood/pull/25) fixed the commit-count stat linking to `volunteers.html` as if it were a second, separate "Commits" page that doesn't exist, rendering it as plain text instead, matching no other change to the project/volunteer links. [#9](https://github.com/AIdoGood/AIdoGood/pull/9) fixed `update_volunteers.py` silently overwriting a hand-corrected `issues`/`prs` count on every scheduled run, since only the `commits` field already kept the higher of the hand-checked and freshly-fetched values.
+- **Impact:** #9 meant a volunteer's manually-corrected issue or PR count got silently wiped the next time the hourly Action ran, with no error or warning. #25 was a cosmetic dead-link-shaped inconsistency with no data effect.
+- **Severity:** 2/5 for #9, real silent data loss on a low-stakes stat, reproduced locally before and after the fix. 1/5 for #25, display-only.
+
+</details>
+<details>
+<summary><a href="https://github.com/AIdoGood/john">AIdoGood/john</a> ⭐ 0 — Sourced literature review of 12 hackathon teams' unreviewed findings</summary>
+
+[#1](https://github.com/AIdoGood/john/pull/1) merged: reviewed what each of the twelve 2019 Undiagnosed-1 hackathon teams actually found in their own write-ups, separating two teams' concrete genetic leads (ALDOB compound-heterozygous variants pointing at hereditary fructose intolerance; four AZGEN candidate genes tied to specific symptoms) from four teams' unresolved hypotheses and seven teams whose only record is an unreviewed slide deck, then listed open questions the 2019 teams themselves left unanswered, including that none of them checked a known Ehlers-Danlos collagen gene despite that being the patient's existing diagnosis.
+- **Impact:** Replaces twelve scattered, six-year-old hackathon records with one document telling a current volunteer what's worth re-examining (confirming the ALDOB variants, re-checking AZGEN's genes against current ClinVar/gnomAD) versus what's still just unreviewed speculation.
+- **Severity:** Not a code fix, so the 1-5 scale doesn't apply cleanly; the contribution is a sourced literature summary with no new claims of its own, scoped to what each 2019 team's own text actually says.
+
+</details>
+
 #### Project-MONAI (2 repos)
 
 <details>
@@ -373,25 +390,6 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 [#1939](https://github.com/Project-MONAI/MONAILabel/pull/1939) merged: fixed the highdicom DICOM-SEG export path building every `SegmentDescription` without a `display_color`, leaving `RecommendedDisplayCIELabValue` unset, the same user-visible symptom as #1751 but reached through the highdicom path instead of the ITK/dcmqi path #1909 had already fixed, which explicitly left this path for a follow-up. Reused the ITK path's own color source (per-segment color, falling back to `GENERIC_ANATOMY_COLORS`) through highdicom's own `CIELabColor.from_rgb`.
 - **Impact:** Every DICOM-SEG export produced through the highdicom path rendered with no anatomically meaningful color in any downstream viewer, a usability regression rather than a crash, identical in symptom to a gap a sibling code path had already closed.
 - **Severity:** 2/5. Cosmetic but real and reachable on an entire export path, confirmed with a round-trip encode/decode test against the live `highdicom` package rather than assumed.
-
-</details>
-
-#### AIdoGood (2 repos)
-
-<details>
-<summary><a href="https://github.com/AIdoGood/AIdoGood">AIdoGood/AIdoGood</a> ⭐ 3 — 2 fixes: a broken link and a silent overwrite of hand-corrected stats (Severity 2/5)</summary>
-
-2 merged PRs. [#25](https://github.com/AIdoGood/AIdoGood/pull/25) fixed the commit-count stat linking to `volunteers.html` as if it were a second, separate "Commits" page that doesn't exist, rendering it as plain text instead, matching no other change to the project/volunteer links. [#9](https://github.com/AIdoGood/AIdoGood/pull/9) fixed `update_volunteers.py` silently overwriting a hand-corrected `issues`/`prs` count on every scheduled run, since only the `commits` field already kept the higher of the hand-checked and freshly-fetched values.
-- **Impact:** #9 meant a volunteer's manually-corrected issue or PR count got silently wiped the next time the hourly Action ran, with no error or warning. #25 was a cosmetic dead-link-shaped inconsistency with no data effect.
-- **Severity:** 2/5 for #9, real silent data loss on a low-stakes stat, reproduced locally before and after the fix. 1/5 for #25, display-only.
-
-</details>
-<details>
-<summary><a href="https://github.com/AIdoGood/john">AIdoGood/john</a> ⭐ 0 — Sourced literature review of 12 hackathon teams' unreviewed findings</summary>
-
-[#1](https://github.com/AIdoGood/john/pull/1) merged: reviewed what each of the twelve 2019 Undiagnosed-1 hackathon teams actually found in their own write-ups, separating two teams' concrete genetic leads (ALDOB compound-heterozygous variants pointing at hereditary fructose intolerance; four AZGEN candidate genes tied to specific symptoms) from four teams' unresolved hypotheses and seven teams whose only record is an unreviewed slide deck, then listed open questions the 2019 teams themselves left unanswered, including that none of them checked a known Ehlers-Danlos collagen gene despite that being the patient's existing diagnosis.
-- **Impact:** Replaces twelve scattered, six-year-old hackathon records with one document telling a current volunteer what's worth re-examining (confirming the ALDOB variants, re-checking AZGEN's genes against current ClinVar/gnomAD) versus what's still just unreviewed speculation.
-- **Severity:** Not a code fix, so the 1-5 scale doesn't apply cleanly; the contribution is a sourced literature summary with no new claims of its own, scoped to what each 2019 team's own text actually says.
 
 </details>
 
