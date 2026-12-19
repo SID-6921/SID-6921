@@ -270,18 +270,32 @@ PYEOF
 # One row per open external PR: repo, stars (cached per repo to avoid rate limits), PR link, PR title.
 rows=""
 declare -A star_cache
+declare -A star_raw_cache
+: > /tmp/oss_table_rows.tsv
 while IFS=$'\t' read -r repo number title; do
   [[ -z "$repo" ]] && continue
-  if [[ -z "${star_cache[$repo]:-}" ]]; then
+  if [[ -z "${star_raw_cache[$repo]:-}" ]]; then
     stars=$(gh api "repos/$repo" --jq '.stargazers_count' 2>/dev/null || echo 0)
+    star_raw_cache[$repo]=$stars
     if (( stars >= 1000 )); then
       star_cache[$repo]=$(awk -v s="$stars" 'BEGIN{printf "%.1fk", s/1000}')
     else
       star_cache[$repo]=$stars
     fi
   fi
-  rows+="| [$repo](https://github.com/$repo) | ${star_cache[$repo]} | [#$number](https://github.com/$repo/pull/$number) | $title |"$'\n'
+  # Sort key (raw integer star count) goes first so the table can be
+  # ordered by actual stars, not by the "11.2k"-style display string.
+  printf '%s\t%s\t%s\t%s\t%s\n' "${star_raw_cache[$repo]}" "$repo" "$number" "${star_cache[$repo]}" "$title" >> /tmp/oss_table_rows.tsv
 done < /tmp/open_prs.tsv
+
+# Sort rows by raw star count, descending, before rendering -- so a 0-star
+# repo and a 1000-star repo don't end up next to each other at random the
+# way gh search's relevance ordering leaves them.
+sort -t$'\t' -k1,1nr /tmp/oss_table_rows.tsv > /tmp/oss_table_rows_sorted.tsv
+
+while IFS=$'\t' read -r raw_stars repo number stars_fmt title; do
+  rows+="| [$repo](https://github.com/$repo) | ${stars_fmt} | [#$number](https://github.com/$repo/pull/$number) | $title |"$'\n'
+done < /tmp/oss_table_rows_sorted.tsv
 
 {
   printf '| Repo | Stars | PR | What it fixes |\n'
