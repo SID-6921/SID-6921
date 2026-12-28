@@ -244,9 +244,9 @@ PYEOF
 
 if [[ -s /tmp/top_trend.txt ]]; then
   IFS=$'\t' read -r top_repo top_delta top_stars_now < /tmp/top_trend.txt
-  featured_line="📈 **Trending this run:** [$top_repo](https://github.com/$top_repo) gained +${top_delta} ⭐ since the last check (now $(fmt_k "$top_stars_now") ⭐ total). Recomputed daily from a real snapshot, not a guess."
+  featured_line="📈 **Trending this run:** [$top_repo](https://github.com/$top_repo) gained +${top_delta} ⭐ since the last check (now $(fmt_k "$top_stars_now") ⭐ total)."
 elif (( have_history == 1 )); then
-  featured_line="📈 **Trending this run:** no repo in the list gained stars since the last check. Nothing to feature today, that's the honest answer."
+  featured_line="📈 **Trending this run:** no repo in the list gained stars since the last check."
 else
   featured_line="📈 **Trending:** first run with star tracking, no history to compare against yet. Check back after tomorrow's update for a real delta."
 fi
@@ -288,42 +288,66 @@ text = re.sub(
 open(path, "w", encoding="utf-8").write(text)
 PYEOF
 
-# --- Regenerate the "Under review" table ---
-# One row per open external PR: repo, stars (cached per repo to avoid rate limits), PR link, PR title.
-rows=""
+# --- Regenerate the "Under review" section ---
+# Grouped by repo and collapsed behind one outer dropdown (plus one inner
+# dropdown per repo), instead of a single flat 100+ row table -- a glance
+# at the page shows one line ("Under review (N open PRs)"), not a wall of
+# rows, matching the same collapse style as the merged-repo section above.
 declare -A star_cache
 declare -A star_raw_cache
 : > /tmp/oss_table_rows.tsv
+total_open_count=0
 while IFS=$'\t' read -r repo number title; do
   [[ -z "$repo" ]] && continue
+  total_open_count=$((total_open_count + 1))
   if [[ -z "${star_raw_cache[$repo]:-}" ]]; then
     stars=$(gh api "repos/$repo" --jq '.stargazers_count' 2>/dev/null || echo 0)
     star_raw_cache[$repo]=$stars
-    if (( stars >= 1000 )); then
-      star_cache[$repo]=$(awk -v s="$stars" 'BEGIN{printf "%.1fk", s/1000}')
-    else
-      star_cache[$repo]=$stars
-    fi
+    star_cache[$repo]=$(fmt_k "$stars")
   fi
-  # Sort key (raw integer star count) goes first so the table can be
-  # ordered by actual stars, not by the "11.2k"-style display string.
   printf '%s\t%s\t%s\t%s\t%s\n' "${star_raw_cache[$repo]}" "$repo" "$number" "${star_cache[$repo]}" "$title" >> /tmp/oss_table_rows.tsv
 done < /tmp/open_prs.tsv
 
-# Sort rows by raw star count, descending, before rendering -- so a 0-star
-# repo and a 1000-star repo don't end up next to each other at random the
-# way gh search's relevance ordering leaves them.
-sort -t$'\t' -k1,1nr /tmp/oss_table_rows.tsv > /tmp/oss_table_rows_sorted.tsv
+# Sort by raw star count descending, then by repo name, so each repo's own
+# rows land next to each other regardless of sort stability.
+sort -t$'\t' -k1,1nr -k2,2 /tmp/oss_table_rows.tsv > /tmp/oss_table_rows_sorted.tsv
 
-while IFS=$'\t' read -r raw_stars repo number stars_fmt title; do
-  rows+="| [$repo](https://github.com/$repo) | ${stars_fmt} | [#$number](https://github.com/$repo/pull/$number) | $title |"$'\n'
-done < /tmp/oss_table_rows_sorted.tsv
+python3 - /tmp/oss_table_rows_sorted.tsv /tmp/oss_table.md "$total_open_count" <<'PYEOF'
+import sys
+from itertools import groupby
 
-{
-  printf '| Repo | Stars | PR | What it fixes |\n'
-  printf '|---|---|---|---|\n'
-  printf '%s' "$rows"
-} > /tmp/oss_table.md
+src, dst, total = sys.argv[1], sys.argv[2], sys.argv[3]
+rows = []
+with open(src, encoding="utf-8") as fh:
+    for line in fh:
+        line = line.rstrip("\n")
+        if not line:
+            continue
+        raw_stars, repo, number, stars_fmt, title = line.split("\t", 4)
+        rows.append((int(raw_stars), repo, number, stars_fmt, title))
+
+inner = []
+for repo, group in groupby(rows, key=lambda r: r[1]):
+    group = list(group)
+    stars_fmt = group[0][3]
+    n = len(group)
+    label = "1 open PR" if n == 1 else f"{n} open PRs"
+    inner.append("<details>")
+    inner.append(f'<summary><a href="https://github.com/{repo}">{repo}</a> ⭐ {stars_fmt} — {label}</summary>')
+    inner.append("")
+    for _, _, number, _, title in group:
+        inner.append(f"- [#{number}](https://github.com/{repo}/pull/{number}) {title}")
+    inner.append("")
+    inner.append("</details>")
+
+out = ["<details>", f"<summary><strong>Under review ({total} open PRs across {len(set(r[1] for r in rows))} repos)</strong></summary>", ""]
+out += inner
+out.append("")
+out.append("</details>")
+
+with open(dst, "w", encoding="utf-8") as fh:
+    fh.write("\n".join(out))
+PYEOF
 
 python3 - "$README" /tmp/oss_table.md <<'PYEOF'
 import re, sys
@@ -375,8 +399,9 @@ def refresh(m):
     except Exception:
         stars = m.group("stars")  # leave unchanged on any API hiccup
 
-    delta = deltas.get(owner_repo, 0)
-    badge = f" 🔥 +{delta} today" if delta > 0 else ""
+    # Badges are not re-added here (see note above the block this replaced):
+    # a daily "today" delta is noise on a static reference page, not signal.
+    badge = ""
     return f"{m.group('prefix')}{stars}{badge}{m.group('suffix')}"
 
 pattern = re.compile(

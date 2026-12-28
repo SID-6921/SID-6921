@@ -34,14 +34,8 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 ## Open Source Contributions
 
-I find bugs by reading code and comparing sibling functions, not by picking issues off a tracker. I reproduce each fix below locally before submitting it.
-
-<!-- OSS-STATS:START -->
-**Snapshot:** 45 repos where I am a credited contributor through merged commits, plus 1 co-authored credit counted separately below. 125 merged PRs. ~113 open PRs under review.
-<!-- OSS-STATS:END -->
-
 <!-- FEATURED-REPO:START -->
-📈 **Trending this run:** [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) gained +90 ⭐ since the last check (now 9.5k ⭐ total). Recomputed daily from a real snapshot, not a guess.
+📈 **Trending this run:** [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) gained +90 ⭐ since the last check (now 9.5k ⭐ total).
 <!-- FEATURED-REPO:END -->
 
 ### Contributor repos (merged)
@@ -56,7 +50,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 #### Standalone repos (27 repos)
 
 <details>
-<summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.4k 🔥 +8 today — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
+<summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.4k — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
 
 14 merged PRs:
 - [#625](https://github.com/MakazhanAlpamys/Soup/pull/625) consolidated a duplicated SSRF loopback/private-host predicate copied across four files, after the same gap let a fix land in one copy and not the others three times before.
@@ -79,7 +73,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 9.5k 🔥 +90 today — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
+<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 9.5k — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
 
 2 merged PRs:
 - [#351](https://github.com/alphaXiv/OpenResearch/pull/351) added a full Hindi (hi) locale, +1,413/−229 across 6 files.
@@ -103,7 +97,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/neuralinkcorp/datarepo">neuralinkcorp/datarepo</a> ⭐ 221 🔥 +1 today — 4 fixes incl. a SQL-injection-shaped bug in generated code (Severity 4/5)</summary>
+<summary><a href="https://github.com/neuralinkcorp/datarepo">neuralinkcorp/datarepo</a> ⭐ 221 — 4 fixes incl. a SQL-injection-shaped bug in generated code (Severity 4/5)</summary>
 
 4 merged PRs:
 - [#75](https://github.com/neuralinkcorp/datarepo/pull/75) added missing `is null`/`is not null` filter support on `ParquetTable`, already present for Clickhouse and Delta.
@@ -115,7 +109,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/InsightSoftwareConsortium/ITK">InsightSoftwareConsortium/ITK</a> ⭐ 1.7k 🔥 +2 today — 7 silent-correctness fixes across sibling code paths (Severity 4/5)</summary>
+<summary><a href="https://github.com/InsightSoftwareConsortium/ITK">InsightSoftwareConsortium/ITK</a> ⭐ 1.7k — 7 silent-correctness fixes across sibling code paths (Severity 4/5)</summary>
 
 7 merged PRs:
 - [#6932](https://github.com/InsightSoftwareConsortium/ITK/pull/6932) merged same day as opened: `array_view_from_vnl_vector` aliased the deep-copy function instead of the documented view/no-copy function.
@@ -131,7 +125,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/keras-team/keras">keras-team/keras</a> ⭐ 64.5k 🔥 +1 today — 2 fixes incl. a broken CircleLoss for dynamic-batch models (Severity 4/5)</summary>
+<summary><a href="https://github.com/keras-team/keras">keras-team/keras</a> ⭐ 64.5k — 2 fixes incl. a broken CircleLoss for dynamic-batch models (Severity 4/5)</summary>
 
 2 merged PRs:
 - [#23860](https://github.com/keras-team/keras/pull/23860) fixed `ops.ndim` returning a symbolic placeholder for dynamic-batch Functional-model inputs, crashing `circle`/`CircleLoss` with a cryptic backend error.
@@ -142,7 +136,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/unstablebuild/rune">unstablebuild/rune</a> ⭐ 2.0k 🔥 +4 today — Fixed a silent argument shift from an empty string in task config (Severity 3/5)</summary>
+<summary><a href="https://github.com/unstablebuild/rune">unstablebuild/rune</a> ⭐ 2.0k — Fixed a silent argument shift from an empty string in task config (Severity 3/5)</summary>
 
 1 merged PR:
 - [#219](https://github.com/unstablebuild/rune/pull/219) `BuildPluginArgv`'s `sh -c` fallback joined task args with a plain space, so an empty-string argument collapsed into nothing and silently shifted every later argument one position left.
@@ -162,7 +156,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/NVIDIA/Model-Optimizer">NVIDIA/Model-Optimizer</a> ⭐ 5.9k 🔥 +3 today — 7 quantization/distillation fixes incl. a silently-wrong ONNX axis bug (Severity 4/5)</summary>
+<summary><a href="https://github.com/NVIDIA/Model-Optimizer">NVIDIA/Model-Optimizer</a> ⭐ 5.9k — 7 quantization/distillation fixes incl. a silently-wrong ONNX axis bug (Severity 4/5)</summary>
 
 7 merged PRs in quantization and distillation:
 - [#2645](https://github.com/NVIDIA/Model-Optimizer/pull/2645) fixed `MFTLoss` raising on the ordinary `(batch, seq_len, vocab)` logit shape a language model produces, despite its own docstring allowing it.
@@ -177,7 +171,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/galaxyproject/galaxy">galaxyproject/galaxy</a> ⭐ 1.9k 🔥 +1 today — 2 fixes to error clarity and a regex-anchoring test-assertion bug (Severity 2/5)</summary>
+<summary><a href="https://github.com/galaxyproject/galaxy">galaxyproject/galaxy</a> ⭐ 1.9k — 2 fixes to error clarity and a regex-anchoring test-assertion bug (Severity 2/5)</summary>
 
 2 merged PRs:
 - [#23058](https://github.com/galaxyproject/galaxy/pull/23058) made malformed matched-input tool requests raise a clear `RequestParameterInvalidException` at the API/tool-expansion boundary instead of reaching async job prep.
@@ -187,7 +181,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a> ⭐ 28.5k 🔥 +85 today — Closed a backtick-fence bypass in the bot's own mention-ping guard (Severity 3/5)</summary>
+<summary><a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a> ⭐ 28.5k — Closed a backtick-fence bypass in the bot's own mention-ping guard (Severity 3/5)</summary>
 
 1 merged PR:
 - [#439](https://github.com/google/elephant-goldfish-model/pull/439) the bot's own ping-abuse guard wraps bare `@user`/`@org/team` mentions in backticks before posting a PR-review comment. A stray unpaired backtick inside a fenced code block bypassed it, since the stray backtick paired across the fence with an unrelated one and let a real `@mention` sitting between them slip through un-neutralized.
@@ -196,7 +190,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/jordan-gibbs/hyperresearch">jordan-gibbs/hyperresearch</a> ⭐ 5.5k 🔥 +10 today — Fixed a citation-density gate silently passing weak reports (Severity 3/5)</summary>
+<summary><a href="https://github.com/jordan-gibbs/hyperresearch">jordan-gibbs/hyperresearch</a> ⭐ 5.5k — Fixed a citation-density gate silently passing weak reports (Severity 3/5)</summary>
 
 2 merged PRs:
 - [#202](https://github.com/jordan-gibbs/hyperresearch/pull/202) fixed the citation-density ship-gate counting every bracketed reference in a report's own Sources/References listing, not only its body.
@@ -206,7 +200,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/nilearn/nilearn">nilearn/nilearn</a> ⭐ 1.5k 🔥 +1 today — 3 fixes for crashes/silent data loss on documented-valid inputs (Severity 3/5)</summary>
+<summary><a href="https://github.com/nilearn/nilearn">nilearn/nilearn</a> ⭐ 1.5k — 3 fixes for crashes/silent data loss on documented-valid inputs (Severity 3/5)</summary>
 
 3 merged PRs:
 - [#6709](https://github.com/nilearn/nilearn/pull/6709) fixed `clean_img` reshaping its output using the raw `sample_mask` argument's shape instead of `clean()`'s actual output shape.
@@ -227,7 +221,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/scverse/scanpy">scverse/scanpy</a> ⭐ 2.7k 🔥 +1 today — Fixed Ingest silently using a truncated PCA representation (Severity 4/5)</summary>
+<summary><a href="https://github.com/scverse/scanpy">scverse/scanpy</a> ⭐ 2.7k — Fixed Ingest silently using a truncated PCA representation (Severity 4/5)</summary>
 
 1 merged PR:
 - [#4401](https://github.com/scverse/scanpy/pull/4401) `Ingest` fell back to a hardcoded `settings.N_PCS` (50) whenever the reference `adata`'s stored neighbor params recorded neither `use_rep` nor `n_pcs`, exactly the state `pp.neighbors()` leaves with its own defaults.
@@ -246,7 +240,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/SpikeInterface/spikeinterface">SpikeInterface/spikeinterface</a> ⭐ 892 🔥 +1 today — Fixed a stale histogram-bin default silently inflating the spike-count floor (Severity 3/5)</summary>
+<summary><a href="https://github.com/SpikeInterface/spikeinterface">SpikeInterface/spikeinterface</a> ⭐ 892 — Fixed a stale histogram-bin default silently inflating the spike-count floor (Severity 3/5)</summary>
 
 1 merged PR:
 - [#4943](https://github.com/SpikeInterface/spikeinterface/pull/4943) `compute_amplitude_cutoffs()`'s own `num_histogram_bins` default stayed at 500, while its own docstring, its sibling `AmplitudeCutoff.metric_params`, and the low-level helper it wraps all default to 100.
@@ -255,7 +249,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/neuropsychology/NeuroKit">neuropsychology/NeuroKit</a> ⭐ 2.5k 🔥 +3 today — Fixed the 2010 QRS detector silently dropping a beat at recording end (Severity 3/5)</summary>
+<summary><a href="https://github.com/neuropsychology/NeuroKit">neuropsychology/NeuroKit</a> ⭐ 2.5k — Fixed the 2010 QRS detector silently dropping a beat at recording end (Severity 3/5)</summary>
 
 1 merged PR:
 - [#1257](https://github.com/neuropsychology/NeuroKit/pull/1257) the legacy 2010 Elgendi QRS detector only emits a detection on a falling edge that closes an open block, so a block still open when the signal ends, meaning the last heartbeat falls near the recording's end, is silently dropped. The newer 2013 variant already handles this exact edge case, with its own regression test.
@@ -265,7 +259,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.0k 🔥 +65 today — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.0k — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
 
 6 merged PRs, all authored and merged under my own account, distinct from the co-authored credit below:
 - [#1133](https://github.com/Imbad0202/academic-research-skills/pull/1133) added a Claim Decomposition pass to `source_verification_agent.md`'s factual-claim-verification section, closing issue #1128.
@@ -279,7 +273,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.3k 🔥 +79 today — Fixed a hardcoded color literal bypassing the shared theme system (Severity 1/5)</summary>
+<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.3k — Fixed a hardcoded color literal bypassing the shared theme system (Severity 1/5)</summary>
 
 [#64](https://github.com/wheresryan22/anatomy/pull/64) fixed the ripple-tank example's ink colour reading from a hardcoded inline GLSL literal instead of the shared per-theme fixed-uniform object every other tuned constant in the same file already used.
 - **Impact:** The repo's own house rules state colours are tokens with a light and dark value, never literals in a figure's shader. This one line had drifted from that rule and from the rest of its own file, low risk to notice by eye since the two themes never render side by side, exactly the kind of inconsistency a line-by-line audit catches.
@@ -295,7 +289,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/sunlabuiuc/PyHealth">sunlabuiuc/PyHealth</a> ⭐ 1.7k 🔥 +1 today — Fixed forward-fill writing 0.0 instead of NaN, corrupting a later visit's padding (Severity 3/5)</summary>
+<summary><a href="https://github.com/sunlabuiuc/PyHealth">sunlabuiuc/PyHealth</a> ⭐ 1.7k — Fixed forward-fill writing 0.0 instead of NaN, corrupting a later visit's padding (Severity 3/5)</summary>
 
 [#1515](https://github.com/sunlabuiuc/PyHealth/pull/1515) fixed `NestedFloatsProcessor`'s forward-fill mode writing a literal `0.0` instead of `NaN` for a leading gap, a visit with no prior valid visit yet, so that `0.0` was later treated as a real observation and carried forward into a different, later visit's own forward-filled padding column, silently overwriting the value that visit's own fill should have produced.
 - **Impact:** Two existing tests already exercised the exact triggering shape but only checked the leading visit's own zeros, never the later real visit's forward-filled padding, letting the bug sit uncaught. A patient's first visit having an unobserved value is routine in EHR data, not a contrived input.
@@ -303,7 +297,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/opencv/opencv">opencv/opencv</a> ⭐ 92.2k 🔥 +23 today — Fixed an intermittent segfault from an out-of-bounds read across sibling norm ops (Severity 3/5)</summary>
+<summary><a href="https://github.com/opencv/opencv">opencv/opencv</a> ⭐ 92.2k — Fixed an intermittent segfault from an out-of-bounds read across sibling norm ops (Severity 3/5)</summary>
 
 [#30884](https://github.com/opencv/opencv/pull/30884) fixed an intermittent segfault in the IPP HAL path behind masked float32 `minMaxIdx`/`norm`, which read a few bytes past the end of the mask buffer, crashing only when the next page happened to be unmapped. The same unguarded over-read turned out to affect every sibling masked 32f IPP norm primitive (`NORM_L1`/`NORM_L2`, the relative two-image norm, and the plain two-image norm), not only the originally reported `NORM_INF` path.
 - **Impact:** Reachable through `cv2.goodFeaturesToTrack(image, mask=mask)`, which calls the affected `minMaxIdx` internally, so ordinary feature-detection code crashed with no indication why, since the bug only manifests when memory layout happens to place an unmapped page right after the mask.
@@ -312,7 +306,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 </details>
 
 <details>
-<summary><a href="https://github.com/Imbad0202/experiment-agent">Imbad0202/experiment-agent</a> ⭐ 230 🔥 +1 today — Matched a safety-rule copy to its sibling after the two drifted apart (Severity 1/5)</summary>
+<summary><a href="https://github.com/Imbad0202/experiment-agent">Imbad0202/experiment-agent</a> ⭐ 230 — Matched a safety-rule copy to its sibling after the two drifted apart (Severity 1/5)</summary>
 
 1 merged PR:
 - [#12](https://github.com/Imbad0202/experiment-agent/pull/12) fixed `study_manager_agent.md`'s safety rule 2 ("Never touch raw participant data") reading differently from `SKILL.md`'s already-corrected wording ("Never read raw participant data into the conversation"), the two copies having drifted out of sync, and added a test pinning the agent doc's exact wording against the skill doc's.
@@ -323,7 +317,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 </details>
 
 <details>
-<summary><a href="https://github.com/TechyCSR/OpenCluely">TechyCSR/OpenCluely</a> ⭐ 1.3k 🔥 +6 today — 2 fixes incl. an invalid-STT-locale bug and a stealth-status field disagreeing with the window it describes (Severity 3/5)</summary>
+<summary><a href="https://github.com/TechyCSR/OpenCluely">TechyCSR/OpenCluely</a> ⭐ 1.3k — 2 fixes incl. an invalid-STT-locale bug and a stealth-status field disagreeing with the window it describes (Severity 3/5)</summary>
 
 2 merged PRs:
 - [#169](https://github.com/TechyCSR/OpenCluely/pull/169) fixed `transcribe_cloud`'s Azure branch special-casing only `"en"` → `"en-US"` and sending every other `whisper_language` code to Azure's REST endpoint unchanged, when Azure requires a full BCP-47 locale tag; any non-English, non-auto language picked an invalid locale and the request failed. Added an `azure_stt_locale()` map covering the same languages the Gemini Live backend already supported, with its own locale table where Gemini's codes don't carry over as-is.
@@ -376,7 +370,7 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 
 </details>
 <details>
-<summary><a href="https://github.com/udgamlabs/shruti">udgamlabs/shruti</a> ⭐ 23 🔥 +1 today — Browser demo skipped its SHA-256 model-integrity check on cache hits (Severity 2/5)</summary>
+<summary><a href="https://github.com/udgamlabs/shruti">udgamlabs/shruti</a> ⭐ 23 — Browser demo skipped its SHA-256 model-integrity check on cache hits (Severity 2/5)</summary>
 
 1 merged PR:
 - [#1](https://github.com/udgamlabs/shruti/pull/1) the browser demo's `getModel()` only checked a 4-byte magic number on a Cache Storage hit, skipping the SHA-256 check that the Python/shell paths always run.
@@ -518,7 +512,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 #### Project-MONAI (2 repos)
 
 <details>
-<summary><a href="https://github.com/Project-MONAI/MONAI">Project-MONAI/MONAI</a> ⭐ 8.9k 🔥 +2 today — 3 metrics fixes incl. silently wrong Dice/IoU scores (Severity 4/5)</summary>
+<summary><a href="https://github.com/Project-MONAI/MONAI">Project-MONAI/MONAI</a> ⭐ 8.9k — 3 metrics fixes incl. silently wrong Dice/IoU scores (Severity 4/5)</summary>
 
 3 merged PRs in the metrics module:
 - [#8956](https://github.com/Project-MONAI/MONAI/pull/8956) fixed a divide-by-zero in the pydicom affine computation for single-slice volumes.
@@ -530,7 +524,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 <details>
-<summary><a href="https://github.com/Project-MONAI/MONAILabel">Project-MONAI/MONAILabel</a> ⭐ 929 🔥 +1 today — Fixed DICOM-SEG exports losing segment display color on one export path (Severity 2/5)</summary>
+<summary><a href="https://github.com/Project-MONAI/MONAILabel">Project-MONAI/MONAILabel</a> ⭐ 929 — Fixed DICOM-SEG exports losing segment display color on one export path (Severity 2/5)</summary>
 
 1 merged PR:
 - [#1939](https://github.com/Project-MONAI/MONAILabel/pull/1939) fixed the highdicom DICOM-SEG export path building every `SegmentDescription` without a `display_color`, leaving `RecommendedDisplayCIELabValue` unset, the same user-visible symptom as #1751 but reached through the highdicom path instead of the ITK/dcmqi path #1909 had already fixed, which explicitly left this path for a follow-up. Reused the ITK path's own color source (per-segment color, falling back to `GENERIC_ANATOMY_COLORS`) through highdicom's own `CIELabColor.from_rgb`.
@@ -542,7 +536,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 ### Co-authored credit (not in contributor graph)
 
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.0k 🔥 +65 today — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.0k — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
 
 Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imbad0202/academic-research-skills/pull/457)). The maintainer liked the pointer-file approach and rebuilt it with corrections as [#465](https://github.com/Imbad0202/academic-research-skills/pull/465) (merged), crediting the idea through `Co-authored-by`.
 - **Note:** GitHub's contributor graph is built from the git author field only and omits co-author trailers. This credit is real and verifiable in the merged commit, though it will not show as a contributor avatar.
@@ -553,121 +547,359 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 ### Under review
 
 <!-- OSS-TABLE:START -->
-| Repo | Stars | PR | What it fixes |
-|---|---|---|---|
-| [google-research/timesfm](https://github.com/google-research/timesfm) | 36.7k | [#579](https://github.com/google-research/timesfm/pull/579) | Fix MLX signed_log giving zero gradient at x == 0 |
-| [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | 33.3k | [#150](https://github.com/wheresryan22/anatomy/pull/150) | print.mjs: also look in the Windows Playwright cache for Chrome |
-| [Lightning-AI/pytorch-lightning](https://github.com/Lightning-AI/pytorch-lightning) | 31.6k | [#22145](https://github.com/Lightning-AI/pytorch-lightning/pull/22145) | Fix step-interval scheduler frequency under gradient accumulation |
-| [NVIDIA/NemoClaw](https://github.com/NVIDIA/NemoClaw) | 23.3k | [#13925](https://github.com/NVIDIA/NemoClaw/pull/13925) | Enforce Hermes's 64k Ollama context-window floor on inference set, no… |
-| [NVIDIA/NemoClaw](https://github.com/NVIDIA/NemoClaw) | 23.3k | [#14832](https://github.com/NVIDIA/NemoClaw/pull/14832) | Fix codebase-growth-guardrails beforeAll hook timeout |
-| [NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | 18.9k | [#8649](https://github.com/NVIDIA/Megatron-LM/pull/8649) | Fix AbsorbedMLA to respect explicit config.softmax_scale override |
-| [NVIDIA/DeepLearningExamples](https://github.com/NVIDIA/DeepLearningExamples) | 14.9k | [#1470](https://github.com/NVIDIA/DeepLearningExamples/pull/1470) | Fix BERT pretraining periodic loss logging to average across all ranks |
-| [NVIDIA/TensorRT](https://github.com/NVIDIA/TensorRT) | 13.6k | [#4900](https://github.com/NVIDIA/TensorRT/pull/4900) | Resolve negative axis in ScatterElements plugin before indexing Dims |
-| [Project-MONAI/MONAI](https://github.com/Project-MONAI/MONAI) | 8.9k | [#9268](https://github.com/Project-MONAI/MONAI/pull/9268) | fix(metrics): SurfaceDistanceMetric leaks inf for ignore_index channel |
-| [timeseriesAI/tsai](https://github.com/timeseriesAI/tsai) | 6.2k | [#990](https://github.com/timeseriesAI/tsai/pull/990) | Fix TSNormalize(by_sample=True) corrupting variables excluded from a listy by_var |
-| [NVIDIA/Model-Optimizer](https://github.com/NVIDIA/Model-Optimizer) | 5.9k | [#3291](https://github.com/NVIDIA/Model-Optimizer/pull/3291) | fix(quantization): pad MXFP4QTensor blocks like its sibling QTensor types |
-| [pytorch/rl](https://github.com/pytorch/rl) | 3.7k | [#5005](https://github.com/pytorch/rl/pull/5005) | [BugFix] DDPGLoss should not require priority_weight as an in_key |
-| [Farama-Foundation/PettingZoo](https://github.com/Farama-Foundation/PettingZoo) | 3.6k | [#1684](https://github.com/Farama-Foundation/PettingZoo/pull/1684) | Fix MultiEpisodeEnv leaving every agent untruncated at the episode limit |
-| [NVIDIA-NeMo/Nemotron](https://github.com/NVIDIA-NeMo/Nemotron) | 2.9k | [#401](https://github.com/NVIDIA-NeMo/Nemotron/pull/401) | Isolate non-default config artifacts in nano3/super3/ultra3/omni3 data prep |
-| [CamDavidsonPilon/lifelines](https://github.com/CamDavidsonPilon/lifelines) | 2.6k | [#1721](https://github.com/CamDavidsonPilon/lifelines/pull/1721) | Fix swapped lower/upper confidence interval columns in BreslowFlemingHarringtonFitter |
-| [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1518](https://github.com/TorchIO-project/torchio/pull/1518) | Compute normalization statistics per sample |
-| [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1527](https://github.com/TorchIO-project/torchio/pull/1527) | Fix include/exclude being silently ignored in 9 remaining transforms |
-| [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1541](https://github.com/TorchIO-project/torchio/pull/1541) | Fix Crop/CropOrPad silently leaving a fully-cropped axis uncropped |
-| [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1549](https://github.com/TorchIO-project/torchio/pull/1549) | Fix EnsureShapeMultiple computing target shape from the wrong image |
-| [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1559](https://github.com/TorchIO-project/torchio/pull/1559) | Fix SequentialLabels computing remapping from only the first batch sample |
-| [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1572](https://github.com/TorchIO-project/torchio/pull/1572) | Match LabelsToImage mean/std ranges to labels by value, not position |
-| [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1574](https://github.com/TorchIO-project/torchio/pull/1574) | Discover LabelsToImage labels across the whole batch, not just sample 0 |
-| [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1580](https://github.com/TorchIO-project/torchio/pull/1580) | Resample a second image using its own affine, not the first image's |
-| [TorchIO-project/torchio](https://github.com/TorchIO-project/torchio) | 2.5k | [#1582](https://github.com/TorchIO-project/torchio/pull/1582) | Undo a shared-target Resample onto each image own original grid |
-| [RikiyaT/lm_understand-logs](https://github.com/RikiyaT/lm_understand-logs) | 1.4k | [#10](https://github.com/RikiyaT/lm_understand-logs/pull/10) | Fix acc_lenient always null for non-sharded eval runs in merge.py |
-| [google-deepmind/alphagenome_research](https://github.com/google-deepmind/alphagenome_research) | 945 | [#30](https://github.com/google-deepmind/alphagenome_research/pull/30) | Mask opposite-strand tracks in GeneIntervalScorer.finalize_interval |
-| [google-deepmind/alphagenome_research](https://github.com/google-deepmind/alphagenome_research) | 945 | [#31](https://github.com/google-deepmind/alphagenome_research/pull/31) | Fix SpliceSitesJunctionHead mask counting named-Padding tissues as real |
-| [scverse/anndata](https://github.com/scverse/anndata) | 794 | [#2517](https://github.com/scverse/anndata/pull/2517) | test(backed): add regression for filename=None after read_h5ad |
-| [scverse/anndata](https://github.com/scverse/anndata) | 794 | [#2737](https://github.com/scverse/anndata/pull/2737) | Fix Reindexer._apply_to_dask_array densifying a sparse zero-axis input |
-| [scverse/anndata](https://github.com/scverse/anndata) | 794 | [#2761](https://github.com/scverse/anndata/pull/2761) | Fix intermittent test_dask_view_mem memory-ceiling failures on hatch-test.min |
-| [NVIDIA-BioNeMo/bionemo-agent-toolkit](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit) | 550 | [#61](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/pull/61) | Fix ColabFold MSA script dropping selenomethionine (MSE) residues |
-| [fooof-tools/fooof](https://github.com/fooof-tools/fooof) | 456 | [#413](https://github.com/fooof-tools/fooof/pull/413) | Fix get_group(None, ...) producing wrong-shaped/empty event_time_results |
-| [neurodsp-tools/neurodsp](https://github.com/neurodsp-tools/neurodsp) | 363 | [#371](https://github.com/neurodsp-tools/neurodsp/pull/371) | Fix off-by-one sample shift in burst-duration filtering |
-| [Proximal-Labs/frontier-swe](https://github.com/Proximal-Labs/frontier-swe) | 241 | [#87](https://github.com/Proximal-Labs/frontier-swe/pull/87) | Mount persisted trial-state volume at sandbox startup |
-| [Proximal-Labs/frontier-swe](https://github.com/Proximal-Labs/frontier-swe) | 241 | [#88](https://github.com/Proximal-Labs/frontier-swe/pull/88) | dart-style-haskell: fix instruction.md reference to nonexistent test dir |
-| [NVIDIA/Deep-Learning-Accelerator-SW](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW) | 239 | [#38](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW/pull/38) | Replace removed np.product with np.prod |
-| [NVIDIA/Deep-Learning-Accelerator-SW](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW) | 239 | [#40](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW/pull/40) | Fix bias-less Conv handling in fuse_convs_horizontally |
-| [NVIDIA/Deep-Learning-Accelerator-SW](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW) | 239 | [#42](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW/pull/42) | Cast scale to float in save_scales to keep it JSON-serializable |
-| [neuralinkcorp/datarepo](https://github.com/neuralinkcorp/datarepo) | 221 | [#87](https://github.com/neuralinkcorp/datarepo/pull/87) | Accept ISO date/datetime strings in ParquetTable filters |
-| [neuralinkcorp/datarepo](https://github.com/neuralinkcorp/datarepo) | 221 | [#94](https://github.com/neuralinkcorp/datarepo/pull/94) | Cast date/datetime filter values explicitly for ClickHouseTable |
-| [neuralinkcorp/datarepo](https://github.com/neuralinkcorp/datarepo) | 221 | [#95](https://github.com/neuralinkcorp/datarepo/pull/95) | Fix SQL-style filter snippet rendering unrenderable values as [object Object] |
-| [google-deepmind/neural_testbed](https://github.com/google-deepmind/neural_testbed) | 192 | [#9](https://github.com/google-deepmind/neural_testbed/pull/9) | Fix correlated PRNG keys in GaussianSampleKL.kl_estimate |
-| [google-research/dream-rsi](https://github.com/google-research/dream-rsi) | 139 | [#1](https://github.com/google-research/dream-rsi/pull/1) | Fix CodexAgent leaving orphaned subprocesses on timeout/shutdown |
-| [pactools/pactools](https://github.com/pactools/pactools) | 109 | [#42](https://github.com/pactools/pactools/pull/42) | Reject bandpass centers at or above Nyquist, fix auto grid endpoint |
-| [NVIDIA-BioNeMo/RNAPro](https://github.com/NVIDIA-BioNeMo/RNAPro) | 105 | [#7](https://github.com/NVIDIA-BioNeMo/RNAPro/pull/7) | Fix get_prot_nuc_frame checking only the first frame atom |
-| [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#229](https://github.com/bio-learn/biolearn/pull/229) | doc: show how to use a custom cache location and size |
-| [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#230](https://github.com/bio-learn/biolearn/pull/230) | feat: add CKD methylation risk score from Jones et al. 2024 |
-| [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#234](https://github.com/bio-learn/biolearn/pull/234) | fix: compute_age_group_stats always reports zero samples for both sexes |
-| [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#241](https://github.com/bio-learn/biolearn/pull/241) | fix: PC-clock models silently produce a meaningless prediction on zero CpG overlap |
-| [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#242](https://github.com/bio-learn/biolearn/pull/242) | fix: remove leftover debug prints from impute_with_center |
-| [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#246](https://github.com/bio-learn/biolearn/pull/246) | fix: mortality Cox functions crash on missing years_until_death or age |
-| [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#247](https://github.com/bio-learn/biolearn/pull/247) | fix: get_predictions name validation is unreachable dead code |
-| [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#253](https://github.com/bio-learn/biolearn/pull/253) | fix: stop two examples from crashing on the DownSyndrome model (#249) |
-| [bio-learn/biolearn](https://github.com/bio-learn/biolearn) | 96 | [#258](https://github.com/bio-learn/biolearn/pull/258) | Remove two confirmed-dead code paths |
-| [open-h/open-h-mrd](https://github.com/open-h/open-h-mrd) | 40 | [#1](https://github.com/open-h/open-h-mrd/pull/1) | Fix README typo and broken Discord link markdown |
-| [NVIDIA-BioNeMo/cuik-molmaker](https://github.com/NVIDIA-BioNeMo/cuik-molmaker) | 38 | [#8](https://github.com/NVIDIA-BioNeMo/cuik-molmaker/pull/8) | Fix self-loop zero-fill writing to the wrong location and size |
-| [NVIDIA-BioNeMo/megalodon](https://github.com/NVIDIA-BioNeMo/megalodon) | 29 | [#2](https://github.com/NVIDIA-BioNeMo/megalodon/pull/2) | Fix double-indexing of batch in discrete_fm interpolate_edges |
-| [NVIDIA-BioNeMo/warpKAN](https://github.com/NVIDIA-BioNeMo/warpKAN) | 5 | [#1](https://github.com/NVIDIA-BioNeMo/warpKAN/pull/1) | Fix order-3/4 backward B-spline kernels excluding left grid boundary |
-| [udgamlabs/tinyrealm](https://github.com/udgamlabs/tinyrealm) | 4 | [#1](https://github.com/udgamlabs/tinyrealm/pull/1) | Fix GPU buffer leak on step() inference-error path |
-| [AIdoGood/AIdoGood](https://github.com/AIdoGood/AIdoGood) | 3 | [#64](https://github.com/AIdoGood/AIdoGood/pull/64) | fix: 404 page has no og tags and reused mentors.htmls description |
-| [AIdoGood/AIdoGood](https://github.com/AIdoGood/AIdoGood) | 3 | [#67](https://github.com/AIdoGood/AIdoGood/pull/67) | fix: hospital-price-transparency leads counted as volunteers |
-| [Moqri-Lab/Human-Aging-Atlas](https://github.com/Moqri-Lab/Human-Aging-Atlas) | 2 | [#10](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/10) | fix: a Reactome pathway with several physical entities duplicated the protein or metabolite |
-| [Moqri-Lab/Human-Aging-Atlas](https://github.com/Moqri-Lab/Human-Aging-Atlas) | 2 | [#11](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/11) | fix: source-replay validator checks a qualifier name the data never uses |
-| [Moqri-Lab/Human-Aging-Atlas](https://github.com/Moqri-Lab/Human-Aging-Atlas) | 2 | [#12](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/12) | fix: load_longevity crashes on a retained row with no LongevityMap report ID |
-| [Moqri-Lab/Human-Aging-Atlas](https://github.com/Moqri-Lab/Human-Aging-Atlas) | 2 | [#5](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/5) | fix: keep all 307 GenAge genes instead of dropping 21 |
-| [Moqri-Lab/Human-Aging-Atlas](https://github.com/Moqri-Lab/Human-Aging-Atlas) | 2 | [#6](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/6) | feat: make atlas and module search and filters shareable as links |
-| [Moqri-Lab/Human-Aging-Atlas](https://github.com/Moqri-Lab/Human-Aging-Atlas) | 2 | [#8](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/8) | fix: gene and pathway views disagreed on which Reactome row to show |
-| [Moqri-Lab/Human-Aging-Atlas](https://github.com/Moqri-Lab/Human-Aging-Atlas) | 2 | [#9](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/9) | fix: remove dead gene-selection code that referenced undefined names |
-| [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) | 1 | [#14](https://github.com/Moqri-Lab/KnowledgeMap/pull/14) | fix: via_therapy evidence order was nondeterministic across builds |
-| [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) | 1 | [#15](https://github.com/Moqri-Lab/KnowledgeMap/pull/15) | fix: node_var and per-edge items order was nondeterministic across builds |
-| [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) | 1 | [#16](https://github.com/Moqri-Lab/KnowledgeMap/pull/16) | Remove unused drugpos dict and a dl dict immediately overwritten by a second one |
-| [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) | 1 | [#22](https://github.com/Moqri-Lab/KnowledgeMap/pull/22) | fix: CFTR interventions all get sign minus regardless of dir |
-| [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) | 1 | [#5](https://github.com/Moqri-Lab/KnowledgeMap/pull/5) | fix: quotes on 6 genetics-arm steps did not support the causal claim |
-| [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) | 1 | [#7](https://github.com/Moqri-Lab/KnowledgeMap/pull/7) | fix: ta_e1/ta_e10 quote describes correlation, not the hyperphosphorylation claim |
-| [Moqri-Lab/KnowledgeMap](https://github.com/Moqri-Lab/KnowledgeMap) | 1 | [#9](https://github.com/Moqri-Lab/KnowledgeMap/pull/9) | fix: edge merge kept status by iteration order instead of strength |
-| [Moqri-Lab/hospitals](https://github.com/Moqri-Lab/hospitals) | 1 | [#140](https://github.com/Moqri-Lab/hospitals/pull/140) | Fix Northwest Mississippi Regional Medical Center name and price-file domain |
-| [Moqri-Lab/hospitals](https://github.com/Moqri-Lab/hospitals) | 1 | [#142](https://github.com/Moqri-Lab/hospitals/pull/142) | fix: osm() trusted Overpass elements even when a remark reported an error |
-| [udgamlabs/nanocast](https://github.com/udgamlabs/nanocast) | 1 | [#1](https://github.com/udgamlabs/nanocast/pull/1) | Verify published checksums, load checkpoints safely, validate --lat |
-| [AIdoGood/john](https://github.com/AIdoGood/john) | 0 | [#13](https://github.com/AIdoGood/john/pull/13) | fix: GRCh37 recheck rows no longer labeled grch38 |
-| [AIdoGood/john](https://github.com/AIdoGood/john) | 0 | [#14](https://github.com/AIdoGood/john/pull/14) | fix: RCCX fusion classification matched gene names inside between-X-and-Y text |
-| [AIdoGood/john](https://github.com/AIdoGood/john) | 0 | [#15](https://github.com/AIdoGood/john/pull/15) | fix: gene_set reading crashes on a gzipped --genes file |
-| [AIdoGood/john](https://github.com/AIdoGood/john) | 0 | [#16](https://github.com/AIdoGood/john/pull/16) | fix: hard gene set missing TNXB breaks the RCCX window it is used for |
-| [Moqri-Lab/APOE4.science](https://github.com/Moqri-Lab/APOE4.science) | 0 | [#10](https://github.com/Moqri-Lab/APOE4.science/pull/10) | fix: remove a non-standard meta tag shipped on every page |
-| [Moqri-Lab/APOE4.science](https://github.com/Moqri-Lab/APOE4.science) | 0 | [#23](https://github.com/Moqri-Lab/APOE4.science/pull/23) | fix: forest-plot caption claimed East Asian cohorts were in the 68,756 total shown |
-| [Moqri-Lab/APOE4.science](https://github.com/Moqri-Lab/APOE4.science) | 0 | [#24](https://github.com/Moqri-Lab/APOE4.science/pull/24) | fix: build.py crashes with SyntaxError on Python 3.10/3.11 |
-| [Moqri-Lab/APOE4.science](https://github.com/Moqri-Lab/APOE4.science) | 0 | [#9](https://github.com/Moqri-Lab/APOE4.science/pull/9) | fix: specify UTF-8 encoding explicitly in tools/build.py |
-| [Moqri-Lab/AlzPrevention](https://github.com/Moqri-Lab/AlzPrevention) | 0 | [#11](https://github.com/Moqri-Lab/AlzPrevention/pull/11) | fix: stop pill color was overridden back to the sister site's crimson |
-| [Moqri-Lab/AlzPrevention](https://github.com/Moqri-Lab/AlzPrevention) | 0 | [#2](https://github.com/Moqri-Lab/AlzPrevention/pull/2) | fix: hint that the mobile nav scrolls instead of cutting it off silently |
-| [Moqri-Lab/AlzPrevention](https://github.com/Moqri-Lab/AlzPrevention) | 0 | [#6](https://github.com/Moqri-Lab/AlzPrevention/pull/6) | fix: ACTIVE row cited the wrong sample size and invented percentages |
-| [Moqri-Lab/AlzPrevention](https://github.com/Moqri-Lab/AlzPrevention) | 0 | [#7](https://github.com/Moqri-Lab/AlzPrevention/pull/7) | fix: shared links show no preview image on social media |
-| [Moqri-Lab/AlzPrevention](https://github.com/Moqri-Lab/AlzPrevention) | 0 | [#8](https://github.com/Moqri-Lab/AlzPrevention/pull/8) | Assert table() ids and rows stay the same length |
-| [Moqri-Lab/grants](https://github.com/Moqri-Lab/grants) | 0 | [#10](https://github.com/Moqri-Lab/grants/pull/10) | fix: exclude a confirmed false positive from the Alzheimer award set |
-| [Moqri-Lab/grants](https://github.com/Moqri-Lab/grants) | 0 | [#11](https://github.com/Moqri-Lab/grants/pull/11) | Remove a stray test file and an unused dashboard prototype archive |
-| [Moqri-Lab/grants](https://github.com/Moqri-Lab/grants) | 0 | [#12](https://github.com/Moqri-Lab/grants/pull/12) | Remove the dead sub-award filter on the client |
-| [Moqri-Lab/grants](https://github.com/Moqri-Lab/grants) | 0 | [#4](https://github.com/Moqri-Lab/grants/pull/4) | fix: merge multi-year awards from NIH's sibling PHS agencies, not just NIH |
-| [Moqri-Lab/grants](https://github.com/Moqri-Lab/grants) | 0 | [#9](https://github.com/Moqri-Lab/grants/pull/9) | fix: title-casing was flattening already-correct institution names |
-| [Moqri-Lab/moqri-lab.github.io](https://github.com/Moqri-Lab/moqri-lab.github.io) | 0 | [#5](https://github.com/Moqri-Lab/moqri-lab.github.io/pull/5) | Fix unclosed Contact nav link on research.html and publications.html |
-| [Moqri-Lab/moqri-lab.github.io](https://github.com/Moqri-Lab/moqri-lab.github.io) | 0 | [#6](https://github.com/Moqri-Lab/moqri-lab.github.io/pull/6) | fix: orphaned nav rule declarations break CSS parsing in style.css |
-| [moqri/crimes-explained](https://github.com/moqri/crimes-explained) | 0 | [#10](https://github.com/moqri/crimes-explained/pull/10) | fix: search highlighting silently skips some matching text nodes |
-| [moqri/crimes-explained](https://github.com/moqri/crimes-explained) | 0 | [#11](https://github.com/moqri/crimes-explained/pull/11) | fix: without_words missed wilfully and purposely as mental-state words |
-| [moqri/crimes-explained](https://github.com/moqri/crimes-explained) | 0 | [#12](https://github.com/moqri/crimes-explained/pull/12) | fix: give ny/build_ny.py the same act-gap fill pass as ca, ma and federal |
-| [moqri/crimes-explained](https://github.com/moqri/crimes-explained) | 0 | [#13](https://github.com/moqri/crimes-explained/pull/13) | fix: CA and NY constitution paragraph labels render as plain text |
-| [moqri/crimes-explained](https://github.com/moqri/crimes-explained) | 0 | [#8](https://github.com/moqri/crimes-explained/pull/8) | Stop act highlights from swallowing the penalty clause or mental-state wording |
-| [moqri/crimes-explained](https://github.com/moqri/crimes-explained) | 0 | [#9](https://github.com/moqri/crimes-explained/pull/9) | fix: regenerate related.json after the Cal. Penal Code 245 summary correction |
-| [moqri/expert-wiki](https://github.com/moqri/expert-wiki) | 0 | [#101](https://github.com/moqri/expert-wiki/pull/101) | tools: remove the dead duplicate paper_url definition |
-| [moqri/expert-wiki](https://github.com/moqri/expert-wiki) | 0 | [#104](https://github.com/moqri/expert-wiki/pull/104) | fix: manuscript review fallback can cite a paper with no abstract |
-| [moqri/expert-wiki](https://github.com/moqri/expert-wiki) | 0 | [#109](https://github.com/moqri/expert-wiki/pull/109) | Fix a namesake false match in the new-paper name check |
-| [moqri/expert-wiki](https://github.com/moqri/expert-wiki) | 0 | [#110](https://github.com/moqri/expert-wiki/pull/110) | Fix abstracts showing raw HTML entities and stray tags as literal text |
-| [moqri/expert-wiki](https://github.com/moqri/expert-wiki) | 0 | [#111](https://github.com/moqri/expert-wiki/pull/111) | fix: remove unreachable and colleagues branch from cite_name |
-| [moqri/expert-wiki](https://github.com/moqri/expert-wiki) | 0 | [#112](https://github.com/moqri/expert-wiki/pull/112) | fix: review panel word tokenizer drops 2-letter terms like AI |
-| [moqri/expert-wiki](https://github.com/moqri/expert-wiki) | 0 | [#115](https://github.com/moqri/expert-wiki/pull/115) | fix: name matching misses authors whose PubMed record has only Initials, no ForeName |
-| [moqri/expert-wiki](https://github.com/moqri/expert-wiki) | 0 | [#97](https://github.com/moqri/expert-wiki/pull/97) | fix: the fallback search can cite a paper that has no abstract |
-| [udgamlabs/pocketmarket](https://github.com/udgamlabs/pocketmarket) | 0 | [#1](https://github.com/udgamlabs/pocketmarket/pull/1) | Guard portfolio weights against zero sum, unknown assets, and negatives |
+<details>
+<summary><strong>Under review (113 open PRs across 47 repos)</strong></summary>
+
+<details>
+<summary><a href="https://github.com/google-research/timesfm">google-research/timesfm</a> ⭐ 36.7k — 1 open PR</summary>
+
+- [#579](https://github.com/google-research/timesfm/pull/579) Fix MLX signed_log giving zero gradient at x == 0
+
+</details>
+<details>
+<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.3k — 1 open PR</summary>
+
+- [#150](https://github.com/wheresryan22/anatomy/pull/150) print.mjs: also look in the Windows Playwright cache for Chrome
+
+</details>
+<details>
+<summary><a href="https://github.com/Lightning-AI/pytorch-lightning">Lightning-AI/pytorch-lightning</a> ⭐ 31.6k — 1 open PR</summary>
+
+- [#22145](https://github.com/Lightning-AI/pytorch-lightning/pull/22145) Fix step-interval scheduler frequency under gradient accumulation
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA/NemoClaw">NVIDIA/NemoClaw</a> ⭐ 23.3k — 2 open PRs</summary>
+
+- [#14832](https://github.com/NVIDIA/NemoClaw/pull/14832) Fix codebase-growth-guardrails beforeAll hook timeout
+- [#13925](https://github.com/NVIDIA/NemoClaw/pull/13925) Enforce Hermes's 64k Ollama context-window floor on inference set, no…
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA/Megatron-LM">NVIDIA/Megatron-LM</a> ⭐ 18.9k — 1 open PR</summary>
+
+- [#8649](https://github.com/NVIDIA/Megatron-LM/pull/8649) Fix AbsorbedMLA to respect explicit config.softmax_scale override
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA/DeepLearningExamples">NVIDIA/DeepLearningExamples</a> ⭐ 14.9k — 1 open PR</summary>
+
+- [#1470](https://github.com/NVIDIA/DeepLearningExamples/pull/1470) Fix BERT pretraining periodic loss logging to average across all ranks
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA/TensorRT">NVIDIA/TensorRT</a> ⭐ 13.6k — 1 open PR</summary>
+
+- [#4900](https://github.com/NVIDIA/TensorRT/pull/4900) Resolve negative axis in ScatterElements plugin before indexing Dims
+
+</details>
+<details>
+<summary><a href="https://github.com/Project-MONAI/MONAI">Project-MONAI/MONAI</a> ⭐ 8.9k — 1 open PR</summary>
+
+- [#9268](https://github.com/Project-MONAI/MONAI/pull/9268) fix(metrics): SurfaceDistanceMetric leaks inf for ignore_index channel
+
+</details>
+<details>
+<summary><a href="https://github.com/timeseriesAI/tsai">timeseriesAI/tsai</a> ⭐ 6.2k — 1 open PR</summary>
+
+- [#990](https://github.com/timeseriesAI/tsai/pull/990) Fix TSNormalize(by_sample=True) corrupting variables excluded from a listy by_var
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA/Model-Optimizer">NVIDIA/Model-Optimizer</a> ⭐ 5.9k — 1 open PR</summary>
+
+- [#3291](https://github.com/NVIDIA/Model-Optimizer/pull/3291) fix(quantization): pad MXFP4QTensor blocks like its sibling QTensor types
+
+</details>
+<details>
+<summary><a href="https://github.com/pytorch/rl">pytorch/rl</a> ⭐ 3.7k — 1 open PR</summary>
+
+- [#5005](https://github.com/pytorch/rl/pull/5005) [BugFix] DDPGLoss should not require priority_weight as an in_key
+
+</details>
+<details>
+<summary><a href="https://github.com/Farama-Foundation/PettingZoo">Farama-Foundation/PettingZoo</a> ⭐ 3.6k — 1 open PR</summary>
+
+- [#1684](https://github.com/Farama-Foundation/PettingZoo/pull/1684) Fix MultiEpisodeEnv leaving every agent untruncated at the episode limit
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA-NeMo/Nemotron">NVIDIA-NeMo/Nemotron</a> ⭐ 2.9k — 1 open PR</summary>
+
+- [#401](https://github.com/NVIDIA-NeMo/Nemotron/pull/401) Isolate non-default config artifacts in nano3/super3/ultra3/omni3 data prep
+
+</details>
+<details>
+<summary><a href="https://github.com/CamDavidsonPilon/lifelines">CamDavidsonPilon/lifelines</a> ⭐ 2.6k — 1 open PR</summary>
+
+- [#1721](https://github.com/CamDavidsonPilon/lifelines/pull/1721) Fix swapped lower/upper confidence interval columns in BreslowFlemingHarringtonFitter
+
+</details>
+<details>
+<summary><a href="https://github.com/TorchIO-project/torchio">TorchIO-project/torchio</a> ⭐ 2.5k — 9 open PRs</summary>
+
+- [#1582](https://github.com/TorchIO-project/torchio/pull/1582) Undo a shared-target Resample onto each image own original grid
+- [#1580](https://github.com/TorchIO-project/torchio/pull/1580) Resample a second image using its own affine, not the first image's
+- [#1574](https://github.com/TorchIO-project/torchio/pull/1574) Discover LabelsToImage labels across the whole batch, not just sample 0
+- [#1572](https://github.com/TorchIO-project/torchio/pull/1572) Match LabelsToImage mean/std ranges to labels by value, not position
+- [#1559](https://github.com/TorchIO-project/torchio/pull/1559) Fix SequentialLabels computing remapping from only the first batch sample
+- [#1549](https://github.com/TorchIO-project/torchio/pull/1549) Fix EnsureShapeMultiple computing target shape from the wrong image
+- [#1541](https://github.com/TorchIO-project/torchio/pull/1541) Fix Crop/CropOrPad silently leaving a fully-cropped axis uncropped
+- [#1527](https://github.com/TorchIO-project/torchio/pull/1527) Fix include/exclude being silently ignored in 9 remaining transforms
+- [#1518](https://github.com/TorchIO-project/torchio/pull/1518) Compute normalization statistics per sample
+
+</details>
+<details>
+<summary><a href="https://github.com/RikiyaT/lm_understand-logs">RikiyaT/lm_understand-logs</a> ⭐ 1.4k — 1 open PR</summary>
+
+- [#10](https://github.com/RikiyaT/lm_understand-logs/pull/10) Fix acc_lenient always null for non-sharded eval runs in merge.py
+
+</details>
+<details>
+<summary><a href="https://github.com/google-deepmind/alphagenome_research">google-deepmind/alphagenome_research</a> ⭐ 945 — 2 open PRs</summary>
+
+- [#31](https://github.com/google-deepmind/alphagenome_research/pull/31) Fix SpliceSitesJunctionHead mask counting named-Padding tissues as real
+- [#30](https://github.com/google-deepmind/alphagenome_research/pull/30) Mask opposite-strand tracks in GeneIntervalScorer.finalize_interval
+
+</details>
+<details>
+<summary><a href="https://github.com/scverse/anndata">scverse/anndata</a> ⭐ 794 — 3 open PRs</summary>
+
+- [#2761](https://github.com/scverse/anndata/pull/2761) Fix intermittent test_dask_view_mem memory-ceiling failures on hatch-test.min
+- [#2737](https://github.com/scverse/anndata/pull/2737) Fix Reindexer._apply_to_dask_array densifying a sparse zero-axis input
+- [#2517](https://github.com/scverse/anndata/pull/2517) test(backed): add regression for filename=None after read_h5ad
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit">NVIDIA-BioNeMo/bionemo-agent-toolkit</a> ⭐ 550 — 1 open PR</summary>
+
+- [#61](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/pull/61) Fix ColabFold MSA script dropping selenomethionine (MSE) residues
+
+</details>
+<details>
+<summary><a href="https://github.com/fooof-tools/fooof">fooof-tools/fooof</a> ⭐ 456 — 1 open PR</summary>
+
+- [#413](https://github.com/fooof-tools/fooof/pull/413) Fix get_group(None, ...) producing wrong-shaped/empty event_time_results
+
+</details>
+<details>
+<summary><a href="https://github.com/neurodsp-tools/neurodsp">neurodsp-tools/neurodsp</a> ⭐ 363 — 1 open PR</summary>
+
+- [#371](https://github.com/neurodsp-tools/neurodsp/pull/371) Fix off-by-one sample shift in burst-duration filtering
+
+</details>
+<details>
+<summary><a href="https://github.com/Proximal-Labs/frontier-swe">Proximal-Labs/frontier-swe</a> ⭐ 241 — 2 open PRs</summary>
+
+- [#88](https://github.com/Proximal-Labs/frontier-swe/pull/88) dart-style-haskell: fix instruction.md reference to nonexistent test dir
+- [#87](https://github.com/Proximal-Labs/frontier-swe/pull/87) Mount persisted trial-state volume at sandbox startup
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA/Deep-Learning-Accelerator-SW">NVIDIA/Deep-Learning-Accelerator-SW</a> ⭐ 239 — 3 open PRs</summary>
+
+- [#42](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW/pull/42) Cast scale to float in save_scales to keep it JSON-serializable
+- [#40](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW/pull/40) Fix bias-less Conv handling in fuse_convs_horizontally
+- [#38](https://github.com/NVIDIA/Deep-Learning-Accelerator-SW/pull/38) Replace removed np.product with np.prod
+
+</details>
+<details>
+<summary><a href="https://github.com/neuralinkcorp/datarepo">neuralinkcorp/datarepo</a> ⭐ 221 — 3 open PRs</summary>
+
+- [#95](https://github.com/neuralinkcorp/datarepo/pull/95) Fix SQL-style filter snippet rendering unrenderable values as [object Object]
+- [#94](https://github.com/neuralinkcorp/datarepo/pull/94) Cast date/datetime filter values explicitly for ClickHouseTable
+- [#87](https://github.com/neuralinkcorp/datarepo/pull/87) Accept ISO date/datetime strings in ParquetTable filters
+
+</details>
+<details>
+<summary><a href="https://github.com/google-deepmind/neural_testbed">google-deepmind/neural_testbed</a> ⭐ 192 — 1 open PR</summary>
+
+- [#9](https://github.com/google-deepmind/neural_testbed/pull/9) Fix correlated PRNG keys in GaussianSampleKL.kl_estimate
+
+</details>
+<details>
+<summary><a href="https://github.com/google-research/dream-rsi">google-research/dream-rsi</a> ⭐ 139 — 1 open PR</summary>
+
+- [#1](https://github.com/google-research/dream-rsi/pull/1) Fix CodexAgent leaving orphaned subprocesses on timeout/shutdown
+
+</details>
+<details>
+<summary><a href="https://github.com/pactools/pactools">pactools/pactools</a> ⭐ 109 — 1 open PR</summary>
+
+- [#42](https://github.com/pactools/pactools/pull/42) Reject bandpass centers at or above Nyquist, fix auto grid endpoint
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA-BioNeMo/RNAPro">NVIDIA-BioNeMo/RNAPro</a> ⭐ 105 — 1 open PR</summary>
+
+- [#7](https://github.com/NVIDIA-BioNeMo/RNAPro/pull/7) Fix get_prot_nuc_frame checking only the first frame atom
+
+</details>
+<details>
+<summary><a href="https://github.com/bio-learn/biolearn">bio-learn/biolearn</a> ⭐ 96 — 9 open PRs</summary>
+
+- [#258](https://github.com/bio-learn/biolearn/pull/258) Remove two confirmed-dead code paths
+- [#253](https://github.com/bio-learn/biolearn/pull/253) fix: stop two examples from crashing on the DownSyndrome model (#249)
+- [#247](https://github.com/bio-learn/biolearn/pull/247) fix: get_predictions name validation is unreachable dead code
+- [#246](https://github.com/bio-learn/biolearn/pull/246) fix: mortality Cox functions crash on missing years_until_death or age
+- [#242](https://github.com/bio-learn/biolearn/pull/242) fix: remove leftover debug prints from impute_with_center
+- [#241](https://github.com/bio-learn/biolearn/pull/241) fix: PC-clock models silently produce a meaningless prediction on zero CpG overlap
+- [#234](https://github.com/bio-learn/biolearn/pull/234) fix: compute_age_group_stats always reports zero samples for both sexes
+- [#230](https://github.com/bio-learn/biolearn/pull/230) feat: add CKD methylation risk score from Jones et al. 2024
+- [#229](https://github.com/bio-learn/biolearn/pull/229) doc: show how to use a custom cache location and size
+
+</details>
+<details>
+<summary><a href="https://github.com/open-h/open-h-mrd">open-h/open-h-mrd</a> ⭐ 40 — 1 open PR</summary>
+
+- [#1](https://github.com/open-h/open-h-mrd/pull/1) Fix README typo and broken Discord link markdown
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA-BioNeMo/cuik-molmaker">NVIDIA-BioNeMo/cuik-molmaker</a> ⭐ 38 — 1 open PR</summary>
+
+- [#8](https://github.com/NVIDIA-BioNeMo/cuik-molmaker/pull/8) Fix self-loop zero-fill writing to the wrong location and size
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA-BioNeMo/megalodon">NVIDIA-BioNeMo/megalodon</a> ⭐ 29 — 1 open PR</summary>
+
+- [#2](https://github.com/NVIDIA-BioNeMo/megalodon/pull/2) Fix double-indexing of batch in discrete_fm interpolate_edges
+
+</details>
+<details>
+<summary><a href="https://github.com/NVIDIA-BioNeMo/warpKAN">NVIDIA-BioNeMo/warpKAN</a> ⭐ 5 — 1 open PR</summary>
+
+- [#1](https://github.com/NVIDIA-BioNeMo/warpKAN/pull/1) Fix order-3/4 backward B-spline kernels excluding left grid boundary
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/tinyrealm">udgamlabs/tinyrealm</a> ⭐ 4 — 1 open PR</summary>
+
+- [#1](https://github.com/udgamlabs/tinyrealm/pull/1) Fix GPU buffer leak on step() inference-error path
+
+</details>
+<details>
+<summary><a href="https://github.com/AIdoGood/AIdoGood">AIdoGood/AIdoGood</a> ⭐ 3 — 2 open PRs</summary>
+
+- [#67](https://github.com/AIdoGood/AIdoGood/pull/67) fix: hospital-price-transparency leads counted as volunteers
+- [#64](https://github.com/AIdoGood/AIdoGood/pull/64) fix: 404 page has no og tags and reused mentors.htmls description
+
+</details>
+<details>
+<summary><a href="https://github.com/Moqri-Lab/Human-Aging-Atlas">Moqri-Lab/Human-Aging-Atlas</a> ⭐ 2 — 7 open PRs</summary>
+
+- [#12](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/12) fix: load_longevity crashes on a retained row with no LongevityMap report ID
+- [#11](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/11) fix: source-replay validator checks a qualifier name the data never uses
+- [#10](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/10) fix: a Reactome pathway with several physical entities duplicated the protein or metabolite
+- [#9](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/9) fix: remove dead gene-selection code that referenced undefined names
+- [#8](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/8) fix: gene and pathway views disagreed on which Reactome row to show
+- [#6](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/6) feat: make atlas and module search and filters shareable as links
+- [#5](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/5) fix: keep all 307 GenAge genes instead of dropping 21
+
+</details>
+<details>
+<summary><a href="https://github.com/Moqri-Lab/KnowledgeMap">Moqri-Lab/KnowledgeMap</a> ⭐ 1 — 7 open PRs</summary>
+
+- [#22](https://github.com/Moqri-Lab/KnowledgeMap/pull/22) fix: CFTR interventions all get sign minus regardless of dir
+- [#16](https://github.com/Moqri-Lab/KnowledgeMap/pull/16) Remove unused drugpos dict and a dl dict immediately overwritten by a second one
+- [#15](https://github.com/Moqri-Lab/KnowledgeMap/pull/15) fix: node_var and per-edge items order was nondeterministic across builds
+- [#14](https://github.com/Moqri-Lab/KnowledgeMap/pull/14) fix: via_therapy evidence order was nondeterministic across builds
+- [#9](https://github.com/Moqri-Lab/KnowledgeMap/pull/9) fix: edge merge kept status by iteration order instead of strength
+- [#7](https://github.com/Moqri-Lab/KnowledgeMap/pull/7) fix: ta_e1/ta_e10 quote describes correlation, not the hyperphosphorylation claim
+- [#5](https://github.com/Moqri-Lab/KnowledgeMap/pull/5) fix: quotes on 6 genetics-arm steps did not support the causal claim
+
+</details>
+<details>
+<summary><a href="https://github.com/Moqri-Lab/hospitals">Moqri-Lab/hospitals</a> ⭐ 1 — 2 open PRs</summary>
+
+- [#142](https://github.com/Moqri-Lab/hospitals/pull/142) fix: osm() trusted Overpass elements even when a remark reported an error
+- [#140](https://github.com/Moqri-Lab/hospitals/pull/140) Fix Northwest Mississippi Regional Medical Center name and price-file domain
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/nanocast">udgamlabs/nanocast</a> ⭐ 1 — 1 open PR</summary>
+
+- [#1](https://github.com/udgamlabs/nanocast/pull/1) Verify published checksums, load checkpoints safely, validate --lat
+
+</details>
+<details>
+<summary><a href="https://github.com/AIdoGood/john">AIdoGood/john</a> ⭐ 0 — 4 open PRs</summary>
+
+- [#16](https://github.com/AIdoGood/john/pull/16) fix: hard gene set missing TNXB breaks the RCCX window it is used for
+- [#15](https://github.com/AIdoGood/john/pull/15) fix: gene_set reading crashes on a gzipped --genes file
+- [#14](https://github.com/AIdoGood/john/pull/14) fix: RCCX fusion classification matched gene names inside between-X-and-Y text
+- [#13](https://github.com/AIdoGood/john/pull/13) fix: GRCh37 recheck rows no longer labeled grch38
+
+</details>
+<details>
+<summary><a href="https://github.com/Moqri-Lab/APOE4.science">Moqri-Lab/APOE4.science</a> ⭐ 0 — 4 open PRs</summary>
+
+- [#24](https://github.com/Moqri-Lab/APOE4.science/pull/24) fix: build.py crashes with SyntaxError on Python 3.10/3.11
+- [#23](https://github.com/Moqri-Lab/APOE4.science/pull/23) fix: forest-plot caption claimed East Asian cohorts were in the 68,756 total shown
+- [#10](https://github.com/Moqri-Lab/APOE4.science/pull/10) fix: remove a non-standard meta tag shipped on every page
+- [#9](https://github.com/Moqri-Lab/APOE4.science/pull/9) fix: specify UTF-8 encoding explicitly in tools/build.py
+
+</details>
+<details>
+<summary><a href="https://github.com/Moqri-Lab/AlzPrevention">Moqri-Lab/AlzPrevention</a> ⭐ 0 — 5 open PRs</summary>
+
+- [#11](https://github.com/Moqri-Lab/AlzPrevention/pull/11) fix: stop pill color was overridden back to the sister site's crimson
+- [#8](https://github.com/Moqri-Lab/AlzPrevention/pull/8) Assert table() ids and rows stay the same length
+- [#7](https://github.com/Moqri-Lab/AlzPrevention/pull/7) fix: shared links show no preview image on social media
+- [#6](https://github.com/Moqri-Lab/AlzPrevention/pull/6) fix: ACTIVE row cited the wrong sample size and invented percentages
+- [#2](https://github.com/Moqri-Lab/AlzPrevention/pull/2) fix: hint that the mobile nav scrolls instead of cutting it off silently
+
+</details>
+<details>
+<summary><a href="https://github.com/Moqri-Lab/grants">Moqri-Lab/grants</a> ⭐ 0 — 5 open PRs</summary>
+
+- [#12](https://github.com/Moqri-Lab/grants/pull/12) Remove the dead sub-award filter on the client
+- [#11](https://github.com/Moqri-Lab/grants/pull/11) Remove a stray test file and an unused dashboard prototype archive
+- [#10](https://github.com/Moqri-Lab/grants/pull/10) fix: exclude a confirmed false positive from the Alzheimer award set
+- [#9](https://github.com/Moqri-Lab/grants/pull/9) fix: title-casing was flattening already-correct institution names
+- [#4](https://github.com/Moqri-Lab/grants/pull/4) fix: merge multi-year awards from NIH's sibling PHS agencies, not just NIH
+
+</details>
+<details>
+<summary><a href="https://github.com/Moqri-Lab/moqri-lab.github.io">Moqri-Lab/moqri-lab.github.io</a> ⭐ 0 — 2 open PRs</summary>
+
+- [#6](https://github.com/Moqri-Lab/moqri-lab.github.io/pull/6) fix: orphaned nav rule declarations break CSS parsing in style.css
+- [#5](https://github.com/Moqri-Lab/moqri-lab.github.io/pull/5) Fix unclosed Contact nav link on research.html and publications.html
+
+</details>
+<details>
+<summary><a href="https://github.com/moqri/crimes-explained">moqri/crimes-explained</a> ⭐ 0 — 6 open PRs</summary>
+
+- [#13](https://github.com/moqri/crimes-explained/pull/13) fix: CA and NY constitution paragraph labels render as plain text
+- [#12](https://github.com/moqri/crimes-explained/pull/12) fix: give ny/build_ny.py the same act-gap fill pass as ca, ma and federal
+- [#11](https://github.com/moqri/crimes-explained/pull/11) fix: without_words missed wilfully and purposely as mental-state words
+- [#10](https://github.com/moqri/crimes-explained/pull/10) fix: search highlighting silently skips some matching text nodes
+- [#9](https://github.com/moqri/crimes-explained/pull/9) fix: regenerate related.json after the Cal. Penal Code 245 summary correction
+- [#8](https://github.com/moqri/crimes-explained/pull/8) Stop act highlights from swallowing the penalty clause or mental-state wording
+
+</details>
+<details>
+<summary><a href="https://github.com/moqri/expert-wiki">moqri/expert-wiki</a> ⭐ 0 — 8 open PRs</summary>
+
+- [#115](https://github.com/moqri/expert-wiki/pull/115) fix: name matching misses authors whose PubMed record has only Initials, no ForeName
+- [#112](https://github.com/moqri/expert-wiki/pull/112) fix: review panel word tokenizer drops 2-letter terms like AI
+- [#111](https://github.com/moqri/expert-wiki/pull/111) fix: remove unreachable and colleagues branch from cite_name
+- [#110](https://github.com/moqri/expert-wiki/pull/110) Fix abstracts showing raw HTML entities and stray tags as literal text
+- [#109](https://github.com/moqri/expert-wiki/pull/109) Fix a namesake false match in the new-paper name check
+- [#104](https://github.com/moqri/expert-wiki/pull/104) fix: manuscript review fallback can cite a paper with no abstract
+- [#101](https://github.com/moqri/expert-wiki/pull/101) tools: remove the dead duplicate paper_url definition
+- [#97](https://github.com/moqri/expert-wiki/pull/97) fix: the fallback search can cite a paper that has no abstract
+
+</details>
+<details>
+<summary><a href="https://github.com/udgamlabs/pocketmarket">udgamlabs/pocketmarket</a> ⭐ 0 — 1 open PR</summary>
+
+- [#1](https://github.com/udgamlabs/pocketmarket/pull/1) Guard portfolio weights against zero sum, unknown assets, and negatives
+
+</details>
+
+</details>
 <!-- OSS-TABLE:END -->
 
 ### Organizations
