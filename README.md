@@ -247,33 +247,29 @@ I find bugs by reading code and comparing sibling functions, not by picking issu
 </details>
 
 <details>
-<summary><a href="https://github.com/Imbad0202/experiment-agent">Imbad0202/experiment-agent</a> ⭐ 229 — Claude Code skill for experiment execution, monitoring, statistical interpretation, and reproducibility verification</summary>
+<summary><a href="https://github.com/Imbad0202/experiment-agent">Imbad0202/experiment-agent</a> ⭐ 229 — Matched a safety-rule copy to its sibling after the two drifted apart (Severity 1/5)</summary>
 
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#12](https://github.com/Imbad0202/experiment-agent/pull/12) merged: Match study_manager_agent.md's participant-data wording to SKILL.md (#11 item 2)
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
-
-</details>
-
-<details>
-<summary><a href="https://github.com/TechyCSR/OpenCluely">TechyCSR/OpenCluely</a> ⭐ 1.3k — OpenCluely V2 : Free, open-source invisible AI desktop copilot (Cluely alternative). Rebuilt in Rust + Tauri v2 with stealth capture protection, offline voice, & all Major AI routes.</summary>
-
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#170](https://github.com/TechyCSR/OpenCluely/pull/170) merged: fix(stealth): layered_stripped status must track click_through only
-[#169](https://github.com/TechyCSR/OpenCluely/pull/169) merged: fix(stt): map whisper language codes to the BCP-47 locale Azure STT needs
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
+1 merged PR. [#12](https://github.com/Imbad0202/experiment-agent/pull/12) fixed `study_manager_agent.md`'s safety rule 2 ("Never touch raw participant data") reading differently from `SKILL.md`'s already-corrected wording ("Never read raw participant data into the conversation"), the two copies having drifted out of sync, and added a test pinning the agent doc's exact wording against the skill doc's. A separate PR, [#14](https://github.com/Imbad0202/experiment-agent/pull/14), proposed closing a related gap (RESUME silently loading free-text fields that can hold pasted participant data) but needed a different fix shape than a plain skip; the maintainer merged their own replacement (`#15`) instead, crediting the bug report and the review.
+- **Impact:** #12 closed a real drift between two documents meant to say the same thing, the kind of gap that's invisible until someone reads only one of the pair.
+- **Severity:** 1/5. Documentation/wording consistency, not a functional bug.
 
 </details>
 
 <details>
-<summary><a href="https://github.com/bio-learn/biolearn">bio-learn/biolearn</a> ⭐ 96 — Machine learning tools for biomarker analysis</summary>
+<summary><a href="https://github.com/TechyCSR/OpenCluely">TechyCSR/OpenCluely</a> ⭐ 1.3k — 2 fixes incl. an invalid-STT-locale bug and a stealth-status field disagreeing with the window it describes (Severity 3/5)</summary>
 
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#228](https://github.com/bio-learn/biolearn/pull/228) merged: fix: install failures for seaborn, torch and ecos
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
+2 merged PRs. [#169](https://github.com/TechyCSR/OpenCluely/pull/169) fixed `transcribe_cloud`'s Azure branch special-casing only `"en"` → `"en-US"` and sending every other `whisper_language` code to Azure's REST endpoint unchanged, when Azure requires a full BCP-47 locale tag; any non-English, non-auto language picked an invalid locale and the request failed. Added an `azure_stt_locale()` map covering the same languages the Gemini Live backend already supported, with its own locale table where Gemini's codes don't carry over as-is. [#170](https://github.com/TechyCSR/OpenCluely/pull/170) fixed the `layered_stripped` stealth-status field computed as `opaque_mode || !click_through` in the startup bootstrap payload, when the actual Win32 style decision (`compute_ex_style_bits`) only ever sets `WS_EX_LAYERED` from `click_through` alone — with both settings on together, the reported status disagreed with the real window state, and a second code path a few hundred lines away already used the correct formula independently. Extracted one `layered_stripped_for()` helper so the two copies can't diverge again.
+- **Impact:** #169 silently broke speech-to-text for every non-English Azure STT user. #170 fixed a status field actively disagreeing with itself across two code paths reading the same window state, found while reading the code around #169.
+- **Severity:** 3/5. Both are real correctness bugs on live user-facing paths (STT and stealth-mode status), not crashes.
+
+</details>
+
+<details>
+<summary><a href="https://github.com/bio-learn/biolearn">bio-learn/biolearn</a> ⭐ 96 — 2 fixes incl. a plain install failing outright and standardize_sex silently dropping numeric sex codes (Severity 3/5)</summary>
+
+2 merged PRs. [#228](https://github.com/bio-learn/biolearn/pull/228) fixed three install-time dependency gaps: `data_library.py` imported `seaborn` without calling it, `ModelGallery` made `torch` a hard import-time dependency (only declared in the `dev` extra) through `AltumAgeNeuralNetwork` subclassing `torch.nn.Module` at module load, and the deconvolution model's QP pinned `solver=cp.ECOS`, dragging in a build-from-source package with no wheel for Python 3.13. Removed the unused import, moved `torch` to `dependencies`, and dropped the explicit solver so `cvxpy` picks its own bundled solver, verified against a synthetic deconvolution recovering known cell proportions. [#262](https://github.com/bio-learn/biolearn/pull/262) fixed `standardize_sex`'s string branch only recognizing word forms (`female`, `f`, `male`, `m`), while the numeric branch already supported GEO's `0`/`1`/`2` encoding; any dataset whose raw GEO field parses to a numeric string (`"1"` instead of `"Male"`) fell through to the unknown-value fallback and silently became `NaN` instead of `1`. Added the matching `"0"`/`"1"`/`"2"` string cases.
+- **Impact:** #228 made a plain install of the package fail before any model could even be imported. #262 silently dropped sex as a covariate on any dataset using GEO's numeric encoding through the string parse path, the kind of bug that degrades a model's accuracy without ever raising an error.
+- **Severity:** 3/5. #228 blocks the package outright; #262 is a silent data-quality bug in a statistical covariate, not a crash.
 
 </details>
 
