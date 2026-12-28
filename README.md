@@ -50,6 +50,9 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 #### Standalone repos (27 repos)
 
 <details>
+<summary>Show all (27 repos)</summary>
+
+<details>
 <summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.4k — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
 
 14 merged PRs:
@@ -341,14 +344,19 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 <details>
 <summary><a href="https://github.com/Het-Bhavsar/loop0">Het-Bhavsar/loop0</a> ⭐ 702 — An open wrist band with no screen: pulse light, ECG, motion and skin temperature, with your raw data. Boards, case, firmware and SDK.</summary>
 
-<!-- DRAFT: needs review -- mechanical stub, replace with a real write-up -->
-[#8](https://github.com/Het-Bhavsar/loop0/pull/8) merged: Fix flutter analyze failing on main: use material_ui/cupertino_ui
-- **Impact:** _TODO: what breaks without this fix, and who hits it._
-- **Severity:** _TODO: rate 1-5 and justify._
+1 merged PR:
+- [#8](https://github.com/Het-Bhavsar/loop0/pull/8) fixed `flutter analyze` failing outright on `main`: Flutter 3.47+ deprecated the `package:flutter/material.dart` and `package:flutter/cupertino.dart` imports in favor of separate `material_ui`/`cupertino_ui` packages, and `flutter analyze` exits nonzero on any issue including these info-level deprecation warnings, so the CI step's `flutter analyze && flutter test` chain aborted before `flutter test` ever ran. Migrated all 20 affected files to the new packages and added them as real dependencies.
+- **Impact:** CI on `main` was red at HEAD, with no app tests actually running on any PR until this landed. Verified locally with Flutter 3.50.4: 21 issues down to 0, and built the firmware simulator to confirm the broader test suite still runs (a handful of timing-sensitive integration tests flake independent of this change, flagged honestly in the PR).
+- **Severity:** 3/5. Not a silent bug, but a broken CI gate that was quietly skipping test coverage on every PR until fixed.
+
+</details>
 
 </details>
 
 #### udgamlabs (11 repos)
+
+<details>
+<summary>Show all (11 repos)</summary>
 
 <details>
 <summary><a href="https://github.com/udgamlabs/gargi">udgamlabs/gargi</a> ⭐ 3 — Fixed a doc contradicting the model's own thinking-default behavior (Severity 1/5)</summary>
@@ -453,7 +461,12 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 
+</details>
+
 #### Moqri Lab, Harvard (5 repos)
+
+<details>
+<summary>Show all (5 repos)</summary>
 
 <details>
 <summary><a href="https://github.com/Moqri-Lab/APOE4.science">Moqri-Lab/APOE4.science</a> ⭐ 0 — 2 fixes: a stale “last reviewed” date and a cut-off mobile nav (Severity 2/5)</summary>
@@ -509,7 +522,12 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 
+</details>
+
 #### Project-MONAI (2 repos)
+
+<details>
+<summary>Show all (2 repos)</summary>
 
 <details>
 <summary><a href="https://github.com/Project-MONAI/MONAI">Project-MONAI/MONAI</a> ⭐ 8.9k — 3 metrics fixes incl. silently wrong Dice/IoU scores (Severity 4/5)</summary>
@@ -530,6 +548,8 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 - [#1939](https://github.com/Project-MONAI/MONAILabel/pull/1939) fixed the highdicom DICOM-SEG export path building every `SegmentDescription` without a `display_color`, leaving `RecommendedDisplayCIELabValue` unset, the same user-visible symptom as #1751 but reached through the highdicom path instead of the ITK/dcmqi path #1909 had already fixed, which explicitly left this path for a follow-up. Reused the ITK path's own color source (per-segment color, falling back to `GENERIC_ANATOMY_COLORS`) through highdicom's own `CIELabColor.from_rgb`.
 - **Impact:** Every DICOM-SEG export produced through the highdicom path rendered with no anatomically meaningful color in any downstream viewer, a usability regression rather than a crash, identical in symptom to a gap a sibling code path had already closed.
 - **Severity:** 2/5. Cosmetic but real and reachable on an entire export path, confirmed with a round-trip encode/decode test against the live `highdicom` package rather than assumed.
+
+</details>
 
 </details>
 
