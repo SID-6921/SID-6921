@@ -47,10 +47,8 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 - Fixed [pydicom](https://github.com/pydicom/pydicom) silently returning wrong pixel values from an LUT clipping bug on the routine 12-bit-to-8-bit clinical display path ([#2382](https://github.com/pydicom/pydicom/pull/2382))
 - Fixed [scanpy](https://github.com/scverse/scanpy)'s `Ingest` silently falling back to a truncated 50-PC representation, quietly mismatching the reference neighbor graph it's supposed to map onto ([#4401](https://github.com/scverse/scanpy/pull/4401))
 
-#### Standalone repos (27 repos)
-
 <details>
-<summary>Show all (27 repos)</summary>
+<summary><strong>Standalone repos (27 repos)</strong></summary>
 
 <details>
 <summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.4k — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
@@ -353,10 +351,8 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 
-#### udgamlabs (11 repos)
-
 <details>
-<summary>Show all (11 repos)</summary>
+<summary><strong>udgamlabs (11 repos)</strong></summary>
 
 <details>
 <summary><a href="https://github.com/udgamlabs/gargi">udgamlabs/gargi</a> ⭐ 3 — Fixed a doc contradicting the model's own thinking-default behavior (Severity 1/5)</summary>
@@ -463,10 +459,8 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 
-#### Moqri Lab, Harvard (5 repos)
-
 <details>
-<summary>Show all (5 repos)</summary>
+<summary><strong>Moqri Lab, Harvard (5 repos)</strong></summary>
 
 <details>
 <summary><a href="https://github.com/Moqri-Lab/APOE4.science">Moqri-Lab/APOE4.science</a> ⭐ 0 — 2 fixes: a stale “last reviewed” date and a cut-off mobile nav (Severity 2/5)</summary>
@@ -524,10 +518,8 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 
 </details>
 
-#### Project-MONAI (2 repos)
-
 <details>
-<summary>Show all (2 repos)</summary>
+<summary><strong>Project-MONAI (2 repos)</strong></summary>
 
 <details>
 <summary><a href="https://github.com/Project-MONAI/MONAI">Project-MONAI/MONAI</a> ⭐ 8.9k — 3 metrics fixes incl. silently wrong Dice/IoU scores (Severity 4/5)</summary>
