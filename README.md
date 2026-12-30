@@ -35,7 +35,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 ## Open Source Contributions
 
 <!-- FEATURED-REPO:START -->
-📈 **Trending this run:** [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) gained +95 ⭐ since the last check (now 62.1k ⭐ total).
+📈 **Trending this run:** [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) gained +113 ⭐ since the last check (now 9.6k ⭐ total).
 <!-- FEATURED-REPO:END -->
 
 ### Contributor repos (merged)
@@ -51,7 +51,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 <summary><strong>Standalone repos (27 repos)</strong></summary>
 
 <details>
-<summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.4k — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
+<summary><a href="https://github.com/MakazhanAlpamys/Soup">MakazhanAlpamys/Soup</a> ⭐ 11.5k — 14 fixes incl. an SSRF bypass, a stuck-training-run bug and a Windows PID race (Severity 4/5)</summary>
 
 14 merged PRs:
 - [#625](https://github.com/MakazhanAlpamys/Soup/pull/625) consolidated a duplicated SSRF loopback/private-host predicate copied across four files, after the same gap let a fix land in one copy and not the others three times before.
@@ -74,7 +74,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 9.5k — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
+<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 9.6k — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
 
 2 merged PRs:
 - [#351](https://github.com/alphaXiv/OpenResearch/pull/351) added a full Hindi (hi) locale, +1,413/−229 across 6 files.
@@ -260,7 +260,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.1k — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.2k — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
 
 6 merged PRs, all authored and merged under my own account, distinct from the co-authored credit below:
 - [#1133](https://github.com/Imbad0202/academic-research-skills/pull/1133) added a Claim Decomposition pass to `source_verification_agent.md`'s factual-claim-verification section, closing issue #1128.
@@ -307,7 +307,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 </details>
 
 <details>
-<summary><a href="https://github.com/Imbad0202/experiment-agent">Imbad0202/experiment-agent</a> ⭐ 230 — Matched a safety-rule copy to its sibling after the two drifted apart (Severity 1/5)</summary>
+<summary><a href="https://github.com/Imbad0202/experiment-agent">Imbad0202/experiment-agent</a> ⭐ 231 — Matched a safety-rule copy to its sibling after the two drifted apart (Severity 1/5)</summary>
 
 1 merged PR:
 - [#12](https://github.com/Imbad0202/experiment-agent/pull/12) fixed `study_manager_agent.md`'s safety rule 2 ("Never touch raw participant data") reading differently from `SKILL.md`'s already-corrected wording ("Never read raw participant data into the conversation"), the two copies having drifted out of sync, and added a test pinning the agent doc's exact wording against the skill doc's.
@@ -340,7 +340,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 </details>
 
 <details>
-<summary><a href="https://github.com/Het-Bhavsar/loop0">Het-Bhavsar/loop0</a> ⭐ 754 — An open wrist band with no screen: pulse light, ECG, motion and skin temperature, with your raw data. Boards, case, firmware and SDK.</summary>
+<summary><a href="https://github.com/Het-Bhavsar/loop0">Het-Bhavsar/loop0</a> ⭐ 782 — An open wrist band with no screen: pulse light, ECG, motion and skin temperature, with your raw data. Boards, case, firmware and SDK.</summary>
 
 1 merged PR:
 - [#8](https://github.com/Het-Bhavsar/loop0/pull/8) fixed `flutter analyze` failing outright on `main`: Flutter 3.47+ deprecated the `package:flutter/material.dart` and `package:flutter/cupertino.dart` imports in favor of separate `material_ui`/`cupertino_ui` packages, and `flutter analyze` exits nonzero on any issue including these info-level deprecation warnings, so the CI step's `flutter analyze && flutter test` chain aborted before `flutter test` ever ran. Migrated all 20 affected files to the new packages and added them as real dependencies.
@@ -548,7 +548,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 ### Co-authored credit (not in contributor graph)
 
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.1k — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.2k — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
 
 Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imbad0202/academic-research-skills/pull/457)). The maintainer liked the pointer-file approach and rebuilt it with corrections as [#465](https://github.com/Imbad0202/academic-research-skills/pull/465) (merged), crediting the idea through `Co-authored-by`.
 - **Note:** GitHub's contributor graph is built from the git author field only and omits co-author trailers. This credit is real and verifiable in the merged commit, though it will not show as a contributor avatar.
@@ -560,7 +560,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 <!-- OSS-TABLE:START -->
 <details>
-<summary><strong>Under review (112 open PRs across 47 repos)</strong></summary>
+<summary><strong>Under review (120 open PRs across 47 repos)</strong></summary>
 
 <details>
 <summary><a href="https://github.com/google-research/timesfm">google-research/timesfm</a> ⭐ 36.8k — 1 open PR</summary>
@@ -581,7 +581,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/NVIDIA/NemoClaw">NVIDIA/NemoClaw</a> ⭐ 23.3k — 2 open PRs</summary>
+<summary><a href="https://github.com/NVIDIA/NemoClaw">NVIDIA/NemoClaw</a> ⭐ 23.4k — 2 open PRs</summary>
 
 - [#13925](https://github.com/NVIDIA/NemoClaw/pull/13925) Enforce Hermes's 64k Ollama context-window floor on inference set, no…
 - [#14832](https://github.com/NVIDIA/NemoClaw/pull/14832) Fix codebase-growth-guardrails beforeAll hook timeout
@@ -648,7 +648,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/TorchIO-project/torchio">TorchIO-project/torchio</a> ⭐ 2.5k — 9 open PRs</summary>
+<summary><a href="https://github.com/TorchIO-project/torchio">TorchIO-project/torchio</a> ⭐ 2.5k — 10 open PRs</summary>
 
 - [#1518](https://github.com/TorchIO-project/torchio/pull/1518) Compute normalization statistics per sample
 - [#1527](https://github.com/TorchIO-project/torchio/pull/1527) Fix include/exclude being silently ignored in 9 remaining transforms
@@ -659,6 +659,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 - [#1574](https://github.com/TorchIO-project/torchio/pull/1574) Discover LabelsToImage labels across the whole batch, not just sample 0
 - [#1580](https://github.com/TorchIO-project/torchio/pull/1580) Resample a second image using its own affine, not the first image's
 - [#1582](https://github.com/TorchIO-project/torchio/pull/1582) Undo a shared-target Resample onto each image own original grid
+- [#1589](https://github.com/TorchIO-project/torchio/pull/1589) RemapLabels.inverse: raise on a merge instead of corrupting data
 
 </details>
 <details>
@@ -675,7 +676,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/scverse/anndata">scverse/anndata</a> ⭐ 794 — 3 open PRs</summary>
+<summary><a href="https://github.com/scverse/anndata">scverse/anndata</a> ⭐ 795 — 3 open PRs</summary>
 
 - [#2517](https://github.com/scverse/anndata/pull/2517) test(backed): add regression for filename=None after read_h5ad
 - [#2737](https://github.com/scverse/anndata/pull/2737) Fix Reindexer._apply_to_dask_array densifying a sparse zero-axis input
@@ -683,7 +684,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit">NVIDIA-BioNeMo/bionemo-agent-toolkit</a> ⭐ 551 — 1 open PR</summary>
+<summary><a href="https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit">NVIDIA-BioNeMo/bionemo-agent-toolkit</a> ⭐ 552 — 1 open PR</summary>
 
 - [#61](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/pull/61) Fix ColabFold MSA script dropping selenomethionine (MSE) residues
 
@@ -730,7 +731,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/google-research/dream-rsi">google-research/dream-rsi</a> ⭐ 139 — 1 open PR</summary>
+<summary><a href="https://github.com/google-research/dream-rsi">google-research/dream-rsi</a> ⭐ 140 — 1 open PR</summary>
 
 - [#1](https://github.com/google-research/dream-rsi/pull/1) Fix CodexAgent leaving orphaned subprocesses on timeout/shutdown
 
@@ -748,7 +749,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/bio-learn/biolearn">bio-learn/biolearn</a> ⭐ 96 — 8 open PRs</summary>
+<summary><a href="https://github.com/bio-learn/biolearn">bio-learn/biolearn</a> ⭐ 96 — 9 open PRs</summary>
 
 - [#229](https://github.com/bio-learn/biolearn/pull/229) doc: show how to use a custom cache location and size
 - [#230](https://github.com/bio-learn/biolearn/pull/230) feat: add CKD methylation risk score from Jones et al. 2024
@@ -758,6 +759,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 - [#247](https://github.com/bio-learn/biolearn/pull/247) fix: get_predictions name validation is unreachable dead code
 - [#253](https://github.com/bio-learn/biolearn/pull/253) fix: stop two examples from crashing on the DownSyndrome model (#249)
 - [#258](https://github.com/bio-learn/biolearn/pull/258) Remove two confirmed-dead code paths
+- [#279](https://github.com/bio-learn/biolearn/pull/279) fix: MiAge mitotic age solver repeats the identical optimization four times
 
 </details>
 <details>
@@ -791,18 +793,20 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/AIdoGood/AIdoGood">AIdoGood/AIdoGood</a> ⭐ 3 — 2 open PRs</summary>
+<summary><a href="https://github.com/AIdoGood/AIdoGood">AIdoGood/AIdoGood</a> ⭐ 3 — 3 open PRs</summary>
 
 - [#64](https://github.com/AIdoGood/AIdoGood/pull/64) fix: 404 page has no og tags and reused mentors.htmls description
 - [#67](https://github.com/AIdoGood/AIdoGood/pull/67) fix: hospital-price-transparency leads counted as volunteers
+- [#68](https://github.com/AIdoGood/AIdoGood/pull/68) fix: contribution meter bars scale to the wrong max when filtering by project
 
 </details>
 <details>
-<summary><a href="https://github.com/Moqri-Lab/Human-Aging-Atlas">Moqri-Lab/Human-Aging-Atlas</a> ⭐ 2 — 7 open PRs</summary>
+<summary><a href="https://github.com/Moqri-Lab/Human-Aging-Atlas">Moqri-Lab/Human-Aging-Atlas</a> ⭐ 2 — 8 open PRs</summary>
 
 - [#10](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/10) fix: a Reactome pathway with several physical entities duplicated the protein or metabolite
 - [#11](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/11) fix: source-replay validator checks a qualifier name the data never uses
 - [#12](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/12) fix: load_longevity crashes on a retained row with no LongevityMap report ID
+- [#13](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/13) fix: a tAge row with no reported slope was published as direction Zero
 - [#5](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/5) fix: keep all 307 GenAge genes instead of dropping 21
 - [#6](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/6) feat: make atlas and module search and filters shareable as links
 - [#8](https://github.com/Moqri-Lab/Human-Aging-Atlas/pull/8) fix: gene and pathway views disagreed on which Reactome row to show
@@ -822,10 +826,11 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/Moqri-Lab/hospitals">Moqri-Lab/hospitals</a> ⭐ 1 — 2 open PRs</summary>
+<summary><a href="https://github.com/Moqri-Lab/hospitals">Moqri-Lab/hospitals</a> ⭐ 1 — 3 open PRs</summary>
 
 - [#140](https://github.com/Moqri-Lab/hospitals/pull/140) Fix Northwest Mississippi Regional Medical Center name and price-file domain
 - [#142](https://github.com/Moqri-Lab/hospitals/pull/142) fix: osm() trusted Overpass elements even when a remark reported an error
+- [#193](https://github.com/Moqri-Lab/hospitals/pull/193) fix: einLink dropped a leading zero from EINs in the ProPublica link
 
 </details>
 <details>
@@ -853,9 +858,10 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/Moqri-Lab/AlzPrevention">Moqri-Lab/AlzPrevention</a> ⭐ 0 — 5 open PRs</summary>
+<summary><a href="https://github.com/Moqri-Lab/AlzPrevention">Moqri-Lab/AlzPrevention</a> ⭐ 0 — 6 open PRs</summary>
 
 - [#11](https://github.com/Moqri-Lab/AlzPrevention/pull/11) fix: stop pill color was overridden back to the sister site's crimson
+- [#12](https://github.com/Moqri-Lab/AlzPrevention/pull/12) fix: Generation Study 1 row cited the wrong participant count
 - [#2](https://github.com/Moqri-Lab/AlzPrevention/pull/2) fix: hint that the mobile nav scrolls instead of cutting it off silently
 - [#6](https://github.com/Moqri-Lab/AlzPrevention/pull/6) fix: ACTIVE row cited the wrong sample size and invented percentages
 - [#7](https://github.com/Moqri-Lab/AlzPrevention/pull/7) fix: shared links show no preview image on social media
@@ -880,18 +886,19 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/moqri/crimes-explained">moqri/crimes-explained</a> ⭐ 0 — 6 open PRs</summary>
+<summary><a href="https://github.com/moqri/crimes-explained">moqri/crimes-explained</a> ⭐ 0 — 7 open PRs</summary>
 
 - [#10](https://github.com/moqri/crimes-explained/pull/10) fix: search highlighting silently skips some matching text nodes
 - [#11](https://github.com/moqri/crimes-explained/pull/11) fix: without_words missed wilfully and purposely as mental-state words
 - [#12](https://github.com/moqri/crimes-explained/pull/12) fix: give ny/build_ny.py the same act-gap fill pass as ca, ma and federal
 - [#13](https://github.com/moqri/crimes-explained/pull/13) fix: CA and NY constitution paragraph labels render as plain text
+- [#14](https://github.com/moqri/crimes-explained/pull/14) fix: NY lettered sub-items (a. b.) rendered as plain, unindented text
 - [#8](https://github.com/moqri/crimes-explained/pull/8) Stop act highlights from swallowing the penalty clause or mental-state wording
 - [#9](https://github.com/moqri/crimes-explained/pull/9) fix: regenerate related.json after the Cal. Penal Code 245 summary correction
 
 </details>
 <details>
-<summary><a href="https://github.com/moqri/expert-wiki">moqri/expert-wiki</a> ⭐ 0 — 8 open PRs</summary>
+<summary><a href="https://github.com/moqri/expert-wiki">moqri/expert-wiki</a> ⭐ 0 — 9 open PRs</summary>
 
 - [#101](https://github.com/moqri/expert-wiki/pull/101) tools: remove the dead duplicate paper_url definition
 - [#104](https://github.com/moqri/expert-wiki/pull/104) fix: manuscript review fallback can cite a paper with no abstract
@@ -900,6 +907,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 - [#111](https://github.com/moqri/expert-wiki/pull/111) fix: remove unreachable and colleagues branch from cite_name
 - [#112](https://github.com/moqri/expert-wiki/pull/112) fix: review panel word tokenizer drops 2-letter terms like AI
 - [#115](https://github.com/moqri/expert-wiki/pull/115) fix: name matching misses authors whose PubMed record has only Initials, no ForeName
+- [#116](https://github.com/moqri/expert-wiki/pull/116) fix: not_mine PMIDs written as plain numbers never actually get excluded
 - [#97](https://github.com/moqri/expert-wiki/pull/97) fix: the fallback search can cite a paper that has no abstract
 
 </details>
@@ -933,9 +941,9 @@ Owners of the repos above where a PR has merged, tagged rather than named.
 ---
 
 <!-- CUMULATIVE-STARS:START -->
-**345.6k combined stars** across the 45 repos above (sum of each repo's current count, not a dedup of my own contribution).
+**346.2k combined stars** across the 45 repos above (sum of each repo's current count, not a dedup of my own contribution).
 <!-- CUMULATIVE-STARS:END -->
 
 <!-- LAST-UPDATED:START -->
-This page refreshes automatically every day around 13:00 UTC (1:00 PM UTC) via GitHub Actions. Last run: 2026-12-29 20:32 UTC.
+This page refreshes automatically every day around 13:00 UTC (1:00 PM UTC) via GitHub Actions. Last run: 2026-12-30 19:59 UTC.
 <!-- LAST-UPDATED:END -->
