@@ -35,7 +35,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 ## Open Source Contributions
 
 <!-- FEATURED-REPO:START -->
-📈 **Trending this run:** [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) gained +113 ⭐ since the last check (now 9.6k ⭐ total).
+📈 **Trending this run:** [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) gained +202 ⭐ since the last check (now 9.8k ⭐ total).
 <!-- FEATURED-REPO:END -->
 
 ### Contributor repos (merged)
@@ -74,7 +74,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 9.6k — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
+<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 9.8k — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
 
 2 merged PRs:
 - [#351](https://github.com/alphaXiv/OpenResearch/pull/351) added a full Hindi (hi) locale, +1,413/−229 across 6 files.
@@ -182,7 +182,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a> ⭐ 28.7k — Closed a backtick-fence bypass in the bot's own mention-ping guard (Severity 3/5)</summary>
+<summary><a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a> ⭐ 28.8k — Closed a backtick-fence bypass in the bot's own mention-ping guard (Severity 3/5)</summary>
 
 1 merged PR:
 - [#439](https://github.com/google/elephant-goldfish-model/pull/439) the bot's own ping-abuse guard wraps bare `@user`/`@org/team` mentions in backticks before posting a PR-review comment. A stray unpaired backtick inside a fenced code block bypassed it, since the stray backtick paired across the fence with an unrelated one and let a real `@mention` sitting between them slip through un-neutralized.
@@ -241,7 +241,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/SpikeInterface/spikeinterface">SpikeInterface/spikeinterface</a> ⭐ 892 — Fixed a stale histogram-bin default silently inflating the spike-count floor (Severity 3/5)</summary>
+<summary><a href="https://github.com/SpikeInterface/spikeinterface">SpikeInterface/spikeinterface</a> ⭐ 893 — Fixed a stale histogram-bin default silently inflating the spike-count floor (Severity 3/5)</summary>
 
 1 merged PR:
 - [#4943](https://github.com/SpikeInterface/spikeinterface/pull/4943) `compute_amplitude_cutoffs()`'s own `num_histogram_bins` default stayed at 500, while its own docstring, its sibling `AmplitudeCutoff.metric_params`, and the low-level helper it wraps all default to 100.
@@ -260,7 +260,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.2k — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.3k — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
 
 6 merged PRs, all authored and merged under my own account, distinct from the co-authored credit below:
 - [#1133](https://github.com/Imbad0202/academic-research-skills/pull/1133) added a Claim Decomposition pass to `source_verification_agent.md`'s factual-claim-verification section, closing issue #1128.
@@ -274,7 +274,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.5k — Fixed a hardcoded color literal bypassing the shared theme system (Severity 1/5)</summary>
+<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.6k — Fixed a hardcoded color literal bypassing the shared theme system (Severity 1/5)</summary>
 
 [#64](https://github.com/wheresryan22/anatomy/pull/64) fixed the ripple-tank example's ink colour reading from a hardcoded inline GLSL literal instead of the shared per-theme fixed-uniform object every other tuned constant in the same file already used.
 - **Impact:** The repo's own house rules state colours are tokens with a light and dark value, never literals in a figure's shader. This one line had drifted from that rule and from the rest of its own file, low risk to notice by eye since the two themes never render side by side, exactly the kind of inconsistency a line-by-line audit catches.
@@ -298,7 +298,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/opencv/opencv">opencv/opencv</a> ⭐ 92.3k — Fixed an intermittent segfault from an out-of-bounds read across sibling norm ops (Severity 3/5)</summary>
+<summary><a href="https://github.com/opencv/opencv">opencv/opencv</a> ⭐ 92.4k — Fixed an intermittent segfault from an out-of-bounds read across sibling norm ops (Severity 3/5)</summary>
 
 [#30884](https://github.com/opencv/opencv/pull/30884) fixed an intermittent segfault in the IPP HAL path behind masked float32 `minMaxIdx`/`norm`, which read a few bytes past the end of the mask buffer, crashing only when the next page happened to be unmapped. The same unguarded over-read turned out to affect every sibling masked 32f IPP norm primitive (`NORM_L1`/`NORM_L2`, the relative two-image norm, and the plain two-image norm), not only the originally reported `NORM_INF` path.
 - **Impact:** Reachable through `cv2.goodFeaturesToTrack(image, mask=mask)`, which calls the affected `minMaxIdx` internally, so ordinary feature-detection code crashed with no indication why, since the bug only manifests when memory layout happens to place an unmapped page right after the mask.
@@ -340,7 +340,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 </details>
 
 <details>
-<summary><a href="https://github.com/Het-Bhavsar/loop0">Het-Bhavsar/loop0</a> ⭐ 782 — An open wrist band with no screen: pulse light, ECG, motion and skin temperature, with your raw data. Boards, case, firmware and SDK.</summary>
+<summary><a href="https://github.com/Het-Bhavsar/loop0">Het-Bhavsar/loop0</a> ⭐ 810 — An open wrist band with no screen: pulse light, ECG, motion and skin temperature, with your raw data. Boards, case, firmware and SDK.</summary>
 
 1 merged PR:
 - [#8](https://github.com/Het-Bhavsar/loop0/pull/8) fixed `flutter analyze` failing outright on `main`: Flutter 3.47+ deprecated the `package:flutter/material.dart` and `package:flutter/cupertino.dart` imports in favor of separate `material_ui`/`cupertino_ui` packages, and `flutter analyze` exits nonzero on any issue including these info-level deprecation warnings, so the CI step's `flutter analyze && flutter test` chain aborted before `flutter test` ever ran. Migrated all 20 affected files to the new packages and added them as real dependencies.
@@ -548,7 +548,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 ### Co-authored credit (not in contributor graph)
 
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.2k — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.3k — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
 
 Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imbad0202/academic-research-skills/pull/457)). The maintainer liked the pointer-file approach and rebuilt it with corrections as [#465](https://github.com/Imbad0202/academic-research-skills/pull/465) (merged), crediting the idea through `Co-authored-by`.
 - **Note:** GitHub's contributor graph is built from the git author field only and omits co-author trailers. This credit is real and verifiable in the merged commit, though it will not show as a contributor avatar.
@@ -569,7 +569,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.5k — 1 open PR</summary>
+<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.6k — 1 open PR</summary>
 
 - [#150](https://github.com/wheresryan22/anatomy/pull/150) print.mjs: also look in the Windows Playwright cache for Chrome
 
@@ -684,7 +684,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit">NVIDIA-BioNeMo/bionemo-agent-toolkit</a> ⭐ 552 — 1 open PR</summary>
+<summary><a href="https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit">NVIDIA-BioNeMo/bionemo-agent-toolkit</a> ⭐ 554 — 1 open PR</summary>
 
 - [#61](https://github.com/NVIDIA-BioNeMo/bionemo-agent-toolkit/pull/61) Fix ColabFold MSA script dropping selenomethionine (MSE) residues
 
@@ -731,7 +731,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/google-research/dream-rsi">google-research/dream-rsi</a> ⭐ 140 — 1 open PR</summary>
+<summary><a href="https://github.com/google-research/dream-rsi">google-research/dream-rsi</a> ⭐ 139 — 1 open PR</summary>
 
 - [#1](https://github.com/google-research/dream-rsi/pull/1) Fix CodexAgent leaving orphaned subprocesses on timeout/shutdown
 
@@ -941,9 +941,9 @@ Owners of the repos above where a PR has merged, tagged rather than named.
 ---
 
 <!-- CUMULATIVE-STARS:START -->
-**346.2k combined stars** across the 45 repos above (sum of each repo's current count, not a dedup of my own contribution).
+**346.7k combined stars** across the 45 repos above (sum of each repo's current count, not a dedup of my own contribution).
 <!-- CUMULATIVE-STARS:END -->
 
 <!-- LAST-UPDATED:START -->
-This page refreshes automatically every day around 13:00 UTC (1:00 PM UTC) via GitHub Actions. Last run: 2026-12-30 19:59 UTC.
+This page refreshes automatically every day around 13:00 UTC (1:00 PM UTC) via GitHub Actions. Last run: 2026-12-31 20:19 UTC.
 <!-- LAST-UPDATED:END -->
