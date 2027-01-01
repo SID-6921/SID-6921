@@ -35,7 +35,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 ## Open Source Contributions
 
 <!-- FEATURED-REPO:START -->
-📈 **Trending this run:** [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) gained +202 ⭐ since the last check (now 9.8k ⭐ total).
+📈 **Trending this run:** [alphaXiv/OpenResearch](https://github.com/alphaXiv/OpenResearch) gained +77 ⭐ since the last check (now 9.9k ⭐ total).
 <!-- FEATURED-REPO:END -->
 
 ### Contributor repos (merged)
@@ -74,7 +74,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 9.8k — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
+<summary><a href="https://github.com/alphaXiv/OpenResearch">alphaXiv/OpenResearch</a> ⭐ 9.9k — Added a full Hindi locale and removed a drifted-out-of-sync dead helper (Severity 2/5)</summary>
 
 2 merged PRs:
 - [#351](https://github.com/alphaXiv/OpenResearch/pull/351) added a full Hindi (hi) locale, +1,413/−229 across 6 files.
@@ -98,7 +98,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/neuralinkcorp/datarepo">neuralinkcorp/datarepo</a> ⭐ 222 — 4 fixes incl. a SQL-injection-shaped bug in generated code (Severity 4/5)</summary>
+<summary><a href="https://github.com/neuralinkcorp/datarepo">neuralinkcorp/datarepo</a> ⭐ 223 — 4 fixes incl. a SQL-injection-shaped bug in generated code (Severity 4/5)</summary>
 
 4 merged PRs:
 - [#75](https://github.com/neuralinkcorp/datarepo/pull/75) added missing `is null`/`is not null` filter support on `ParquetTable`, already present for Clickhouse and Delta.
@@ -260,7 +260,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.3k — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.4k — 6 fixes closing lint/CI blind spots and a Windows memory leak (Severity 1/5)</summary>
 
 6 merged PRs, all authored and merged under my own account, distinct from the co-authored credit below:
 - [#1133](https://github.com/Imbad0202/academic-research-skills/pull/1133) added a Claim Decomposition pass to `source_verification_agent.md`'s factual-claim-verification section, closing issue #1128.
@@ -274,7 +274,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.6k — Fixed a hardcoded color literal bypassing the shared theme system (Severity 1/5)</summary>
+<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.7k — Fixed a hardcoded color literal bypassing the shared theme system (Severity 1/5)</summary>
 
 [#64](https://github.com/wheresryan22/anatomy/pull/64) fixed the ripple-tank example's ink colour reading from a hardcoded inline GLSL literal instead of the shared per-theme fixed-uniform object every other tuned constant in the same file already used.
 - **Impact:** The repo's own house rules state colours are tokens with a light and dark value, never literals in a figure's shader. This one line had drifted from that rule and from the rest of its own file, low risk to notice by eye since the two themes never render side by side, exactly the kind of inconsistency a line-by-line audit catches.
@@ -282,7 +282,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 
 </details>
 <details>
-<summary><a href="https://github.com/NVIDIA-BioNeMo/nvMolKit">NVIDIA-BioNeMo/nvMolKit</a> ⭐ 289 — Fixed a CUDA out-of-bounds crash on non-contiguous conformer indices (Severity 3/5)</summary>
+<summary><a href="https://github.com/NVIDIA-BioNeMo/nvMolKit">NVIDIA-BioNeMo/nvMolKit</a> ⭐ 290 — Fixed a CUDA out-of-bounds crash on non-contiguous conformer indices (Severity 3/5)</summary>
 
 [#454](https://github.com/NVIDIA-BioNeMo/nvMolKit/pull/454) fixed `Device3DResult.dense()` sizing its conformer axis from the largest per-molecule conformer count instead of the actual conformer-index range in use, so a molecule whose surviving conformer indices were non-contiguous, after an earlier stage dropped a zero-conformer entry, indexed past the sized axis.
 - **Impact:** Reproduced directly against the isolated indexing arithmetic: a molecule with conformers at indices 0 and 2 alongside one with a single conformer at index 0 raised a CUDA out-of-bounds device-side assert on `main`, a routine shape once any molecule in a batch produces zero conformers, which `Device3DResult`'s own docstring says to expect.
@@ -307,7 +307,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 </details>
 
 <details>
-<summary><a href="https://github.com/Imbad0202/experiment-agent">Imbad0202/experiment-agent</a> ⭐ 231 — Matched a safety-rule copy to its sibling after the two drifted apart (Severity 1/5)</summary>
+<summary><a href="https://github.com/Imbad0202/experiment-agent">Imbad0202/experiment-agent</a> ⭐ 232 — Matched a safety-rule copy to its sibling after the two drifted apart (Severity 1/5)</summary>
 
 1 merged PR:
 - [#12](https://github.com/Imbad0202/experiment-agent/pull/12) fixed `study_manager_agent.md`'s safety rule 2 ("Never touch raw participant data") reading differently from `SKILL.md`'s already-corrected wording ("Never read raw participant data into the conversation"), the two copies having drifted out of sync, and added a test pinning the agent doc's exact wording against the skill doc's.
@@ -329,7 +329,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 </details>
 
 <details>
-<summary><a href="https://github.com/bio-learn/biolearn">bio-learn/biolearn</a> ⭐ 96 — 2 fixes incl. a plain install failing outright and standardize_sex silently dropping numeric sex codes (Severity 3/5)</summary>
+<summary><a href="https://github.com/bio-learn/biolearn">bio-learn/biolearn</a> ⭐ 97 — 2 fixes incl. a plain install failing outright and standardize_sex silently dropping numeric sex codes (Severity 3/5)</summary>
 
 2 merged PRs:
 - [#228](https://github.com/bio-learn/biolearn/pull/228) fixed three install-time dependency gaps: `data_library.py` imported `seaborn` without calling it, `ModelGallery` made `torch` a hard import-time dependency (only declared in the `dev` extra) through `AltumAgeNeuralNetwork` subclassing `torch.nn.Module` at module load, and the deconvolution model's QP pinned `solver=cp.ECOS`, dragging in a build-from-source package with no wheel for Python 3.13. Removed the unused import, moved `torch` to `dependencies`, and dropped the explicit solver so `cvxpy` picks its own bundled solver, verified against a synthetic deconvolution recovering known cell proportions.
@@ -340,7 +340,7 @@ My work centers on biomedical signal intelligence, diagnostic modeling, and prod
 </details>
 
 <details>
-<summary><a href="https://github.com/Het-Bhavsar/loop0">Het-Bhavsar/loop0</a> ⭐ 810 — An open wrist band with no screen: pulse light, ECG, motion and skin temperature, with your raw data. Boards, case, firmware and SDK.</summary>
+<summary><a href="https://github.com/Het-Bhavsar/loop0">Het-Bhavsar/loop0</a> ⭐ 818 — An open wrist band with no screen: pulse light, ECG, motion and skin temperature, with your raw data. Boards, case, firmware and SDK.</summary>
 
 1 merged PR:
 - [#8](https://github.com/Het-Bhavsar/loop0/pull/8) fixed `flutter analyze` failing outright on `main`: Flutter 3.47+ deprecated the `package:flutter/material.dart` and `package:flutter/cupertino.dart` imports in favor of separate `material_ui`/`cupertino_ui` packages, and `flutter analyze` exits nonzero on any issue including these info-level deprecation warnings, so the CI step's `flutter analyze && flutter test` chain aborted before `flutter test` ever ran. Migrated all 20 affected files to the new packages and added them as real dependencies.
@@ -548,7 +548,7 @@ Found during an audit pass over the training, eval, and data-prep scripts, bundl
 ### Co-authored credit (not in contributor graph)
 
 <details>
-<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.3k — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
+<summary><a href="https://github.com/Imbad0202/academic-research-skills">Imbad0202/academic-research-skills</a> ⭐ 62.4k — Co-authored a Copilot-compatibility concept the maintainer rebuilt and merged</summary>
 
 Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imbad0202/academic-research-skills/pull/457)). The maintainer liked the pointer-file approach and rebuilt it with corrections as [#465](https://github.com/Imbad0202/academic-research-skills/pull/465) (merged), crediting the idea through `Co-authored-by`.
 - **Note:** GitHub's contributor graph is built from the git author field only and omits co-author trailers. This credit is real and verifiable in the merged commit, though it will not show as a contributor avatar.
@@ -569,7 +569,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.6k — 1 open PR</summary>
+<summary><a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a> ⭐ 33.7k — 1 open PR</summary>
 
 - [#150](https://github.com/wheresryan22/anatomy/pull/150) print.mjs: also look in the Windows Playwright cache for Chrome
 
@@ -588,7 +588,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/NVIDIA/Megatron-LM">NVIDIA/Megatron-LM</a> ⭐ 18.9k — 1 open PR</summary>
+<summary><a href="https://github.com/NVIDIA/Megatron-LM">NVIDIA/Megatron-LM</a> ⭐ 19.0k — 1 open PR</summary>
 
 - [#8649](https://github.com/NVIDIA/Megatron-LM/pull/8649) Fix AbsorbedMLA to respect explicit config.softmax_scale override
 
@@ -669,7 +669,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/google-deepmind/alphagenome_research">google-deepmind/alphagenome_research</a> ⭐ 945 — 2 open PRs</summary>
+<summary><a href="https://github.com/google-deepmind/alphagenome_research">google-deepmind/alphagenome_research</a> ⭐ 946 — 2 open PRs</summary>
 
 - [#30](https://github.com/google-deepmind/alphagenome_research/pull/30) Mask opposite-strand tracks in GeneIntervalScorer.finalize_interval
 - [#31](https://github.com/google-deepmind/alphagenome_research/pull/31) Fix SpliceSitesJunctionHead mask counting named-Padding tissues as real
@@ -717,7 +717,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/neuralinkcorp/datarepo">neuralinkcorp/datarepo</a> ⭐ 222 — 3 open PRs</summary>
+<summary><a href="https://github.com/neuralinkcorp/datarepo">neuralinkcorp/datarepo</a> ⭐ 223 — 3 open PRs</summary>
 
 - [#87](https://github.com/neuralinkcorp/datarepo/pull/87) Accept ISO date/datetime strings in ParquetTable filters
 - [#94](https://github.com/neuralinkcorp/datarepo/pull/94) Cast date/datetime filter values explicitly for ClickHouseTable
@@ -731,7 +731,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/google-research/dream-rsi">google-research/dream-rsi</a> ⭐ 139 — 1 open PR</summary>
+<summary><a href="https://github.com/google-research/dream-rsi">google-research/dream-rsi</a> ⭐ 140 — 1 open PR</summary>
 
 - [#1](https://github.com/google-research/dream-rsi/pull/1) Fix CodexAgent leaving orphaned subprocesses on timeout/shutdown
 
@@ -749,7 +749,7 @@ Submitted a GitHub Copilot compatibility concept ([#457](https://github.com/Imba
 
 </details>
 <details>
-<summary><a href="https://github.com/bio-learn/biolearn">bio-learn/biolearn</a> ⭐ 96 — 9 open PRs</summary>
+<summary><a href="https://github.com/bio-learn/biolearn">bio-learn/biolearn</a> ⭐ 97 — 9 open PRs</summary>
 
 - [#229](https://github.com/bio-learn/biolearn/pull/229) doc: show how to use a custom cache location and size
 - [#230](https://github.com/bio-learn/biolearn/pull/230) feat: add CKD methylation risk score from Jones et al. 2024
@@ -941,9 +941,9 @@ Owners of the repos above where a PR has merged, tagged rather than named.
 ---
 
 <!-- CUMULATIVE-STARS:START -->
-**346.7k combined stars** across the 45 repos above (sum of each repo's current count, not a dedup of my own contribution).
+**347.1k combined stars** across the 45 repos above (sum of each repo's current count, not a dedup of my own contribution).
 <!-- CUMULATIVE-STARS:END -->
 
 <!-- LAST-UPDATED:START -->
-This page refreshes automatically every day around 13:00 UTC (1:00 PM UTC) via GitHub Actions. Last run: 2026-12-31 20:19 UTC.
+This page refreshes automatically every day around 13:00 UTC (1:00 PM UTC) via GitHub Actions. Last run: 2027-01-01 20:37 UTC.
 <!-- LAST-UPDATED:END -->
